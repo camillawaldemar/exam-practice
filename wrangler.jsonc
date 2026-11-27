@@ -1,0 +1,10 @@
+// Cloudflare Workers configuration.
+// Cloudflare deploys this project automatically every time a change is pushed to GitHub.
+{
+  "name": "exam-practice",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    // Everything in public/ is served as the website (HTML, CSS, JS, data and download files).
+    "directory": "./public"
+  }
+}

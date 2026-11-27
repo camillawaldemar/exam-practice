@@ -1,0 +1,186 @@
+{
+ "nyc": {
+  "label": "NYC film permits",
+  "subject": "Excel",
+  "case": "Excel Part 1 · PwC",
+  "description": "33,502 film permits issued in New York City (comma-separated). Columns: EventID, EventType, StartDateTime, EndDateTime, EnteredOn, EventAgency, ParkingHeld, Borough, CommunityBoard(s), PolicePrecinct(s), Category, SubCategoryName, Country, ZipCode.",
+  "files": [
+   {
+    "name": "NYC_Film_Permits.csv",
+    "url": "files/NYC_Film_Permits.csv",
+    "bytes": 11120891,
+    "zipped": false
+   }
+  ]
+ },
+ "balance": {
+  "label": "Balance sheet extract",
+  "subject": "Excel",
+  "case": "Excel Part 2 · ETL Case 1",
+  "description": "Messy comma-separated balance sheet extract: Ticker, Name, Year, Cash, Accounts Receivables, Inventories, Total Current Assets, Total Depreciation.",
+  "files": [
+   {
+    "name": "ETL_Case1_balance_sheets.csv",
+    "url": "files/ETL_Case1_balance_sheets.csv",
+    "bytes": 1779,
+    "zipped": false
+   }
+  ]
+ },
+ "plant": {
+  "label": "Plant codes",
+  "subject": "Excel",
+  "case": "Excel Part 2 · ETL Case 2",
+  "description": "597 employees. EmployeeCode combines Location (3 letters), EmpID (4 digits), PlantID (after the hyphen) and PayPeriod (W or M), e.g. JAP1080-19M.",
+  "files": [
+   {
+    "name": "ETL_Case2_plant_codes.xlsx",
+    "url": "files/ETL_Case2_plant_codes.xlsx",
+    "bytes": 48502,
+    "zipped": false
+   }
+  ]
+ },
+ "plant_messy": {
+  "label": "Plant codes (messy)",
+  "subject": "Excel",
+  "case": "Excel Part 2 · ETL Case 3",
+  "description": "597 employees with inconsistent codes, e.g. Japan177-3Mo. Location has variable length, PayPeriod is W/We (weekly) or M/Mo (monthly).",
+  "files": [
+   {
+    "name": "ETL_Case3_plant_codes_messy.xlsx",
+    "url": "files/ETL_Case3_plant_codes_messy.xlsx",
+    "bytes": 48326,
+    "zipped": false
+   }
+  ]
+ },
+ "journal": {
+  "label": "Journal entries",
+  "subject": "Excel",
+  "case": "Excel Part 2 · ETL Case 4",
+  "description": "789 journal entry lines for a hotel and conference center (JELineItems) plus BusinessUnits, ChartOfAccounts, PreparerInfo and Source tables. PreparerID is only unique together with BusinessUnitID.",
+  "files": [
+   {
+    "name": "ETL_Case4_journal_entries.xlsx",
+    "url": "files/ETL_Case4_journal_entries.xlsx",
+    "bytes": 114035,
+    "zipped": false
+   }
+  ]
+ },
+ "pay15": {
+  "label": "2015 payroll",
+  "subject": "Excel",
+  "case": "Excel Part 3 · IntegrateCo",
+  "description": "Pipe-delimited payroll for January to June 2015, one row per employee, pay date and Job. The three-digit job code is embedded in Job (e.g. 14H002 → 002). Plus job code descriptions and employee locations.",
+  "files": [
+   {
+    "name": "IntegrateCo_2015payroll.csv",
+    "url": "files/IntegrateCo_2015payroll.csv",
+    "bytes": 378963,
+    "zipped": false
+   },
+   {
+    "name": "IntegrateCo_jobcodes.csv",
+    "url": "files/IntegrateCo_jobcodes.csv",
+    "bytes": 283,
+    "zipped": false
+   },
+   {
+    "name": "IntegrateCo_locations.csv",
+    "url": "files/IntegrateCo_locations.csv",
+    "bytes": 1706,
+    "zipped": false
+   }
+  ]
+ },
+ "pay16": {
+  "label": "2016 payroll",
+  "subject": "Excel",
+  "case": "Excel Part 3 · IntegrateCo",
+  "description": "Pipe-delimited payroll for January to June 2016 from a new system: no dates, one row per employee and Project. Gross_Wages = Reg_Pay + OT_Pay in the 2015 file. The 2015 file, job codes and locations are included for comparisons.",
+  "files": [
+   {
+    "name": "IntegrateCo_2016payroll.csv",
+    "url": "files/IntegrateCo_2016payroll.csv",
+    "bytes": 49152,
+    "zipped": false
+   },
+   {
+    "name": "IntegrateCo_2015payroll.csv",
+    "url": "files/IntegrateCo_2015payroll.csv",
+    "bytes": 378963,
+    "zipped": false
+   },
+   {
+    "name": "IntegrateCo_jobcodes.csv",
+    "url": "files/IntegrateCo_jobcodes.csv",
+    "bytes": 283,
+    "zipped": false
+   },
+   {
+    "name": "IntegrateCo_locations.csv",
+    "url": "files/IntegrateCo_locations.csv",
+    "bytes": 1706,
+    "zipped": false
+   }
+  ]
+ },
+ "songs": {
+  "label": "Songs",
+  "subject": "SQL",
+  "case": "SQL Part 1 · CS50",
+  "description": "Tables: songs(id, name, artist_id, danceability, energy, key, loudness, speechiness, valence, tempo, duration_ms) and artists(id, name).",
+  "files": [
+   {
+    "name": "songs.db",
+    "url": "files/songs.db",
+    "bytes": 24576,
+    "zipped": false
+   }
+  ]
+ },
+ "movies": {
+  "label": "Movies",
+  "subject": "SQL",
+  "case": "SQL Part 1 · CS50",
+  "description": "Tables: movies(id, title, year), people(id, name, birth), stars(movie_id, person_id), directors(movie_id, person_id), ratings(movie_id, rating, votes).",
+  "files": [
+   {
+    "name": "movies.db",
+    "url": null,
+    "bytes": 68939776,
+    "external": true
+   }
+  ]
+ },
+ "chinook": {
+  "label": "Chinook",
+  "subject": "SQL",
+  "case": "SQL Part 1 · PwC",
+  "description": "Digital music store: Customer, Employee, Invoice, InvoiceLine, Track, Album, Artist, Genre, MediaType, Playlist, PlaylistTrack.",
+  "files": [
+   {
+    "name": "Chinook_Sqlite.sqlite",
+    "url": "files/Chinook_Sqlite.sqlite",
+    "bytes": 1067008,
+    "zipped": false
+   }
+  ]
+ },
+ "pcards": {
+  "label": "Purchasing cards",
+  "subject": "SQL",
+  "case": "SQL Part 2 · P-card",
+  "description": "Table pcards: Year, Month, FullName, ID, AgencyNumber, AgencyName, CardholderLastName, CardholderFirstInitial, Description, Amount, Vendor, TransactionDate, PostedDate, MCC. Oklahoma State University P-card transactions 2010–2014. Negative amounts are returns.",
+  "files": [
+   {
+    "name": "pcards.db.zip",
+    "url": "files/pcards.db.zip",
+    "bytes": 21852729,
+    "zipped": true
+   }
+  ]
+ }
+}

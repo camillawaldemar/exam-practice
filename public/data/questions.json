@@ -1,0 +1,5745 @@
+[
+ {
+  "id": "Q001",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "import"
+  ],
+  "prompt": "Import the NYC film permit file into Excel. How many records and columns does it contain?",
+  "minutes": 1.5,
+  "answer": "33,502 records and 14 columns.",
+  "method": "Data > From Text/CSV, comma delimiter with \" as text qualifier (EventAgency and ParkingHeld contain commas). Check the row count in the status bar or with COUNTA on EventID, and the columns in the header row.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How did you make sure the import split the columns correctly?",
+    "keyPoints": "Choose the correct delimiter, keep text qualifiers (\") so delimiters inside a field stay in the field, and set column types before loading (e.g. codes as text)."
+   },
+   {
+    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
+   }
+  ]
+ },
+ {
+  "id": "Q002",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "missing values",
+   "count"
+  ],
+  "prompt": "How many records have a missing ZipCode?",
+  "minutes": 1,
+  "answer": "11 records.",
+  "method": "=COUNTBLANK(N:N) on the ZipCode column (exclude the header), or filter on (Blanks).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "What is the unique identifier in this data, and how did you check it?",
+    "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
+   },
+   {
+    "question": "Why does it matter whether a value is blank or zero?",
+    "keyPoints": "A blank means unknown; a zero is a value. COUNT, AVERAGE and lookups treat them differently, so blanks must be handled explicitly."
+   }
+  ]
+ },
+ {
+  "id": "Q003",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "data profiling"
+  ],
+  "prompt": "Which column has the same value in every record?",
+  "minutes": 1,
+  "answer": "EventAgency.",
+  "method": "Filter each column and look at the distinct values, or use =COUNTA(UNIQUE(F2:F33503)) per column.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Why would you remove a column like this before analysis?",
+    "keyPoints": "It carries no information for comparing records, adds file size and can be dropped to reduce the data to what the analysis needs."
+   }
+  ]
+ },
+ {
+  "id": "Q004",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "dates",
+   "min/max"
+  ],
+  "prompt": "Find the oldest and the newest EnteredOn values (date and time).",
+  "minutes": 1,
+  "answer": "Oldest 2011-12-07 16:38, newest 2018-02-09 12:46.",
+  "method": "=MIN(E:E) and =MAX(E:E) formatted as date and time (the import must have converted EnteredOn to real dates).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
+   }
+  ]
+ },
+ {
+  "id": "Q005",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "summary",
+   "count"
+  ],
+  "prompt": "Show the number of permits by EventType, largest first.",
+  "minutes": 1,
+  "answer": "Shooting Permit is most common with 28,680 permits.",
+  "method": "PivotTable: EventType in Rows, Count of EventID in Values, sort descending.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "EventType",
+    "Permits"
+   ],
+   "rows": [
+    [
+     "Shooting Permit",
+     28680
+    ],
+    [
+     "Theater Load in and Load Outs",
+     3434
+    ],
+    [
+     "Rigging Permit",
+     1026
+    ],
+    [
+     "DCAS Prep/Shoot/Wrap Permit",
+     362
+    ]
+   ],
+   "totalRows": 4
+  },
+  "followups": [
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q006",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "text filter",
+   "percentage"
+  ],
+  "prompt": "What percentage of shooting permits list more than one community board?",
+  "minutes": 1.5,
+  "answer": "7.84% of shooting permits.",
+  "method": "Helper column =ISNUMBER(SEARCH(\",\",I2)) on CommunityBoard(s), then COUNTIFS for TRUE and shooting permits divided by all shooting permits.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Explain how your COUNTIFS/SUMIFS works.",
+    "keyPoints": "Each criteria range is paired with a condition; a row is included only if every condition is met. SUMIFS adds the sum range for those rows."
+   },
+   {
+    "question": "How did you detect more than one board in a single cell?",
+    "keyPoints": "Several boards are listed in one cell separated by commas, so a comma in the cell means more than one."
+   }
+  ]
+ },
+ {
+  "id": "Q007",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "conditional count"
+  ],
+  "prompt": "How many shooting permits are there in Brooklyn?",
+  "minutes": 1,
+  "answer": "10,367 shooting permits.",
+  "method": "=COUNTIFS(B:B,\"Shooting Permit\",H:H,\"Brooklyn\") or a filter on EventType and Borough.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Explain how your COUNTIFS/SUMIFS works.",
+    "keyPoints": "Each criteria range is paired with a condition; a row is included only if every condition is met. SUMIFS adds the sum range for those rows."
+   }
+  ]
+ },
+ {
+  "id": "Q008",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "summary",
+   "filter"
+  ],
+  "prompt": "Show shooting-permit counts by Category for Brooklyn, largest first.",
+  "minutes": 1.5,
+  "answer": "Television is the largest category with 6,041 permits.",
+  "method": "PivotTable with EventType and Borough as filters, Category in Rows, Count of EventID, sorted descending.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Category",
+    "Permits"
+   ],
+   "rows": [
+    [
+     "Television",
+     6041
+    ],
+    [
+     "Film",
+     2187
+    ],
+    [
+     "Commercial",
+     875
+    ],
+    [
+     "Still Photography",
+     651
+    ],
+    [
+     "WEB",
+     430
+    ],
+    [
+     "Student",
+     88
+    ],
+    [
+     "Music Video",
+     45
+    ],
+    [
+     "Documentary",
+     33
+    ]
+   ],
+   "totalRows": 9
+  },
+  "followups": [
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q009",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "date arithmetic",
+   "average"
+  ],
+  "prompt": "Find the average duration in hours of shooting permits in Brooklyn. Round to one decimal.",
+  "minutes": 1.5,
+  "answer": "15.3 hours.",
+  "method": "Helper column =(D2-C2)*24 for hours, then =AVERAGEIFS(helper,B:B,\"Shooting Permit\",H:H,\"Brooklyn\").",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
+   },
+   {
+    "question": "Is the average a good summary here? What could distort it?",
+    "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
+   }
+  ]
+ },
+ {
+  "id": "Q010",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "dates",
+   "summary"
+  ],
+  "prompt": "On which weekday do most shooting permits in Brooklyn start?",
+  "minutes": 1.5,
+  "answer": "Wednesday (2,041 permits).",
+  "method": "Helper column =TEXT(C2,\"dddd\"), then a PivotTable or COUNTIFS by weekday for the borough.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How did you turn a date into a weekday name?",
+    "keyPoints": "TEXT(date,\"dddd\") or WEEKDAY(date) and a lookup; the date itself stays a number."
+   },
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q011",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "conditional count"
+  ],
+  "prompt": "How many shooting permits are there in Manhattan?",
+  "minutes": 1,
+  "answer": "11,732 shooting permits.",
+  "method": "=COUNTIFS(B:B,\"Shooting Permit\",H:H,\"Manhattan\") or a filter on EventType and Borough.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Explain how your COUNTIFS/SUMIFS works.",
+    "keyPoints": "Each criteria range is paired with a condition; a row is included only if every condition is met. SUMIFS adds the sum range for those rows."
+   }
+  ]
+ },
+ {
+  "id": "Q012",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "summary",
+   "filter"
+  ],
+  "prompt": "Show shooting-permit counts by Category for Manhattan, largest first.",
+  "minutes": 1.5,
+  "answer": "Television is the largest category with 5,855 permits.",
+  "method": "PivotTable with EventType and Borough as filters, Category in Rows, Count of EventID, sorted descending.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Category",
+    "Permits"
+   ],
+   "rows": [
+    [
+     "Television",
+     5855
+    ],
+    [
+     "Film",
+     2102
+    ],
+    [
+     "Commercial",
+     1478
+    ],
+    [
+     "Still Photography",
+     1089
+    ],
+    [
+     "WEB",
+     596
+    ],
+    [
+     "Theater",
+     404
+    ],
+    [
+     "Documentary",
+     100
+    ],
+    [
+     "Student",
+     67
+    ]
+   ],
+   "totalRows": 10
+  },
+  "followups": [
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q013",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "date arithmetic",
+   "average"
+  ],
+  "prompt": "Find the average duration in hours of shooting permits in Manhattan. Round to one decimal.",
+  "minutes": 1.5,
+  "answer": "19.4 hours.",
+  "method": "Helper column =(D2-C2)*24 for hours, then =AVERAGEIFS(helper,B:B,\"Shooting Permit\",H:H,\"Manhattan\").",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
+   },
+   {
+    "question": "Is the average a good summary here? What could distort it?",
+    "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
+   }
+  ]
+ },
+ {
+  "id": "Q014",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "dates",
+   "summary"
+  ],
+  "prompt": "On which weekday do most shooting permits in Manhattan start?",
+  "minutes": 1.5,
+  "answer": "Thursday (2,272 permits).",
+  "method": "Helper column =TEXT(C2,\"dddd\"), then a PivotTable or COUNTIFS by weekday for the borough.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How did you turn a date into a weekday name?",
+    "keyPoints": "TEXT(date,\"dddd\") or WEEKDAY(date) and a lookup; the date itself stays a number."
+   },
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q015",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "date filter",
+   "count"
+  ],
+  "prompt": "How many shooting permits started in 2014?",
+  "minutes": 1,
+  "answer": "4,818 shooting permits.",
+  "method": "Helper column =YEAR(C2), then =COUNTIFS(B:B,\"Shooting Permit\",helper,2014).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
+   },
+   {
+    "question": "Explain how your COUNTIFS/SUMIFS works.",
+    "keyPoints": "Each criteria range is paired with a condition; a row is included only if every condition is met. SUMIFS adds the sum range for those rows."
+   }
+  ]
+ },
+ {
+  "id": "Q016",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "date arithmetic",
+   "average"
+  ],
+  "prompt": "Find the average lead time in days between EnteredOn and StartDateTime for shooting permits starting in 2014. Round to one decimal.",
+  "minutes": 1.5,
+  "answer": "4.7 days.",
+  "method": "Helper column =C2-E2 (days), then AVERAGEIFS on shooting permits and the start year.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
+   },
+   {
+    "question": "Is the average a good summary here? What could distort it?",
+    "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
+   }
+  ]
+ },
+ {
+  "id": "Q017",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "summary",
+   "ranking"
+  ],
+  "prompt": "Rank the boroughs by the number of shooting permits starting in 2014.",
+  "minutes": 1.5,
+  "answer": "Manhattan first with 2,027, then Brooklyn with 1,759.",
+  "method": "PivotTable: Borough in Rows, start year and EventType as filters, Count of EventID sorted descending.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Borough",
+    "Permits"
+   ],
+   "rows": [
+    [
+     "Manhattan",
+     2027
+    ],
+    [
+     "Brooklyn",
+     1759
+    ],
+    [
+     "Queens",
+     852
+    ],
+    [
+     "Bronx",
+     120
+    ],
+    [
+     "Staten Island",
+     60
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q018",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "date filter",
+   "count"
+  ],
+  "prompt": "How many shooting permits started in 2015?",
+  "minutes": 1,
+  "answer": "5,376 shooting permits.",
+  "method": "Helper column =YEAR(C2), then =COUNTIFS(B:B,\"Shooting Permit\",helper,2015).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
+   },
+   {
+    "question": "Explain how your COUNTIFS/SUMIFS works.",
+    "keyPoints": "Each criteria range is paired with a condition; a row is included only if every condition is met. SUMIFS adds the sum range for those rows."
+   }
+  ]
+ },
+ {
+  "id": "Q019",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "date arithmetic",
+   "average"
+  ],
+  "prompt": "Find the average lead time in days between EnteredOn and StartDateTime for shooting permits starting in 2015. Round to one decimal.",
+  "minutes": 1.5,
+  "answer": "4.6 days.",
+  "method": "Helper column =C2-E2 (days), then AVERAGEIFS on shooting permits and the start year.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
+   },
+   {
+    "question": "Is the average a good summary here? What could distort it?",
+    "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
+   }
+  ]
+ },
+ {
+  "id": "Q020",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "summary",
+   "ranking"
+  ],
+  "prompt": "Rank the boroughs by the number of shooting permits starting in 2015.",
+  "minutes": 1.5,
+  "answer": "Manhattan first with 2,202, then Brooklyn with 1,870.",
+  "method": "PivotTable: Borough in Rows, start year and EventType as filters, Count of EventID sorted descending.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Borough",
+    "Permits"
+   ],
+   "rows": [
+    [
+     "Manhattan",
+     2202
+    ],
+    [
+     "Brooklyn",
+     1870
+    ],
+    [
+     "Queens",
+     1072
+    ],
+    [
+     "Bronx",
+     169
+    ],
+    [
+     "Staten Island",
+     63
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q021",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "date filter",
+   "count"
+  ],
+  "prompt": "How many shooting permits started in 2016?",
+  "minutes": 1,
+  "answer": "4,504 shooting permits.",
+  "method": "Helper column =YEAR(C2), then =COUNTIFS(B:B,\"Shooting Permit\",helper,2016).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
+   },
+   {
+    "question": "Explain how your COUNTIFS/SUMIFS works.",
+    "keyPoints": "Each criteria range is paired with a condition; a row is included only if every condition is met. SUMIFS adds the sum range for those rows."
+   }
+  ]
+ },
+ {
+  "id": "Q022",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "date arithmetic",
+   "average"
+  ],
+  "prompt": "Find the average lead time in days between EnteredOn and StartDateTime for shooting permits starting in 2016. Round to one decimal.",
+  "minutes": 1.5,
+  "answer": "4.5 days.",
+  "method": "Helper column =C2-E2 (days), then AVERAGEIFS on shooting permits and the start year.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
+   },
+   {
+    "question": "Is the average a good summary here? What could distort it?",
+    "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
+   }
+  ]
+ },
+ {
+  "id": "Q023",
+  "subject": "Excel",
+  "dataset": "nyc",
+  "skills": [
+   "summary",
+   "ranking"
+  ],
+  "prompt": "Rank the boroughs by the number of shooting permits starting in 2016.",
+  "minutes": 1.5,
+  "answer": "Manhattan first with 1,750, then Brooklyn with 1,685.",
+  "method": "PivotTable: Borough in Rows, start year and EventType as filters, Count of EventID sorted descending.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Borough",
+    "Permits"
+   ],
+   "rows": [
+    [
+     "Manhattan",
+     1750
+    ],
+    [
+     "Brooklyn",
+     1685
+    ],
+    [
+     "Queens",
+     818
+    ],
+    [
+     "Bronx",
+     178
+    ],
+    [
+     "Staten Island",
+     73
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q024",
+  "subject": "Excel",
+  "dataset": "balance",
+  "skills": [
+   "data quality",
+   "ETL"
+  ],
+  "prompt": "Open the balance sheet extract. List the data problems you would fix before analysing it.",
+  "minutes": 2,
+  "answer": "Missing tickers (Armada Hoffler); tickers with spaces (A M Z N, AM ZN); Apple, Inc. contains an unquoted comma so its rows split into an extra column; Cash uses K and M suffixes; numbers stored as text with thousands separators; negatives in parentheses for some rows and with a minus sign for others; '-' and blanks for inventories; Total Current Assets appears to be in different units than the other columns (millions); one duplicated row (APVO 2018).",
+  "method": "Open the file in a text editor first to see the delimiter and quoting, then inspect each column for units, formats and blanks.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Which data quality problems did you find, and how did you fix them?",
+    "keyPoints": "Typical issues: inconsistent units or codes, numbers stored as text, missing values, duplicates, delimiters inside fields. Fix with clear, documented transformations in new columns."
+   },
+   {
+    "question": "How did you make sure the import split the columns correctly?",
+    "keyPoints": "Choose the correct delimiter, keep text qualifiers (\") so delimiters inside a field stay in the field, and set column types before loading (e.g. codes as text)."
+   }
+  ]
+ },
+ {
+  "id": "Q025",
+  "subject": "Excel",
+  "dataset": "balance",
+  "skills": [
+   "duplicates"
+  ],
+  "prompt": "How many exact duplicate rows does the extract contain, and which?",
+  "minutes": 1,
+  "answer": "1 duplicate row: APVO (Aptevo Therapeutics) 2018 appears twice.",
+  "method": "Concatenate the fields in a helper column and use =COUNTIF(helper,helper2)>1, or Data > Remove Duplicates on a copy.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How did you find duplicates, and should you always delete them?",
+    "keyPoints": "Compare full rows or the unique identifier (e.g. COUNTIFS > 1 or Remove Duplicates on a copy). Not always: identical rows can be legitimate, so investigate before removing."
+   },
+   {
+    "question": "What is the unique identifier in this data, and how did you check it?",
+    "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
+   }
+  ]
+ },
+ {
+  "id": "Q026",
+  "subject": "Excel",
+  "dataset": "balance",
+  "skills": [
+   "text to number"
+  ],
+  "prompt": "Convert the Cash values with K or M suffixes to plain numbers in dollars. What is Aehr Test Systems' cash in 2017?",
+  "minutes": 1.5,
+  "answer": "17,800,000 dollars (17800 K × 1,000).",
+  "method": "=IF(RIGHT(TRIM(D2))=\"K\",VALUE(LEFT(D2,LEN(D2)-2))*1000,IF(RIGHT(TRIM(D2))=\"M\",VALUE(LEFT(D2,LEN(D2)-2))*1000000,VALUE(D2)))",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Which data quality problems did you find, and how did you fix them?",
+    "keyPoints": "Typical issues: inconsistent units or codes, numbers stored as text, missing values, duplicates, delimiters inside fields. Fix with clear, documented transformations in new columns."
+   },
+   {
+    "question": "Should this code be stored as a number or as text? Why?",
+    "keyPoints": "As text: stored as a number, 002 becomes 2 and no longer matches the job code table, and leading zeros are lost."
+   }
+  ]
+ },
+ {
+  "id": "Q027",
+  "subject": "Excel",
+  "dataset": "balance",
+  "skills": [
+   "import",
+   "delimiters"
+  ],
+  "prompt": "Which rows break the column structure when the file is split on commas, and how would you fix it?",
+  "minutes": 1.5,
+  "answer": "The three Apple, Inc. rows: the comma inside the company name is not enclosed in quotes, so the name splits into two columns and every later value shifts one column right. Fix by wrapping the name in a text qualifier (\"Apple, Inc.\") or by merging the two columns for those rows.",
+  "method": "Import with Text to Columns / Power Query and check rows where the last column is filled.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How did you make sure the import split the columns correctly?",
+    "keyPoints": "Choose the correct delimiter, keep text qualifiers (\") so delimiters inside a field stay in the field, and set column types before loading (e.g. codes as text)."
+   }
+  ]
+ },
+ {
+  "id": "Q028",
+  "subject": "Excel",
+  "dataset": "balance",
+  "skills": [
+   "number formats"
+  ],
+  "prompt": "Total Depreciation is written as (14200000000) in some rows and -23000000 in others. Convert the column to numbers.",
+  "minutes": 1.5,
+  "answer": "Parentheses mean negative: (14200000000) becomes -14,200,000,000.",
+  "method": "=IF(LEFT(H2)=\"(\",-VALUE(SUBSTITUTE(SUBSTITUTE(H2,\"(\",\"\"),\")\",\"\")),VALUE(H2))",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Which data quality problems did you find, and how did you fix them?",
+    "keyPoints": "Typical issues: inconsistent units or codes, numbers stored as text, missing values, duplicates, delimiters inside fields. Fix with clear, documented transformations in new columns."
+   }
+  ]
+ },
+ {
+  "id": "Q029",
+  "subject": "Excel",
+  "dataset": "plant",
+  "skills": [
+   "text extraction"
+  ],
+  "prompt": "Split EmployeeCode into Location, EmpID, PlantID and PayPeriod using formulas. What are the parts of JAP1080-19M?",
+  "minutes": 2,
+  "answer": "Location JAP, EmpID 1080, PlantID 19, PayPeriod M.",
+  "method": "Location =LEFT(A2,3); EmpID =MID(A2,4,4); PlantID =MID(A2,FIND(\"-\",A2)+1,LEN(A2)-FIND(\"-\",A2)-1); PayPeriod =RIGHT(A2,1); LocationPlantID =B&\"-\"&C (or CONCATENATE).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Walk me through your text formula. What do LEFT, MID, RIGHT and FIND each do here?",
+    "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
+   },
+   {
+    "question": "What is the unique identifier in this data, and how did you check it?",
+    "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
+   }
+  ]
+ },
+ {
+  "id": "Q030",
+  "subject": "Excel",
+  "dataset": "plant",
+  "skills": [
+   "text extraction",
+   "summary"
+  ],
+  "prompt": "Show the number of employees by Location, largest first.",
+  "minutes": 1.5,
+  "answer": "USA has the most employees (86).",
+  "method": "Extract Location with =LEFT(A2,3), then a PivotTable or COUNTIF per location.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Location",
+    "Employees"
+   ],
+   "rows": [
+    [
+     "USA",
+     86
+    ],
+    [
+     "ARG",
+     85
+    ],
+    [
+     "JAP",
+     81
+    ],
+    [
+     "AUS",
+     73
+    ],
+    [
+     "CAN",
+     71
+    ],
+    [
+     "ENG",
+     68
+    ],
+    [
+     "MEX",
+     67
+    ],
+    [
+     "GER",
+     66
+    ]
+   ],
+   "totalRows": 8
+  },
+  "followups": [
+   {
+    "question": "Walk me through your text formula. What do LEFT, MID, RIGHT and FIND each do here?",
+    "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
+   },
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q031",
+  "subject": "Excel",
+  "dataset": "plant",
+  "skills": [
+   "text extraction",
+   "count"
+  ],
+  "prompt": "How many employees are paid weekly and how many monthly?",
+  "minutes": 1,
+  "answer": "Weekly 258, monthly 339.",
+  "method": "=RIGHT(A2,1) for PayPeriod, then =COUNTIF(range,\"W\") and =COUNTIF(range,\"M\").",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Walk me through your text formula. What do LEFT, MID, RIGHT and FIND each do here?",
+    "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
+   },
+   {
+    "question": "Explain how your COUNTIFS/SUMIFS works.",
+    "keyPoints": "Each criteria range is paired with a condition; a row is included only if every condition is met. SUMIFS adds the sum range for those rows."
+   }
+  ]
+ },
+ {
+  "id": "Q032",
+  "subject": "Excel",
+  "dataset": "plant",
+  "skills": [
+   "unique identifier"
+  ],
+  "prompt": "Create LocationPlantID (e.g. USA-12). How many different plants are there?",
+  "minutes": 1.5,
+  "answer": "133 plants.",
+  "method": "=LEFT(A2,3)&\"-\"&MID(A2,FIND(\"-\",A2)+1,LEN(A2)-FIND(\"-\",A2)-1), then =COUNTA(UNIQUE(range)).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "What is the unique identifier in this data, and how did you check it?",
+    "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
+   },
+   {
+    "question": "Walk me through your text formula. What do LEFT, MID, RIGHT and FIND each do here?",
+    "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
+   },
+   {
+    "question": "Why is PlantID alone not a unique plant identifier?",
+    "keyPoints": "Each country numbers its plants from 10, so plant 12 exists in several countries; Location + PlantID identifies one plant."
+   }
+  ]
+ },
+ {
+  "id": "Q033",
+  "subject": "Excel",
+  "dataset": "plant",
+  "skills": [
+   "text extraction",
+   "summary"
+  ],
+  "prompt": "How many plants are there in USA, and which plant has the most employees?",
+  "minutes": 1.5,
+  "answer": "17 plants; USA-12 has the most employees (10).",
+  "method": "Extract Location and PlantID, filter Location, then a PivotTable of LocationPlantID with Count.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Walk me through your text formula. What do LEFT, MID, RIGHT and FIND each do here?",
+    "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
+   },
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q034",
+  "subject": "Excel",
+  "dataset": "plant",
+  "skills": [
+   "text extraction",
+   "summary"
+  ],
+  "prompt": "How many plants are there in GER, and which plant has the most employees?",
+  "minutes": 1.5,
+  "answer": "17 plants; GER-24 has the most employees (10).",
+  "method": "Extract Location and PlantID, filter Location, then a PivotTable of LocationPlantID with Count.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Walk me through your text formula. What do LEFT, MID, RIGHT and FIND each do here?",
+    "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
+   },
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q035",
+  "subject": "Excel",
+  "dataset": "plant_messy",
+  "skills": [
+   "text extraction",
+   "messy data"
+  ],
+  "prompt": "Extract the location part of each EmployeeCode. Which location codes occur?",
+  "minutes": 2,
+  "answer": "ARG, AUS, Canada, ENG, GER, Japan, MEX, US. The codes have different lengths (e.g. Canada, Japan, US), so a fixed LEFT(…,3) does not work.",
+  "method": "Find the position of the first digit with =MIN(FIND({0,1,2,3,4,5,6,7,8,9},A2&\"0123456789\")) and take =LEFT(A2,position-1).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Walk me through your text formula. What do LEFT, MID, RIGHT and FIND each do here?",
+    "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
+   },
+   {
+    "question": "Which data quality problems did you find, and how did you fix them?",
+    "keyPoints": "Typical issues: inconsistent units or codes, numbers stored as text, missing values, duplicates, delimiters inside fields. Fix with clear, documented transformations in new columns."
+   }
+  ]
+ },
+ {
+  "id": "Q036",
+  "subject": "Excel",
+  "dataset": "plant_messy",
+  "skills": [
+   "standardisation"
+  ],
+  "prompt": "Standardise the pay period so We counts as W and Mo as M. How many weekly and monthly employees?",
+  "minutes": 1.5,
+  "answer": "Weekly 258, monthly 339.",
+  "method": "=IF(ISNUMBER(SEARCH(\"W\",RIGHT(A2,2))),\"W\",\"M\") — the code ends in W, We, M or Mo, so the last two characters are enough to classify it.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Which data quality problems did you find, and how did you fix them?",
+    "keyPoints": "Typical issues: inconsistent units or codes, numbers stored as text, missing values, duplicates, delimiters inside fields. Fix with clear, documented transformations in new columns."
+   },
+   {
+    "question": "Walk me through your text formula. What do LEFT, MID, RIGHT and FIND each do here?",
+    "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
+   }
+  ]
+ },
+ {
+  "id": "Q037",
+  "subject": "Excel",
+  "dataset": "plant_messy",
+  "skills": [
+   "text extraction"
+  ],
+  "prompt": "Extract EmpID as a number for Japan177-3Mo. Explain your formula.",
+  "minutes": 1.5,
+  "answer": "177.",
+  "method": "Start = position of first digit (MIN/FIND trick); end = FIND(\"-\"); =VALUE(MID(A2,start,FIND(\"-\",A2)-start)).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Walk me through your text formula. What do LEFT, MID, RIGHT and FIND each do here?",
+    "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
+   },
+   {
+    "question": "Should this code be stored as a number or as text? Why?",
+    "keyPoints": "As text: stored as a number, 002 becomes 2 and no longer matches the job code table, and leading zeros are lost."
+   }
+  ]
+ },
+ {
+  "id": "Q038",
+  "subject": "Excel",
+  "dataset": "plant_messy",
+  "skills": [
+   "text extraction",
+   "count"
+  ],
+  "prompt": "How many employees work in Canada, and in how many plants?",
+  "minutes": 1.5,
+  "answer": "71 employees in 16 plants.",
+  "method": "Extract Location and PlantID with formulas, then COUNTIF and a count of unique LocationPlantID.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Walk me through your text formula. What do LEFT, MID, RIGHT and FIND each do here?",
+    "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
+   },
+   {
+    "question": "What is the unique identifier in this data, and how did you check it?",
+    "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
+   }
+  ]
+ },
+ {
+  "id": "Q039",
+  "subject": "Excel",
+  "dataset": "journal",
+  "skills": [
+   "lookup"
+  ],
+  "prompt": "Add GLAccountName and AccountType to every journal line with a lookup. What are they for the first line (JE 2033520, account 76930)?",
+  "minutes": 1.5,
+  "answer": "Telecommunications - Other (Expenses).",
+  "method": "=INDEX(ChartOfAccounts!A:A,MATCH(B2,ChartOfAccounts!B:B,0)) — the name is left of the key, so VLOOKUP cannot return it; or =XLOOKUP(B2,ChartOfAccounts!B:B,ChartOfAccounts!A:A).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Why use INDEX/MATCH or XLOOKUP rather than VLOOKUP here?",
+    "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
+   }
+  ]
+ },
+ {
+  "id": "Q040",
+  "subject": "Excel",
+  "dataset": "journal",
+  "skills": [
+   "reconciliation"
+  ],
+  "prompt": "Do total debits equal total credits? Show both totals.",
+  "minutes": 1,
+  "answer": "Debits 1,130,428.13, credits -1,130,428.13; they balance.",
+  "method": "=SUM(H:H) and =SUM(I:I); credits are stored as negative numbers, so the sum of Amount should be 0.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Why should debits and credits balance, and what would it mean if they did not?",
+    "keyPoints": "Double-entry bookkeeping records every entry with equal debits and credits. An imbalance points to an incomplete extract or an error in the journal."
+   }
+  ]
+ },
+ {
+  "id": "Q041",
+  "subject": "Excel",
+  "dataset": "journal",
+  "skills": [
+   "lookup",
+   "summary"
+  ],
+  "prompt": "Show the total Amount by AccountType.",
+  "minutes": 1.5,
+  "answer": "Revenue: -398,321.61; Assets: -146,565.09; Liabilities: 15,278.57; Expenses: 529,608.13.",
+  "method": "Look up AccountType for each line, then a PivotTable with AccountType in Rows and Sum of Amount.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "AccountType",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "Revenue",
+     -398321.61
+    ],
+    [
+     "Assets",
+     -146565.09
+    ],
+    [
+     "Liabilities",
+     15278.57
+    ],
+    [
+     "Expenses",
+     529608.13
+    ]
+   ],
+   "totalRows": 4
+  },
+  "followups": [
+   {
+    "question": "Why use INDEX/MATCH or XLOOKUP rather than VLOOKUP here?",
+    "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
+   },
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   },
+   {
+    "question": "Why should debits and credits balance, and what would it mean if they did not?",
+    "keyPoints": "Double-entry bookkeeping records every entry with equal debits and credits. An imbalance points to an incomplete extract or an error in the journal."
+   }
+  ]
+ },
+ {
+  "id": "Q042",
+  "subject": "Excel",
+  "dataset": "journal",
+  "skills": [
+   "lookup",
+   "count"
+  ],
+  "prompt": "Show the number of journal lines by Source, largest first.",
+  "minutes": 1.5,
+  "answer": "CHECK has the most lines (228).",
+  "method": "Look up Source from SourceID, then a PivotTable or COUNTIF per source.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Source",
+    "Lines"
+   ],
+   "rows": [
+    [
+     "CHECK",
+     228
+    ],
+    [
+     "CREDIT CARD RECEIPT",
+     206
+    ],
+    [
+     "PURCHASE CARD",
+     152
+    ],
+    [
+     "PAYROLL S/B JV",
+     96
+    ],
+    [
+     "CASH RECEIPT",
+     52
+    ],
+    [
+     "PAYROLL JV",
+     24
+    ],
+    [
+     "PAYROLL MANUAL JV",
+     18
+    ],
+    [
+     "REGULAR JV",
+     13
+    ]
+   ],
+   "totalRows": 8
+  },
+  "followups": [
+   {
+    "question": "Why use INDEX/MATCH or XLOOKUP rather than VLOOKUP here?",
+    "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
+   },
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q043",
+  "subject": "Excel",
+  "dataset": "journal",
+  "skills": [
+   "two-key lookup"
+  ],
+  "prompt": "Look up the preparer for every line. Who prepared the most lines?",
+  "minutes": 2,
+  "answer": "Carolyn Slater with 182 lines.",
+  "method": "Match on both keys: =INDEX(PreparerInfo!A:A,MATCH(D2&\"|\"&C2,PreparerInfo!B:B&\"|\"&PreparerInfo!C:C,0)) (array formula) or =XLOOKUP(1,(PreparerInfo!B:B=D2)*(PreparerInfo!C:C=C2),PreparerInfo!A:A).",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Preparer",
+    "Lines"
+   ],
+   "rows": [
+    [
+     "Carolyn Slater",
+     182
+    ],
+    [
+     "Elizabeth Rees",
+     158
+    ],
+    [
+     "GUESTSYS",
+     82
+    ],
+    [
+     "POS",
+     56
+    ],
+    [
+     "Alexander Knox",
+     40
+    ],
+    [
+     "Victoria Simpson",
+     36
+    ],
+    [
+     "Trevor Roberts",
+     24
+    ],
+    [
+     "Rodney Wilkins",
+     16
+    ]
+   ],
+   "totalRows": 12
+  },
+  "followups": [
+   {
+    "question": "Why is PreparerID alone not enough to find the preparer?",
+    "keyPoints": "Numbering restarts in each business unit, so PreparerID 101 exists in several units. The combination PreparerID + BusinessUnitID is unique, so the lookup must match on both."
+   },
+   {
+    "question": "Why use INDEX/MATCH or XLOOKUP rather than VLOOKUP here?",
+    "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
+   }
+  ]
+ },
+ {
+  "id": "Q044",
+  "subject": "Excel",
+  "dataset": "journal",
+  "skills": [
+   "lookup",
+   "summary"
+  ],
+  "prompt": "Show total debits by BusinessUnit, largest first.",
+  "minutes": 1.5,
+  "answer": "FOOD SERVICE has the largest debits (477,539.28).",
+  "method": "Look up BusinessUnit from BusinessUnitID, then a PivotTable with Sum of Debit sorted descending.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "BusinessUnit",
+    "Debit"
+   ],
+   "rows": [
+    [
+     "FOOD SERVICE",
+     477539.28
+    ],
+    [
+     "HOTEL",
+     439054.18
+    ],
+    [
+     "OPER - GENERAL",
+     78992.46
+    ],
+    [
+     "PAYROLL S/B JV",
+     57357.63
+    ],
+    [
+     "HOUSEKEEPING",
+     44055.95
+    ],
+    [
+     "MAINTENANCE",
+     18247.2
+    ],
+    [
+     "HOTEL PANTRY",
+     8410.47
+    ],
+    [
+     "INTEREST",
+     6770.96
+    ]
+   ],
+   "totalRows": 8
+  },
+  "followups": [
+   {
+    "question": "Why use INDEX/MATCH or XLOOKUP rather than VLOOKUP here?",
+    "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
+   },
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q045",
+  "subject": "Excel",
+  "dataset": "journal",
+  "skills": [
+   "reconciliation",
+   "summary"
+  ],
+  "prompt": "Which journal entries (JENumber) do not balance to zero?",
+  "minutes": 1.5,
+  "answer": "None. All 394 entries sum to zero.",
+  "method": "PivotTable with JENumber in Rows and Sum of Amount, then filter values not equal to 0 (or SUMIF per JENumber).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Why should debits and credits balance, and what would it mean if they did not?",
+    "keyPoints": "Double-entry bookkeeping records every entry with equal debits and credits. An imbalance points to an incomplete extract or an error in the journal."
+   },
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q046",
+  "subject": "Excel",
+  "dataset": "journal",
+  "skills": [
+   "lookup",
+   "dates",
+   "summary"
+  ],
+  "prompt": "Show total revenue (AccountType Revenue) by EffectiveDate.",
+  "minutes": 2,
+  "answer": "Revenue is posted as credits (negative). Total -398,321.61 over 9 days.",
+  "method": "Look up AccountType, filter Revenue, PivotTable with EffectiveDate in Rows and Sum of Amount.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Date",
+    "Amount"
+   ],
+   "rows": [
+    [
+     "2020-06-20",
+     -14612.65
+    ],
+    [
+     "2020-06-21",
+     -6512.66
+    ],
+    [
+     "2020-06-22",
+     -185783.34
+    ],
+    [
+     "2020-06-23",
+     -36355.19
+    ],
+    [
+     "2020-06-24",
+     -5953.8
+    ],
+    [
+     "2020-06-27",
+     -58185.4
+    ],
+    [
+     "2020-06-28",
+     -10490.14
+    ],
+    [
+     "2020-06-29",
+     -54775.1
+    ]
+   ],
+   "totalRows": 9
+  },
+  "followups": [
+   {
+    "question": "Why use INDEX/MATCH or XLOOKUP rather than VLOOKUP here?",
+    "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
+   },
+   {
+    "question": "Why should debits and credits balance, and what would it mean if they did not?",
+    "keyPoints": "Double-entry bookkeeping records every entry with equal debits and credits. An imbalance points to an incomplete extract or an error in the journal."
+   },
+   {
+    "question": "Why does revenue show as a negative number?",
+    "keyPoints": "Revenue accounts increase with credits, and credits are stored as negative amounts in this file."
+   }
+  ]
+ },
+ {
+  "id": "Q047",
+  "subject": "Excel",
+  "dataset": "pay15",
+  "skills": [
+   "import"
+  ],
+  "prompt": "Import the pipe-delimited 2015 payroll file. How many rows and how many distinct employees does it contain?",
+  "minutes": 1.5,
+  "answer": "4,981 rows and 94 distinct employees (Emp_No).",
+  "method": "Data > From Text/CSV with delimiter |, or Text to Columns with Other: |. Distinct employees: =COUNTA(UNIQUE(C2:C…)).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Why might a company export data with a pipe (|) delimiter instead of commas?",
+    "keyPoints": "Pipes rarely occur in business text, so fields containing commas (names, amounts like 42,000) are not split by mistake. The AICPA Audit Data Standards recommend the pipe."
+   },
+   {
+    "question": "What is the unique identifier in this data, and how did you check it?",
+    "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
+   }
+  ]
+ },
+ {
+  "id": "Q048",
+  "subject": "Excel",
+  "dataset": "pay15",
+  "skills": [
+   "dates",
+   "summary"
+  ],
+  "prompt": "Show total gross pay (Reg_Pay + OT_Pay) by month, January first.",
+  "minutes": 1.5,
+  "answer": "Highest month: 5 with 221,517.17.",
+  "method": "Helper columns =K2+L2 and =MONTH(A2), then a PivotTable with Month in Rows and Sum of gross pay.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Month",
+    "GrossPay"
+   ],
+   "rows": [
+    [
+     1,
+     178365.77
+    ],
+    [
+     2,
+     172077.31
+    ],
+    [
+     3,
+     177246.39
+    ],
+    [
+     4,
+     174235.29
+    ],
+    [
+     5,
+     221517.17
+    ],
+    [
+     6,
+     163292.26
+    ]
+   ],
+   "totalRows": 6
+  },
+  "followups": [
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   },
+   {
+    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
+   }
+  ]
+ },
+ {
+  "id": "Q049",
+  "subject": "Excel",
+  "dataset": "pay15",
+  "skills": [
+   "text extraction",
+   "summary"
+  ],
+  "prompt": "Extract the three-digit job code from Job (e.g. 14H002 → 002) and show total gross pay by job code.",
+  "minutes": 2,
+  "answer": "Largest: job code 002 with 431,972.96.",
+  "method": "=IF(ISNUMBER(VALUE(MID(H2,3,1))),MID(H2,3,3),MID(H2,4,3)) — position 3 is a letter when a department code (H or S) is present. Keep the result as text.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "JobCode",
+    "GrossPay"
+   ],
+   "rows": [
+    [
+     "001",
+     397979.46
+    ],
+    [
+     "002",
+     431972.96
+    ],
+    [
+     "003",
+     32674.78
+    ],
+    [
+     "004",
+     54440.05
+    ],
+    [
+     "005",
+     8947.52
+    ],
+    [
+     "006",
+     102721.73
+    ],
+    [
+     "007",
+     26263.56
+    ],
+    [
+     "008",
+     31702.63
+    ]
+   ],
+   "totalRows": 13
+  },
+  "followups": [
+   {
+    "question": "Walk me through your text formula. What do LEFT, MID, RIGHT and FIND each do here?",
+    "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
+   },
+   {
+    "question": "Should this code be stored as a number or as text? Why?",
+    "keyPoints": "As text: stored as a number, 002 becomes 2 and no longer matches the job code table, and leading zeros are lost."
+   },
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q050",
+  "subject": "Excel",
+  "dataset": "pay15",
+  "skills": [
+   "summary",
+   "ranking"
+  ],
+  "prompt": "Which employees earned the most overtime pay? Show employee number, name, overtime hours and overtime pay for everyone with overtime, highest pay first.",
+  "minutes": 1.5,
+  "answer": "Cindy Lunt has the most overtime pay (4,186.24 for 91.5 hours).",
+  "method": "PivotTable: Emp_No and name in Rows, Sum of OT_Hrs and OT_Pay, value filter OT_Hrs > 0, sort by OT_Pay.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Emp_No",
+    "Employee_Name",
+    "OT_Hrs",
+    "OT_Pay"
+   ],
+   "rows": [
+    [
+     27,
+     "Cindy Lunt",
+     91.5,
+     4186.24
+    ],
+    [
+     269,
+     "Jo Manning",
+     62.0,
+     2604.0
+    ],
+    [
+     199,
+     "Nettie Stevens",
+     45.0,
+     2409.75
+    ],
+    [
+     239,
+     "Clarence Padilla",
+     27.75,
+     928.87
+    ],
+    [
+     357,
+     "Stanley Peterson",
+     30.5,
+     915.0
+    ],
+    [
+     180,
+     "Elisa Warren",
+     20.5,
+     714.94
+    ],
+    [
+     343,
+     "Tommy Graves",
+     19.5,
+     666.75
+    ],
+    [
+     281,
+     "Marcia Neal",
+     16.0,
+     624.0
+    ]
+   ],
+   "totalRows": 18
+  },
+  "followups": [
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q051",
+  "subject": "Excel",
+  "dataset": "pay15",
+  "skills": [
+   "summary"
+  ],
+  "prompt": "Show total Reg_Hrs by Home_Div, largest totals first.",
+  "minutes": 1,
+  "answer": "Division 1 has the most regular hours (25,994.25).",
+  "method": "PivotTable: Home_Div in Rows, Sum of Reg_Hrs, sort descending.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Home_Div",
+    "Reg_Hrs"
+   ],
+   "rows": [
+    [
+     1,
+     25994.25
+    ],
+    [
+     5,
+     2488.0
+    ],
+    [
+     4,
+     2080.0
+    ],
+    [
+     2,
+     1959.5
+    ]
+   ],
+   "totalRows": 4
+  },
+  "followups": [
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q052",
+  "subject": "Excel",
+  "dataset": "pay15",
+  "skills": [
+   "validation",
+   "lookup"
+  ],
+  "prompt": "How many rows have a job code that is not in the job code table (001–012)?",
+  "minutes": 1.5,
+  "answer": "1 row (Job 14S1440, which gives job code 144).",
+  "method": "Extract the job code as text, then =ISNA(MATCH(code,JobCodes!A:A,0)) or COUNTIF(JobCodes!A:A,code)=0.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Should this code be stored as a number or as text? Why?",
+    "keyPoints": "As text: stored as a number, 002 becomes 2 and no longer matches the job code table, and leading zeros are lost."
+   },
+   {
+    "question": "Why use INDEX/MATCH or XLOOKUP rather than VLOOKUP here?",
+    "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
+   }
+  ]
+ },
+ {
+  "id": "Q053",
+  "subject": "Excel",
+  "dataset": "pay15",
+  "skills": [
+   "summary",
+   "filter"
+  ],
+  "prompt": "Find employees who reported overtime on a pay date without first working 40 regular hours on that date. How many employee/pay date combinations?",
+  "minutes": 2,
+  "answer": "103 combinations.",
+  "method": "PivotTable with name and Pay_Date in Rows, Sum of Reg_Hrs and OT_Hrs; then filter Reg_Hrs < 40 and OT_Hrs > 0 (or SUMIFS per name and date in helper columns).",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Employee_Name",
+    "Pay_Date",
+    "Reg_Hrs",
+    "OT_Hrs"
+   ],
+   "rows": [
+    [
+     "Cindy Lunt",
+     "2015-01-23",
+     13.0,
+     4.5
+    ],
+    [
+     "Cindy Lunt",
+     "2015-01-30",
+     18.0,
+     4.0
+    ],
+    [
+     "Cindy Lunt",
+     "2015-02-06",
+     11.5,
+     4.5
+    ],
+    [
+     "Cindy Lunt",
+     "2015-02-13",
+     9.0,
+     4.5
+    ],
+    [
+     "Cindy Lunt",
+     "2015-02-20",
+     12.0,
+     4.5
+    ],
+    [
+     "Cindy Lunt",
+     "2015-02-27",
+     14.0,
+     4.0
+    ],
+    [
+     "Cindy Lunt",
+     "2015-03-06",
+     2.0,
+     2.5
+    ],
+    [
+     "Cindy Lunt",
+     "2015-03-13",
+     11.5,
+     1.5
+    ]
+   ],
+   "totalRows": 103
+  },
+  "followups": [
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   },
+   {
+    "question": "Why must you sum the rows per employee and pay date first?",
+    "keyPoints": "Each row is one job code, so the 40-hour test applies to the total of all rows for that pay date, not to individual rows."
+   }
+  ]
+ },
+ {
+  "id": "Q054",
+  "subject": "Excel",
+  "dataset": "pay15",
+  "skills": [
+   "lookup",
+   "summary"
+  ],
+  "prompt": "Which job codes have the most overtime pay? List all job codes from the job code table with description, overtime hours and overtime pay, largest first.",
+  "minutes": 2,
+  "answer": "006 Service has the most overtime pay (6,007.52).",
+  "method": "Start from the job code table and use SUMIFS on the extracted job code, so codes without overtime show 0.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Job_Code",
+    "Job_Description",
+    "OT_Hrs",
+    "OT_Pay"
+   ],
+   "rows": [
+    [
+     "006",
+     "Service",
+     148.5,
+     6007.52
+    ],
+    [
+     "001",
+     "Office",
+     80.0,
+     2899.16
+    ],
+    [
+     "004",
+     "Proj Management",
+     66.5,
+     2836.15
+    ],
+    [
+     "002",
+     "Sales",
+     37.5,
+     1727.01
+    ],
+    [
+     "005",
+     "Installation",
+     14.0,
+     589.26
+    ],
+    [
+     "008",
+     "Employee Training",
+     8.5,
+     388.88
+    ],
+    [
+     "003",
+     "Travel",
+     1.0,
+     53.55
+    ],
+    [
+     "007",
+     "Customer Training",
+     0.0,
+     0.0
+    ]
+   ],
+   "totalRows": 12
+  },
+  "followups": [
+   {
+    "question": "Why does an INNER JOIN give a different answer here?",
+    "keyPoints": "An INNER JOIN drops rows without a match, so items with zero activity disappear; a LEFT JOIN keeps them."
+   },
+   {
+    "question": "Should this code be stored as a number or as text? Why?",
+    "keyPoints": "As text: stored as a number, 002 becomes 2 and no longer matches the job code table, and leading zeros are lost."
+   },
+   {
+    "question": "Explain how your COUNTIFS/SUMIFS works.",
+    "keyPoints": "Each criteria range is paired with a condition; a row is included only if every condition is met. SUMIFS adds the sum range for those rows."
+   }
+  ]
+ },
+ {
+  "id": "Q055",
+  "subject": "Excel",
+  "dataset": "pay15",
+  "skills": [
+   "lookup",
+   "summary"
+  ],
+  "prompt": "Add each employee's location from the locations file. Show total hours (regular + overtime), gross pay and pay per hour by location for 2015.",
+  "minutes": 2,
+  "answer": "Location 1: 14,331.00 hours, 456,261.53 gross, 31.84 per hour; Location 2: 18,547.75 hours, 630,472.66 gross, 33.99 per hour.",
+  "method": "Build a name key =F2&\" \"&G2, look up Location with XLOOKUP/INDEX-MATCH, then a PivotTable.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Location",
+    "Hours",
+    "Gross",
+    "PayPerHour"
+   ],
+   "rows": [
+    [
+     1,
+     14331.0,
+     456261.53,
+     31.84
+    ],
+    [
+     2,
+     18547.75,
+     630472.66,
+     33.99
+    ]
+   ],
+   "totalRows": 2
+  },
+  "followups": [
+   {
+    "question": "Why use INDEX/MATCH or XLOOKUP rather than VLOOKUP here?",
+    "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
+   },
+   {
+    "question": "What is the unique identifier in this data, and how did you check it?",
+    "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
+   },
+   {
+    "question": "What is the risk of joining on employee name?",
+    "keyPoints": "Names are not guaranteed unique and can be spelled differently; an employee number would be a safer key."
+   }
+  ]
+ },
+ {
+  "id": "Q056",
+  "subject": "Excel",
+  "dataset": "pay15",
+  "skills": [
+   "sum"
+  ],
+  "prompt": "What was the total employee cost in the first half of 2015 (gross pay plus Futa, Suta, Fica_Medc and Work_Comp)?",
+  "minutes": 1,
+  "answer": "1,225,566.22.",
+  "method": "=SUM(K:P) over the six cost columns.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "What is the unique identifier in this data, and how did you check it?",
+    "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
+   },
+   {
+    "question": "Why include the payroll taxes in the cost?",
+    "keyPoints": "They are paid because of the wages, so the full cost of employing staff is wages plus employer taxes and insurance."
+   }
+  ]
+ },
+ {
+  "id": "Q057",
+  "subject": "Excel",
+  "dataset": "pay15",
+  "skills": [
+   "summary",
+   "average"
+  ],
+  "prompt": "Show how each month's gross pay differs from the six-month average. In which months should Noah plan for extra cash?",
+  "minutes": 2,
+  "answer": "Months above average: 5.",
+  "method": "PivotTable of gross pay by month, then =B2-AVERAGE($B$2:$B$7) next to it.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Month",
+    "GrossPay",
+    "DiffFromAverage"
+   ],
+   "rows": [
+    [
+     1,
+     178365.77,
+     -2756.6
+    ],
+    [
+     2,
+     172077.31,
+     -9045.05
+    ],
+    [
+     3,
+     177246.39,
+     -3875.97
+    ],
+    [
+     4,
+     174235.29,
+     -6887.07
+    ],
+    [
+     5,
+     221517.17,
+     40394.81
+    ],
+    [
+     6,
+     163292.26,
+     -17830.1
+    ]
+   ],
+   "totalRows": 6
+  },
+  "followups": [
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   },
+   {
+    "question": "Is the average a good summary here? What could distort it?",
+    "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
+   }
+  ]
+ },
+ {
+  "id": "Q058",
+  "subject": "Excel",
+  "dataset": "pay16",
+  "skills": [
+   "missing values",
+   "data quality"
+  ],
+  "prompt": "How many 2016 rows have no Employee_Number, and what are their total gross wages?",
+  "minutes": 1,
+  "answer": "68 rows with 32,951.29 in gross wages.",
+  "method": "=COUNTBLANK(C:C) and =SUMIFS(G:G,C:C,\"\"), or filter Employee_Number on (Blanks).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "How does your query treat missing values?",
+    "keyPoints": "NULL is not equal to anything, so use IS NULL / IS NOT NULL. COUNT(column) skips NULLs while COUNT(*) counts every row; AVG ignores NULLs."
+   },
+   {
+    "question": "What would you recommend Noah to do about these rows?",
+    "keyPoints": "Investigate them as possible errors or 'phantom' payments in the new system before relying on totals."
+   }
+  ]
+ },
+ {
+  "id": "Q059",
+  "subject": "Excel",
+  "dataset": "pay16",
+  "skills": [
+   "sum"
+  ],
+  "prompt": "What was the total employee cost in 2016 (Gross_Wages, SocSec_Medicare, FUTA, SUTA and Work_Comp)?",
+  "minutes": 1,
+  "answer": "1,486,454.83.",
+  "method": "=SUM(G:K).",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "What is the unique identifier in this data, and how did you check it?",
+    "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
+   }
+  ]
+ },
+ {
+  "id": "Q060",
+  "subject": "Excel",
+  "dataset": "pay16",
+  "skills": [
+   "text extraction",
+   "summary"
+  ],
+  "prompt": "Extract the job code from Project and show total hours, gross wages and average cost per hour by job code.",
+  "minutes": 2,
+  "answer": "Largest wages: job code 002 (442,132.52).",
+  "method": "Same extraction as for Job in 2015 (MID from position 3 or 4), PivotTable with Sum of Hours and Gross_Wages, then wages / hours (use IFERROR for zero hours).",
+  "sql": null,
+  "result": {
+   "columns": [
+    "JobCode",
+    "Hours",
+    "Gross_Wages",
+    "CostPerHour"
+   ],
+   "rows": [
+    [
+     "001",
+     11547.4,
+     408802.19,
+     35.4
+    ],
+    [
+     "002",
+     11696.25,
+     442132.52,
+     37.8
+    ],
+    [
+     "003",
+     719.25,
+     34339.93,
+     47.74
+    ],
+    [
+     "004",
+     1521.25,
+     53279.06,
+     35.02
+    ],
+    [
+     "005",
+     1980.5,
+     24682.2,
+     12.46
+    ],
+    [
+     "006",
+     3642.25,
+     125850.06,
+     34.55
+    ],
+    [
+     "007",
+     348.5,
+     21444.31,
+     61.53
+    ],
+    [
+     "008",
+     1683.5,
+     43518.21,
+     25.85
+    ]
+   ],
+   "totalRows": 12
+  },
+  "followups": [
+   {
+    "question": "Walk me through your text formula. What do LEFT, MID, RIGHT and FIND each do here?",
+    "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
+   },
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q061",
+  "subject": "Excel",
+  "dataset": "pay16",
+  "skills": [
+   "summary",
+   "ranking"
+  ],
+  "prompt": "Show the five employees with the highest total 2016 gross wages.",
+  "minutes": 1,
+  "answer": "Ernesto Todd is highest with 105,641.00.",
+  "method": "PivotTable: Employee_Name in Rows, Sum of Gross_Wages, Top 10 filter set to 5.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Employee_Name",
+    "Gross_Wages"
+   ],
+   "rows": [
+    [
+     "Ernesto Todd",
+     105641.0
+    ],
+    [
+     "Dale Hamilton",
+     96250.0
+    ],
+    [
+     "Melanie Green",
+     76925.0
+    ],
+    [
+     "Conrad Walker",
+     66508.52
+    ],
+    [
+     "Helen Paul",
+     65324.82
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q062",
+  "subject": "Excel",
+  "dataset": "pay16",
+  "skills": [
+   "text extraction"
+  ],
+  "prompt": "Split Employee_Name into first and last name so it can be compared with 2015. What formulas do you use for 'Dale Hamilton'?",
+  "minutes": 1.5,
+  "answer": "First name Dale, last name Hamilton.",
+  "method": "=LEFT(D2,FIND(\" \",D2)-1) and =MID(D2,FIND(\" \",D2)+1,100), or Text to Columns with space / Flash Fill.",
+  "sql": null,
+  "result": null,
+  "followups": [
+   {
+    "question": "Walk me through your text formula. What do LEFT, MID, RIGHT and FIND each do here?",
+    "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
+   }
+  ]
+ },
+ {
+  "id": "Q063",
+  "subject": "Excel",
+  "dataset": "pay16",
+  "skills": [
+   "lookup",
+   "summary"
+  ],
+  "prompt": "Excluding rows without Employee_Number, show total hours (regular + overtime), gross wages and pay per hour by location for 2016.",
+  "minutes": 2,
+  "answer": "Location 1: 30.84 per hour; Location 2: 35.65 per hour.",
+  "method": "XLOOKUP Location on Employee_Name, then a PivotTable; add hours and OT_Hours before dividing.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "Location",
+    "Hours",
+    "Gross_Wages",
+    "PayPerHour"
+   ],
+   "rows": [
+    [
+     1,
+     17866.65,
+     550990.4,
+     30.84
+    ],
+    [
+     2,
+     21567.25,
+     768848.06,
+     35.65
+    ]
+   ],
+   "totalRows": 2
+  },
+  "followups": [
+   {
+    "question": "Why use INDEX/MATCH or XLOOKUP rather than VLOOKUP here?",
+    "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
+   },
+   {
+    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
+   }
+  ]
+ },
+ {
+  "id": "Q064",
+  "subject": "Excel",
+  "dataset": "pay16",
+  "skills": [
+   "aggregation",
+   "comparison"
+  ],
+  "prompt": "Compare gross wages by job code between the first halves of 2015 and 2016. Which three job codes increased the most?",
+  "minutes": 2,
+  "answer": "009 (+132,294.35), 010 (+35,264.94), 012 (+28,927.66).",
+  "method": "Extract the job code in both files, sum gross pay per job code in each year (2015 = Reg_Pay + OT_Pay), then 2016 minus 2015 with SUMIFS on a job code list.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "JobCode",
+    "Gross2015",
+    "Gross2016",
+    "Difference"
+   ],
+   "rows": [
+    [
+     "009",
+     0.0,
+     132294.35,
+     132294.35
+    ],
+    [
+     "010",
+     0.0,
+     35264.94,
+     35264.94
+    ],
+    [
+     "012",
+     0.0,
+     28927.66,
+     28927.66
+    ]
+   ],
+   "totalRows": 3
+  },
+  "followups": [
+   {
+    "question": "Are the 2015 and 2016 files aggregated at the same level? What does that mean for the comparison?",
+    "keyPoints": "No. 2015 has one row per employee, pay date and job; 2016 has no dates and one row per employee and project. Both must be summed to a common level, e.g. job code or employee, before comparing."
+   },
+   {
+    "question": "Should this code be stored as a number or as text? Why?",
+    "keyPoints": "As text: stored as a number, 002 becomes 2 and no longer matches the job code table, and leading zeros are lost."
+   }
+  ]
+ },
+ {
+  "id": "Q065",
+  "subject": "Excel",
+  "dataset": "pay16",
+  "skills": [
+   "forecast",
+   "formulas"
+  ],
+  "prompt": "Predict first-half 2017 gross wages for job codes 001–008 as (2016 wages / 2015 wages) × 2016 wages.",
+  "minutes": 2,
+  "answer": "Job code 001: 419,919.24.",
+  "method": "Gross wages per job code for each year with SUMIFS, then =C2/B2*C2 and growth =C2/B2-1.",
+  "sql": null,
+  "result": {
+   "columns": [
+    "JobCode",
+    "Gross2015",
+    "Gross2016",
+    "Growth",
+    "Predicted2017"
+   ],
+   "rows": [
+    [
+     "001",
+     397979.46,
+     408802.19,
+     0.03,
+     419919.24
+    ],
+    [
+     "002",
+     431972.96,
+     442132.52,
+     0.02,
+     452531.02
+    ],
+    [
+     "003",
+     32674.78,
+     34339.93,
+     0.05,
+     36089.94
+    ],
+    [
+     "004",
+     54440.05,
+     53279.06,
+     -0.02,
+     52142.83
+    ],
+    [
+     "005",
+     8947.52,
+     24682.2,
+     1.76,
+     68087.13
+    ],
+    [
+     "006",
+     102721.73,
+     125850.06,
+     0.23,
+     154185.85
+    ],
+    [
+     "007",
+     26263.56,
+     21444.31,
+     -0.18,
+     17509.37
+    ],
+    [
+     "008",
+     31702.63,
+     43518.21,
+     0.37,
+     59737.46
+    ]
+   ],
+   "totalRows": 8
+  },
+  "followups": [
+   {
+    "question": "Are the 2015 and 2016 files aggregated at the same level? What does that mean for the comparison?",
+    "keyPoints": "No. 2015 has one row per employee, pay date and job; 2016 has no dates and one row per employee and project. Both must be summed to a common level, e.g. job code or employee, before comparing."
+   },
+   {
+    "question": "What assumption does this forecast make?",
+    "keyPoints": "That wages keep growing at the same rate as from 2015 to 2016, which may not hold if the increase was caused by one-off factors or data errors."
+   }
+  ]
+ },
+ {
+  "id": "Q066",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "schema"
+  ],
+  "prompt": "How many columns does the Customer table have?",
+  "minutes": 1,
+  "answer": "13",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS columns FROM pragma_table_info('Customer');",
+  "result": {
+   "columns": [
+    "columns"
+   ],
+   "rows": [
+    [
+     13
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "How else could you find the number of columns?",
+    "keyPoints": "SELECT * FROM Customer LIMIT 1 and count the columns, or look at the table definition in the schema browser."
+   }
+  ]
+ },
+ {
+  "id": "Q067",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "limit"
+  ],
+  "prompt": "If you select only the first 5 rows of Customer, what is the country in the last row?",
+  "minutes": 1,
+  "answer": "Czech Republic",
+  "method": null,
+  "sql": "SELECT Country FROM (SELECT * FROM Customer LIMIT 5) LIMIT 1 OFFSET 4;",
+  "result": {
+   "columns": [
+    "Country"
+   ],
+   "rows": [
+    [
+     "Czech Republic"
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "How did you get only the top rows, and what happens with ties?",
+    "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
+   },
+   {
+    "question": "Is 'the first 5 rows' well defined without ORDER BY?",
+    "keyPoints": "No. Without ORDER BY the database may return rows in any order; here it follows CustomerId."
+   }
+  ]
+ },
+ {
+  "id": "Q068",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "order by"
+  ],
+  "prompt": "If you sort Customer on LastName, what is the last name in the third row?",
+  "minutes": 1,
+  "answer": "Bernard",
+  "method": null,
+  "sql": "SELECT LastName FROM Customer ORDER BY LastName LIMIT 1 OFFSET 2;",
+  "result": {
+   "columns": [
+    "LastName"
+   ],
+   "rows": [
+    [
+     "Bernard"
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "How did you get only the top rows, and what happens with ties?",
+    "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
+   }
+  ]
+ },
+ {
+  "id": "Q069",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "count"
+  ],
+  "prompt": "How many rows are in the Invoice table?",
+  "minutes": 0.5,
+  "answer": "412",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS invoices FROM Invoice;",
+  "result": {
+   "columns": [
+    "invoices"
+   ],
+   "rows": [
+    [
+     412
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "How does your query treat missing values?",
+    "keyPoints": "NULL is not equal to anything, so use IS NULL / IS NOT NULL. COUNT(column) skips NULLs while COUNT(*) counts every row; AVG ignores NULLs."
+   }
+  ]
+ },
+ {
+  "id": "Q070",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "where",
+   "count"
+  ],
+  "prompt": "How many invoices have totals greater than $10 and less than $20?",
+  "minutes": 1,
+  "answer": "60",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS invoices FROM Invoice WHERE Total > 10 AND Total < 20;",
+  "result": {
+   "columns": [
+    "invoices"
+   ],
+   "rows": [
+    [
+     60
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "Would BETWEEN give the same answer?",
+    "keyPoints": "No. BETWEEN includes both end points, so invoices of exactly 10 or 20 would be counted."
+   }
+  ]
+ },
+ {
+  "id": "Q071",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "where in",
+   "count"
+  ],
+  "prompt": "How many invoices are from customers in Brazil, Argentina or Chile?",
+  "minutes": 1,
+  "answer": "49",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS invoices\nFROM Invoice i JOIN Customer c ON c.CustomerId = i.CustomerId\nWHERE c.Country IN ('Brazil', 'Argentina', 'Chile');",
+  "result": {
+   "columns": [
+    "invoices"
+   ],
+   "rows": [
+    [
+     49
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   },
+   {
+    "question": "Could you answer this without the Customer table?",
+    "keyPoints": "Yes, with BillingCountry on Invoice, but the billing country can differ from the customer's country."
+   }
+  ]
+ },
+ {
+  "id": "Q072",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "like",
+   "count"
+  ],
+  "prompt": "How many invoices have a billing country starting with C?",
+  "minutes": 1,
+  "answer": "77",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS invoices FROM Invoice WHERE BillingCountry LIKE 'C%';",
+  "result": {
+   "columns": [
+    "invoices"
+   ],
+   "rows": [
+    [
+     77
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "How does your text condition work, and is it case-sensitive?",
+    "keyPoints": "LIKE with % matches any characters before or after the text; in SQLite LIKE ignores case for ASCII letters, whereas = does not."
+   }
+  ]
+ },
+ {
+  "id": "Q073",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "null",
+   "count"
+  ],
+  "prompt": "How many customers list a company?",
+  "minutes": 1,
+  "answer": "10",
+  "method": null,
+  "sql": "SELECT COUNT(Company) AS customers_with_company FROM Customer;",
+  "result": {
+   "columns": [
+    "customers_with_company"
+   ],
+   "rows": [
+    [
+     10
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "How does your query treat missing values?",
+    "keyPoints": "NULL is not equal to anything, so use IS NULL / IS NOT NULL. COUNT(column) skips NULLs while COUNT(*) counts every row; AVG ignores NULLs."
+   }
+  ]
+ },
+ {
+  "id": "Q074",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "string functions"
+  ],
+  "prompt": "How long is the longest last name among customers?",
+  "minutes": 1,
+  "answer": "12",
+  "method": null,
+  "sql": "SELECT MAX(LENGTH(LastName)) AS longest FROM Customer;",
+  "result": {
+   "columns": [
+    "longest"
+   ],
+   "rows": [
+    [
+     12
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": []
+ },
+ {
+  "id": "Q075",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "dates"
+  ],
+  "prompt": "How many employees were born on a Sunday?",
+  "minutes": 1.5,
+  "answer": "2",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS employees FROM Employee WHERE strftime('%w', BirthDate) = '0';",
+  "result": {
+   "columns": [
+    "employees"
+   ],
+   "rows": [
+    [
+     2
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "How does strftime('%w', …) work?",
+    "keyPoints": "It returns the weekday as text from '0' (Sunday) to '6' (Saturday)."
+   }
+  ]
+ },
+ {
+  "id": "Q076",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "dates"
+  ],
+  "prompt": "How old was the oldest employee when they were hired? Answer in years with one decimal.",
+  "minutes": 1.5,
+  "answer": "55.6",
+  "method": null,
+  "sql": "SELECT ROUND(MAX((julianday(HireDate) - julianday(BirthDate)) / 365.25), 1) AS age_at_hire FROM Employee;",
+  "result": {
+   "columns": [
+    "age_at_hire"
+   ],
+   "rows": [
+    [
+     55.6
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "Why round in the query rather than when presenting the result?",
+    "keyPoints": "Rounding is a presentation choice; rounding too early can make totals not add up. ROUND(x, 2) in the final output keeps the calculation precise."
+   }
+  ]
+ },
+ {
+  "id": "Q077",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "group by",
+   "sum"
+  ],
+  "prompt": "Return the countries by total value of invoices (billing country), highest first.",
+  "minutes": 1.5,
+  "answer": "24 rows. First row: BillingCountry = USA, total = 523.06.",
+  "method": null,
+  "sql": "SELECT BillingCountry, ROUND(SUM(Total), 2) AS total\nFROM Invoice\nGROUP BY BillingCountry\nORDER BY total DESC;",
+  "result": {
+   "columns": [
+    "BillingCountry",
+    "total"
+   ],
+   "rows": [
+    [
+     "USA",
+     523.06
+    ],
+    [
+     "Canada",
+     303.96
+    ],
+    [
+     "France",
+     195.1
+    ],
+    [
+     "Brazil",
+     190.1
+    ],
+    [
+     "Germany",
+     156.48
+    ],
+    [
+     "United Kingdom",
+     112.86
+    ],
+    [
+     "Czech Republic",
+     90.24
+    ],
+    [
+     "Portugal",
+     77.24
+    ]
+   ],
+   "totalRows": 24
+  },
+  "followups": [
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   },
+   {
+    "question": "How did you get only the top rows, and what happens with ties?",
+    "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
+   }
+  ]
+ },
+ {
+  "id": "Q078",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "count distinct"
+  ],
+  "prompt": "How many distinct unit prices are there in InvoiceLine?",
+  "minutes": 1,
+  "answer": "2",
+  "method": null,
+  "sql": "SELECT COUNT(DISTINCT UnitPrice) AS prices FROM InvoiceLine;",
+  "result": {
+   "columns": [
+    "prices"
+   ],
+   "rows": [
+    [
+     2
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "Why do you need DISTINCT here?",
+    "keyPoints": "Without it the same person or value appears once per matching row, so the list repeats and counts are inflated."
+   }
+  ]
+ },
+ {
+  "id": "Q079",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "group by"
+  ],
+  "prompt": "How many downloads (invoice lines) have happened at each price?",
+  "minutes": 1,
+  "answer": "2 rows. First row: UnitPrice = 0.99, downloads = 2,129.",
+  "method": null,
+  "sql": "SELECT UnitPrice, COUNT(*) AS downloads FROM InvoiceLine GROUP BY UnitPrice;",
+  "result": {
+   "columns": [
+    "UnitPrice",
+    "downloads"
+   ],
+   "rows": [
+    [
+     0.99,
+     2129
+    ],
+    [
+     1.99,
+     111
+    ]
+   ],
+   "totalRows": 2
+  },
+  "followups": [
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   }
+  ]
+ },
+ {
+  "id": "Q080",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "dates",
+   "min/max"
+  ],
+  "prompt": "What range of invoice dates does the database cover?",
+  "minutes": 1,
+  "answer": "From 2009-01-01 to 2013-12-22 (about five years).",
+  "method": null,
+  "sql": "SELECT MIN(InvoiceDate) AS first_invoice, MAX(InvoiceDate) AS last_invoice FROM Invoice;",
+  "result": {
+   "columns": [
+    "first_invoice",
+    "last_invoice"
+   ],
+   "rows": [
+    [
+     "2009-01-01 00:00:00",
+     "2013-12-22 00:00:00"
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": []
+ },
+ {
+  "id": "Q081",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "join",
+   "group by",
+   "order by"
+  ],
+  "prompt": "Return the top five most downloaded tracks with the track name and number of downloads.",
+  "minutes": 2,
+  "answer": "No single top five: the maximum is 2 downloads, shared by many tracks.",
+  "method": null,
+  "sql": "SELECT t.Name, COUNT(*) AS downloads\nFROM InvoiceLine il JOIN Track t ON t.TrackId = il.TrackId\nGROUP BY t.TrackId, t.Name\nORDER BY downloads DESC\nLIMIT 5;",
+  "result": {
+   "columns": [
+    "Name",
+    "downloads"
+   ],
+   "rows": [
+    [
+     "Balls to the Wall",
+     2
+    ],
+    [
+     "Inject The Venom",
+     2
+    ],
+    [
+     "Snowballed",
+     2
+    ],
+    [
+     "Overdose",
+     2
+    ],
+    [
+     "Deuces Are Wild",
+     2
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   },
+   {
+    "question": "How did you get only the top rows, and what happens with ties?",
+    "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
+   }
+  ]
+ },
+ {
+  "id": "Q082",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "join",
+   "group by"
+  ],
+  "prompt": "Which genre has the most downloads?",
+  "minutes": 2,
+  "answer": "Rock with 835 downloads.",
+  "method": null,
+  "sql": "SELECT g.Name AS genre, COUNT(*) AS downloads\nFROM InvoiceLine il\nJOIN Track t ON t.TrackId = il.TrackId\nJOIN Genre g ON g.GenreId = t.GenreId\nGROUP BY g.Name\nORDER BY downloads DESC;",
+  "result": {
+   "columns": [
+    "genre",
+    "downloads"
+   ],
+   "rows": [
+    [
+     "Rock",
+     835
+    ],
+    [
+     "Latin",
+     386
+    ],
+    [
+     "Metal",
+     264
+    ],
+    [
+     "Alternative & Punk",
+     244
+    ],
+    [
+     "Jazz",
+     80
+    ],
+    [
+     "Blues",
+     61
+    ],
+    [
+     "TV Shows",
+     47
+    ],
+    [
+     "R&B/Soul",
+     41
+    ]
+   ],
+   "totalRows": 24
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   },
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   }
+  ]
+ },
+ {
+  "id": "Q083",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "where",
+   "aggregate"
+  ],
+  "prompt": "How many invoices were billed to Germany, and what is their total value?",
+  "minutes": 1,
+  "answer": "28 invoices totalling 156.48.",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS invoices, ROUND(SUM(Total), 2) AS total\nFROM Invoice\nWHERE BillingCountry = 'Germany';",
+  "result": {
+   "columns": [
+    "invoices",
+    "total"
+   ],
+   "rows": [
+    [
+     28,
+     156.48
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   }
+  ]
+ },
+ {
+  "id": "Q084",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "where",
+   "aggregate"
+  ],
+  "prompt": "How many invoices were billed to France, and what is their total value?",
+  "minutes": 1,
+  "answer": "35 invoices totalling 195.10.",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS invoices, ROUND(SUM(Total), 2) AS total\nFROM Invoice\nWHERE BillingCountry = 'France';",
+  "result": {
+   "columns": [
+    "invoices",
+    "total"
+   ],
+   "rows": [
+    [
+     35,
+     195.1
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   }
+  ]
+ },
+ {
+  "id": "Q085",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "where",
+   "aggregate"
+  ],
+  "prompt": "How many invoices were billed to Canada, and what is their total value?",
+  "minutes": 1,
+  "answer": "56 invoices totalling 303.96.",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS invoices, ROUND(SUM(Total), 2) AS total\nFROM Invoice\nWHERE BillingCountry = 'Canada';",
+  "result": {
+   "columns": [
+    "invoices",
+    "total"
+   ],
+   "rows": [
+    [
+     56,
+     303.96
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   }
+  ]
+ },
+ {
+  "id": "Q086",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "self-join",
+   "group by"
+  ],
+  "prompt": "How many customers does each support representative (employee) serve?",
+  "minutes": 2,
+  "answer": "Jane Peacock serves the most (21); employees without customers show 0.",
+  "method": null,
+  "sql": "SELECT e.FirstName || ' ' || e.LastName AS rep, COUNT(c.CustomerId) AS customers\nFROM Employee e\nLEFT JOIN Customer c ON c.SupportRepId = e.EmployeeId\nGROUP BY e.EmployeeId\nORDER BY customers DESC;",
+  "result": {
+   "columns": [
+    "rep",
+    "customers"
+   ],
+   "rows": [
+    [
+     "Jane Peacock",
+     21
+    ],
+    [
+     "Margaret Park",
+     20
+    ],
+    [
+     "Steve Johnson",
+     18
+    ],
+    [
+     "Andrew Adams",
+     0
+    ],
+    [
+     "Nancy Edwards",
+     0
+    ],
+    [
+     "Michael Mitchell",
+     0
+    ],
+    [
+     "Robert King",
+     0
+    ],
+    [
+     "Laura Callahan",
+     0
+    ]
+   ],
+   "totalRows": 8
+  },
+  "followups": [
+   {
+    "question": "Why does an INNER JOIN give a different answer here?",
+    "keyPoints": "An INNER JOIN drops rows without a match, so items with zero activity disappear; a LEFT JOIN keeps them."
+   },
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   }
+  ]
+ },
+ {
+  "id": "Q087",
+  "subject": "SQL",
+  "dataset": "chinook",
+  "skills": [
+   "join",
+   "group by",
+   "order by"
+  ],
+  "prompt": "Which artist has sold the most tracks? Show the top five.",
+  "minutes": 2,
+  "answer": "Iron Maiden with 140 tracks sold.",
+  "method": null,
+  "sql": "SELECT ar.Name AS artist, COUNT(*) AS tracks_sold\nFROM InvoiceLine il\nJOIN Track t ON t.TrackId = il.TrackId\nJOIN Album al ON al.AlbumId = t.AlbumId\nJOIN Artist ar ON ar.ArtistId = al.ArtistId\nGROUP BY ar.ArtistId\nORDER BY tracks_sold DESC\nLIMIT 5;",
+  "result": {
+   "columns": [
+    "artist",
+    "tracks_sold"
+   ],
+   "rows": [
+    [
+     "Iron Maiden",
+     140
+    ],
+    [
+     "U2",
+     107
+    ],
+    [
+     "Metallica",
+     91
+    ],
+    [
+     "Led Zeppelin",
+     87
+    ],
+    [
+     "Os Paralamas Do Sucesso",
+     45
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   },
+   {
+    "question": "How did you get only the top rows, and what happens with ties?",
+    "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
+   }
+  ]
+ },
+ {
+  "id": "Q088",
+  "subject": "SQL",
+  "dataset": "songs",
+  "skills": [
+   "select"
+  ],
+  "prompt": "List the names and energy of all songs.",
+  "minutes": 0.5,
+  "answer": "100 rows. First row: name = God's Plan, energy = 0.45.",
+  "method": null,
+  "sql": "SELECT name, energy FROM songs;",
+  "result": {
+   "columns": [
+    "name",
+    "energy"
+   ],
+   "rows": [
+    [
+     "God's Plan",
+     0.45
+    ],
+    [
+     "SAD!",
+     0.61
+    ],
+    [
+     "rockstar (feat. 21 Savage)",
+     0.54
+    ],
+    [
+     "Psycho (feat. Ty Dolla $ign)",
+     0.56
+    ],
+    [
+     "In My Feelings",
+     0.63
+    ],
+    [
+     "Better Now",
+     0.56
+    ],
+    [
+     "I Like It",
+     0.73
+    ],
+    [
+     "One Kiss (with Dua Lipa)",
+     0.86
+    ]
+   ],
+   "totalRows": 100
+  },
+  "followups": []
+ },
+ {
+  "id": "Q089",
+  "subject": "SQL",
+  "dataset": "songs",
+  "skills": [
+   "order by"
+  ],
+  "prompt": "List the names of all songs in decreasing order of tempo.",
+  "minutes": 0.5,
+  "answer": "100 rows. First row: name = Corazon (feat. Nego do Borel).",
+  "method": null,
+  "sql": "SELECT name FROM songs ORDER BY tempo DESC;",
+  "result": {
+   "columns": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Corazon (feat. Nego do Borel)"
+    ],
+    [
+     "This Is Me"
+    ],
+    [
+     "Stir Fry"
+    ],
+    [
+     "X"
+    ],
+    [
+     "Dusk Till Dawn - Radio Edit"
+    ],
+    [
+     "Candy Paint"
+    ],
+    [
+     "Dejala que vuelva (feat. Manuel Turizo)"
+    ],
+    [
+     "Thunder"
+    ]
+   ],
+   "totalRows": 100
+  },
+  "followups": [
+   {
+    "question": "How did you get only the top rows, and what happens with ties?",
+    "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
+   }
+  ]
+ },
+ {
+  "id": "Q090",
+  "subject": "SQL",
+  "dataset": "songs",
+  "skills": [
+   "order by",
+   "limit"
+  ],
+  "prompt": "List the names of the three longest songs, longest first.",
+  "minutes": 1,
+  "answer": "3 rows. First row: name = Te Bote - Remix.",
+  "method": null,
+  "sql": "SELECT name FROM songs ORDER BY duration_ms DESC LIMIT 3;",
+  "result": {
+   "columns": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Te Bote - Remix"
+    ],
+    [
+     "SICKO MODE"
+    ],
+    [
+     "Walk It Talk It"
+    ]
+   ],
+   "totalRows": 3
+  },
+  "followups": [
+   {
+    "question": "How did you get only the top rows, and what happens with ties?",
+    "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
+   }
+  ]
+ },
+ {
+  "id": "Q091",
+  "subject": "SQL",
+  "dataset": "songs",
+  "skills": [
+   "where"
+  ],
+  "prompt": "List the names of songs with danceability, energy and valence all greater than 0.6.",
+  "minutes": 1,
+  "answer": "23 rows. First row: name = I Like It.",
+  "method": null,
+  "sql": "SELECT name FROM songs WHERE danceability > 0.6 AND energy > 0.6 AND valence > 0.6;",
+  "result": {
+   "columns": [
+    "name"
+   ],
+   "rows": [
+    [
+     "I Like It"
+    ],
+    [
+     "Mine"
+    ],
+    [
+     "New Rules"
+    ],
+    [
+     "Shape of You"
+    ],
+    [
+     "Echame La Culpa"
+    ],
+    [
+     "River (feat. Ed Sheeran)"
+    ],
+    [
+     "Dura"
+    ],
+    [
+     "Me Niego"
+    ]
+   ],
+   "totalRows": 23
+  },
+  "followups": []
+ },
+ {
+  "id": "Q092",
+  "subject": "SQL",
+  "dataset": "songs",
+  "skills": [
+   "aggregate"
+  ],
+  "prompt": "What is the average tempo of all songs?",
+  "minutes": 0.5,
+  "answer": "119.9",
+  "method": null,
+  "sql": "SELECT AVG(tempo) AS avg_tempo FROM songs;",
+  "result": {
+   "columns": [
+    "avg_tempo"
+   ],
+   "rows": [
+    [
+     119.9
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "How does your query treat missing values?",
+    "keyPoints": "NULL is not equal to anything, so use IS NULL / IS NOT NULL. COUNT(column) skips NULLs while COUNT(*) counts every row; AVG ignores NULLs."
+   }
+  ]
+ },
+ {
+  "id": "Q093",
+  "subject": "SQL",
+  "dataset": "songs",
+  "skills": [
+   "subquery"
+  ],
+  "prompt": "List the names of songs by Drake, without assuming Drake's artist_id.",
+  "minutes": 1,
+  "answer": "4 rows. First row: name = God's Plan.",
+  "method": null,
+  "sql": "SELECT name FROM songs\nWHERE artist_id = (SELECT id FROM artists WHERE name = 'Drake');",
+  "result": {
+   "columns": [
+    "name"
+   ],
+   "rows": [
+    [
+     "God's Plan"
+    ],
+    [
+     "In My Feelings"
+    ],
+    [
+     "Nice For What"
+    ],
+    [
+     "Nonstop"
+    ]
+   ],
+   "totalRows": 4
+  },
+  "followups": [
+   {
+    "question": "Why did you need a subquery?",
+    "keyPoints": "The condition depends on a value that must be calculated first, such as an average or an id; the inner query calculates it and the outer query uses it."
+   },
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   }
+  ]
+ },
+ {
+  "id": "Q094",
+  "subject": "SQL",
+  "dataset": "songs",
+  "skills": [
+   "join",
+   "aggregate"
+  ],
+  "prompt": "What is the average energy of songs by Post Malone?",
+  "minutes": 1,
+  "answer": "0.61",
+  "method": null,
+  "sql": "SELECT AVG(s.energy) AS avg_energy\nFROM songs s JOIN artists a ON a.id = s.artist_id\nWHERE a.name = 'Post Malone';",
+  "result": {
+   "columns": [
+    "avg_energy"
+   ],
+   "rows": [
+    [
+     0.61
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   }
+  ]
+ },
+ {
+  "id": "Q095",
+  "subject": "SQL",
+  "dataset": "songs",
+  "skills": [
+   "join",
+   "aggregate"
+  ],
+  "prompt": "What is the average energy of songs by Ed Sheeran?",
+  "minutes": 1,
+  "answer": "0.47",
+  "method": null,
+  "sql": "SELECT AVG(s.energy) AS avg_energy\nFROM songs s JOIN artists a ON a.id = s.artist_id\nWHERE a.name = 'Ed Sheeran';",
+  "result": {
+   "columns": [
+    "avg_energy"
+   ],
+   "rows": [
+    [
+     0.47
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   }
+  ]
+ },
+ {
+  "id": "Q096",
+  "subject": "SQL",
+  "dataset": "songs",
+  "skills": [
+   "join",
+   "aggregate"
+  ],
+  "prompt": "What is the average energy of songs by XXXTENTACION?",
+  "minutes": 1,
+  "answer": "0.49",
+  "method": null,
+  "sql": "SELECT AVG(s.energy) AS avg_energy\nFROM songs s JOIN artists a ON a.id = s.artist_id\nWHERE a.name = 'XXXTENTACION';",
+  "result": {
+   "columns": [
+    "avg_energy"
+   ],
+   "rows": [
+    [
+     0.49
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   }
+  ]
+ },
+ {
+  "id": "Q097",
+  "subject": "SQL",
+  "dataset": "songs",
+  "skills": [
+   "like"
+  ],
+  "prompt": "List the names of songs that feature other artists (the name contains 'feat.').",
+  "minutes": 1,
+  "answer": "18 rows. First row: name = rockstar (feat. 21 Savage).",
+  "method": null,
+  "sql": "SELECT name FROM songs WHERE name LIKE '%feat.%';",
+  "result": {
+   "columns": [
+    "name"
+   ],
+   "rows": [
+    [
+     "rockstar (feat. 21 Savage)"
+    ],
+    [
+     "Psycho (feat. Ty Dolla $ign)"
+    ],
+    [
+     "Girls Like You (feat. Cardi B)"
+    ],
+    [
+     "Look Alive (feat. Drake)"
+    ],
+    [
+     "These Days (feat. Jess Glynne, Macklemore & Dan Caplen)"
+    ],
+    [
+     "Meant to Be (feat. Florida Georgia Line)"
+    ],
+    [
+     "Taste (feat. Offset)"
+    ],
+    [
+     "Solo (feat. Demi Lovato)"
+    ]
+   ],
+   "totalRows": 18
+  },
+  "followups": [
+   {
+    "question": "How does your text condition work, and is it case-sensitive?",
+    "keyPoints": "LIKE with % matches any characters before or after the text; in SQLite LIKE ignores case for ASCII letters, whereas = does not."
+   }
+  ]
+ },
+ {
+  "id": "Q098",
+  "subject": "SQL",
+  "dataset": "songs",
+  "skills": [
+   "join",
+   "group by",
+   "having"
+  ],
+  "prompt": "Which artists have more than two songs in the list? Show the number of songs.",
+  "minutes": 1.5,
+  "answer": "5 rows. First row: name = XXXTENTACION, songs = 6.",
+  "method": null,
+  "sql": "SELECT a.name, COUNT(*) AS songs\nFROM songs s JOIN artists a ON a.id = s.artist_id\nGROUP BY a.id\nHAVING COUNT(*) > 2\nORDER BY songs DESC;",
+  "result": {
+   "columns": [
+    "name",
+    "songs"
+   ],
+   "rows": [
+    [
+     "XXXTENTACION",
+     6
+    ],
+    [
+     "Post Malone",
+     6
+    ],
+    [
+     "Drake",
+     4
+    ],
+    [
+     "Marshmello",
+     3
+    ],
+    [
+     "Ed Sheeran",
+     3
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "Why did you use HAVING here and not WHERE?",
+    "keyPoints": "WHERE filters individual rows before grouping; HAVING filters groups after aggregation, so a condition on COUNT or SUM must go in HAVING."
+   },
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   }
+  ]
+ },
+ {
+  "id": "Q099",
+  "subject": "SQL",
+  "dataset": "songs",
+  "skills": [
+   "where",
+   "aggregate"
+  ],
+  "prompt": "How many songs have a tempo above 120, and what is their average energy?",
+  "minutes": 1,
+  "answer": "50 songs with average energy 0.669.",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS songs, AVG(energy) AS avg_energy FROM songs WHERE tempo > 120;",
+  "result": {
+   "columns": [
+    "songs",
+    "avg_energy"
+   ],
+   "rows": [
+    [
+     50,
+     0.67
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": []
+ },
+ {
+  "id": "Q100",
+  "subject": "SQL",
+  "dataset": "songs",
+  "skills": [
+   "join",
+   "where"
+  ],
+  "prompt": "Show song names, artist names and energy for songs with energy above 0.8, highest first.",
+  "minutes": 1.5,
+  "answer": "16 rows. First row: name = Nice For What, artist = Drake, energy = 0.91.",
+  "method": null,
+  "sql": "SELECT s.name, a.name AS artist, s.energy\nFROM songs s JOIN artists a ON a.id = s.artist_id\nWHERE s.energy > 0.8\nORDER BY s.energy DESC;",
+  "result": {
+   "columns": [
+    "name",
+    "artist",
+    "energy"
+   ],
+   "rows": [
+    [
+     "Nice For What",
+     "Drake",
+     0.91
+    ],
+    [
+     "1, 2, 3 (feat. Jason Derulo & De La Ghetto)",
+     "Sofia Reyes",
+     0.9
+    ],
+    [
+     "Echame La Culpa",
+     "Luis Fonsi",
+     0.89
+    ],
+    [
+     "FRIENDS",
+     "Marshmello",
+     0.88
+    ],
+    [
+     "One Kiss (with Dua Lipa)",
+     "Calvin Harris",
+     0.86
+    ],
+    [
+     "Finesse (Remix) [feat. Cardi B]",
+     "Bruno Mars",
+     0.86
+    ],
+    [
+     "Youngblood",
+     "5 Seconds of Summer",
+     0.85
+    ],
+    [
+     "Dura",
+     "Daddy Yankee",
+     0.85
+    ]
+   ],
+   "totalRows": 16
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   }
+  ]
+ },
+ {
+  "id": "Q101",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "where"
+  ],
+  "prompt": "List the titles of all movies released in 2007.",
+  "minutes": 0.5,
+  "answer": "8,214 rows. First row: title = The Junior Defenders.",
+  "method": null,
+  "sql": "SELECT title FROM movies WHERE year = 2007;",
+  "result": {
+   "columns": [
+    "title"
+   ],
+   "rows": [
+    [
+     "The Junior Defenders"
+    ],
+    [
+     "Olhar o Cinema Português: 1896-2006"
+    ],
+    [
+     "Dawg's Eye View"
+    ],
+    [
+     "I Viceré"
+    ],
+    [
+     "Ashling's Fury"
+    ],
+    [
+     "Hermano"
+    ],
+    [
+     "Awake"
+    ],
+    [
+     "Partition"
+    ]
+   ],
+   "totalRows": 8214
+  },
+  "followups": []
+ },
+ {
+  "id": "Q102",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "where"
+  ],
+  "prompt": "What is the birth year of Johnny Depp?",
+  "minutes": 0.5,
+  "answer": "1963",
+  "method": null,
+  "sql": "SELECT birth FROM people WHERE name = 'Johnny Depp';",
+  "result": {
+   "columns": [
+    "birth"
+   ],
+   "rows": [
+    [
+     1963
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": []
+ },
+ {
+  "id": "Q103",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "where",
+   "order by"
+  ],
+  "prompt": "List the titles of all movies released in 2017 or later, in alphabetical order.",
+  "minutes": 1,
+  "answer": "68,236 rows. First row: title = #1915House.",
+  "method": null,
+  "sql": "SELECT title FROM movies WHERE year >= 2017 ORDER BY title;",
+  "result": {
+   "columns": [
+    "title"
+   ],
+   "rows": [
+    [
+     "#1915House"
+    ],
+    [
+     "#5"
+    ],
+    [
+     "#AbroHilo"
+    ],
+    [
+     "#Ahlam"
+    ],
+    [
+     "#Alive"
+    ],
+    [
+     "#Anne Frank Parallel Stories"
+    ],
+    [
+     "#BerhentidiKamu"
+    ],
+    [
+     "#Bicyclediary"
+    ]
+   ],
+   "totalRows": 68236
+  },
+  "followups": [
+   {
+    "question": "How did you get only the top rows, and what happens with ties?",
+    "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
+   }
+  ]
+ },
+ {
+  "id": "Q104",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "join",
+   "count"
+  ],
+  "prompt": "How many movies have an IMDb rating greater than 9.0?",
+  "minutes": 1,
+  "answer": "1,297",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS movies FROM ratings WHERE rating > 9.0;",
+  "result": {
+   "columns": [
+    "movies"
+   ],
+   "rows": [
+    [
+     1297
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": []
+ },
+ {
+  "id": "Q105",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "like",
+   "order by"
+  ],
+  "prompt": "List the titles and release years of all Toy Story movies in chronological order.",
+  "minutes": 1,
+  "answer": "5 rows. First row: title = Toy Story, year = 1995.",
+  "method": null,
+  "sql": "SELECT title, year FROM movies WHERE title LIKE 'Toy Story%' ORDER BY year;",
+  "result": {
+   "columns": [
+    "title",
+    "year"
+   ],
+   "rows": [
+    [
+     "Toy Story",
+     1995
+    ],
+    [
+     "Toy Story 2",
+     1999
+    ],
+    [
+     "Toy Story 3",
+     2010
+    ],
+    [
+     "Toy Story 4",
+     2019
+    ],
+    [
+     "Toy Story 3 in Real Life",
+     2020
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "How does your text condition work, and is it case-sensitive?",
+    "keyPoints": "LIKE with % matches any characters before or after the text; in SQLite LIKE ignores case for ASCII letters, whereas = does not."
+   }
+  ]
+ },
+ {
+  "id": "Q106",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "join",
+   "aggregate"
+  ],
+  "prompt": "What is the average rating of all movies released in 2010?",
+  "minutes": 1,
+  "answer": "6.21",
+  "method": null,
+  "sql": "SELECT ROUND(AVG(r.rating), 2) AS avg_rating\nFROM movies m JOIN ratings r ON r.movie_id = m.id\nWHERE m.year = 2010;",
+  "result": {
+   "columns": [
+    "avg_rating"
+   ],
+   "rows": [
+    [
+     6.21
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   },
+   {
+    "question": "How does your query treat missing values?",
+    "keyPoints": "NULL is not equal to anything, so use IS NULL / IS NOT NULL. COUNT(column) skips NULLs while COUNT(*) counts every row; AVG ignores NULLs."
+   }
+  ]
+ },
+ {
+  "id": "Q107",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "join",
+   "aggregate"
+  ],
+  "prompt": "What is the average rating of all movies released in 2013?",
+  "minutes": 1,
+  "answer": "6.23",
+  "method": null,
+  "sql": "SELECT ROUND(AVG(r.rating), 2) AS avg_rating\nFROM movies m JOIN ratings r ON r.movie_id = m.id\nWHERE m.year = 2013;",
+  "result": {
+   "columns": [
+    "avg_rating"
+   ],
+   "rows": [
+    [
+     6.23
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   },
+   {
+    "question": "How does your query treat missing values?",
+    "keyPoints": "NULL is not equal to anything, so use IS NULL / IS NOT NULL. COUNT(column) skips NULLs while COUNT(*) counts every row; AVG ignores NULLs."
+   }
+  ]
+ },
+ {
+  "id": "Q108",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "join",
+   "aggregate"
+  ],
+  "prompt": "What is the average rating of all movies released in 2016?",
+  "minutes": 1,
+  "answer": "6.24",
+  "method": null,
+  "sql": "SELECT ROUND(AVG(r.rating), 2) AS avg_rating\nFROM movies m JOIN ratings r ON r.movie_id = m.id\nWHERE m.year = 2016;",
+  "result": {
+   "columns": [
+    "avg_rating"
+   ],
+   "rows": [
+    [
+     6.24
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   },
+   {
+    "question": "How does your query treat missing values?",
+    "keyPoints": "NULL is not equal to anything, so use IS NULL / IS NOT NULL. COUNT(column) skips NULLs while COUNT(*) counts every row; AVG ignores NULLs."
+   }
+  ]
+ },
+ {
+  "id": "Q109",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "join",
+   "order by"
+  ],
+  "prompt": "List all movies released in 2011 with their ratings, highest rating first and alphabetically for ties. Exclude movies without ratings.",
+  "minutes": 1.5,
+  "answer": "7,437 rows. First row: title = The Modern Mystic: Sri M of Madanapalle, rating = 10.0.",
+  "method": null,
+  "sql": "SELECT m.title, r.rating\nFROM movies m JOIN ratings r ON r.movie_id = m.id\nWHERE m.year = 2011\nORDER BY r.rating DESC, m.title;",
+  "result": {
+   "columns": [
+    "title",
+    "rating"
+   ],
+   "rows": [
+    [
+     "The Modern Mystic: Sri M of Madanapalle",
+     10.0
+    ],
+    [
+     "Prasina Svakodnevnog Zivota",
+     9.8
+    ],
+    [
+     "Chebriarchatas",
+     9.7
+    ],
+    [
+     "Kamarati",
+     9.7
+    ],
+    [
+     "Krleza",
+     9.6
+    ],
+    [
+     "Acting and Eating at the Same Time",
+     9.4
+    ],
+    [
+     "María en tierra de nadie",
+     9.4
+    ],
+    [
+     "Ole War Skule: The Story of Saturday Night",
+     9.4
+    ]
+   ],
+   "totalRows": 7437
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   },
+   {
+    "question": "Why does an INNER JOIN give a different answer here?",
+    "keyPoints": "An INNER JOIN drops rows without a match, so items with zero activity disappear; a LEFT JOIN keeps them."
+   }
+  ]
+ },
+ {
+  "id": "Q110",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "join"
+  ],
+  "prompt": "List the names of all people who starred in Harry Potter and the Sorcerer's Stone.",
+  "minutes": 1.5,
+  "answer": "4 rows. First row: name = Daniel Radcliffe.",
+  "method": null,
+  "sql": "SELECT p.name\nFROM people p\nJOIN stars s ON s.person_id = p.id\nJOIN movies m ON m.id = s.movie_id\nWHERE m.title = 'Harry Potter and the Sorcerer''s Stone';",
+  "result": {
+   "columns": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Daniel Radcliffe"
+    ],
+    [
+     "Rupert Grint"
+    ],
+    [
+     "Richard Harris"
+    ],
+    [
+     "Maggie Smith"
+    ]
+   ],
+   "totalRows": 4
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   },
+   {
+    "question": "How do you write the apostrophe in the title inside an SQL string?",
+    "keyPoints": "Double it: 'Sorcerer''s Stone'."
+   }
+  ]
+ },
+ {
+  "id": "Q111",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "join",
+   "distinct"
+  ],
+  "prompt": "List the names of all people who directed a movie with a rating of at least 9.0, each person once.",
+  "minutes": 1.5,
+  "answer": "1,882 rows. First row: name = Francis Ford Coppola.",
+  "method": null,
+  "sql": "SELECT DISTINCT p.name\nFROM people p\nJOIN directors d ON d.person_id = p.id\nJOIN ratings r ON r.movie_id = d.movie_id\nWHERE r.rating >= 9.0;",
+  "result": {
+   "columns": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Francis Ford Coppola"
+    ],
+    [
+     "John D. Goodell"
+    ],
+    [
+     "Moustapha Akkad"
+    ],
+    [
+     "György Révész"
+    ],
+    [
+     "Joaquín Hidalgo"
+    ],
+    [
+     "Slobodan Sijan"
+    ],
+    [
+     "Allen Rosen"
+    ],
+    [
+     "Ludmil Staikov"
+    ]
+   ],
+   "totalRows": 1882
+  },
+  "followups": [
+   {
+    "question": "Why do you need DISTINCT here?",
+    "keyPoints": "Without it the same person or value appears once per matching row, so the list repeats and counts are inflated."
+   },
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   }
+  ]
+ },
+ {
+  "id": "Q112",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "join",
+   "order by",
+   "limit"
+  ],
+  "prompt": "List the titles of the five highest-rated movies Helena Bonham Carter starred in, highest first.",
+  "minutes": 1.5,
+  "answer": "5 rows. First row: title = The King's Speech.",
+  "method": null,
+  "sql": "SELECT m.title\nFROM movies m\nJOIN stars s ON s.movie_id = m.id\nJOIN people p ON p.id = s.person_id\nJOIN ratings r ON r.movie_id = m.id\nWHERE p.name = 'Helena Bonham Carter'\nORDER BY r.rating DESC\nLIMIT 5;",
+  "result": {
+   "columns": [
+    "title"
+   ],
+   "rows": [
+    [
+     "The King's Speech"
+    ],
+    [
+     "Night Will Fall"
+    ],
+    [
+     "Howards End"
+    ],
+    [
+     "Wallace & Gromit: The Curse of the Were-Rabbit"
+    ],
+    [
+     "A Room with a View"
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   },
+   {
+    "question": "How did you get only the top rows, and what happens with ties?",
+    "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
+   }
+  ]
+ },
+ {
+  "id": "Q113",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "subquery",
+   "intersect"
+  ],
+  "prompt": "List the titles of all movies in which both Johnny Depp and Helena Bonham Carter starred.",
+  "minutes": 2,
+  "answer": "6 rows. First row: title = Corpse Bride.",
+  "method": null,
+  "sql": "SELECT title FROM movies WHERE id IN (\n  SELECT movie_id FROM stars WHERE person_id = (SELECT id FROM people WHERE name = 'Johnny Depp')\n  INTERSECT\n  SELECT movie_id FROM stars WHERE person_id = (SELECT id FROM people WHERE name = 'Helena Bonham Carter')\n);",
+  "result": {
+   "columns": [
+    "title"
+   ],
+   "rows": [
+    [
+     "Corpse Bride"
+    ],
+    [
+     "Charlie and the Chocolate Factory"
+    ],
+    [
+     "Sweeney Todd: The Demon Barber of Fleet Street"
+    ],
+    [
+     "Alice in Wonderland"
+    ],
+    [
+     "Dark Shadows"
+    ],
+    [
+     "Alice Through the Looking Glass"
+    ]
+   ],
+   "totalRows": 6
+  },
+  "followups": [
+   {
+    "question": "Why did you need a subquery?",
+    "keyPoints": "The condition depends on a value that must be calculated first, such as an average or an id; the inner query calculates it and the outer query uses it."
+   },
+   {
+    "question": "Why does WHERE name = 'Johnny Depp' AND name = 'Helena Bonham Carter' not work?",
+    "keyPoints": "A single row cannot have two names at once; you need two sets of movie ids and their intersection."
+   }
+  ]
+ },
+ {
+  "id": "Q114",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "subquery",
+   "distinct"
+  ],
+  "prompt": "List the names of all people who starred in a movie with Kevin Bacon (born 1958), excluding Kevin Bacon himself.",
+  "minutes": 2,
+  "answer": "176 rows. First row: name = Steve Guttenberg.",
+  "method": null,
+  "sql": "SELECT DISTINCT p.name\nFROM people p JOIN stars s ON s.person_id = p.id\nWHERE s.movie_id IN (\n  SELECT movie_id FROM stars WHERE person_id = (SELECT id FROM people WHERE name = 'Kevin Bacon' AND birth = 1958)\n)\nAND p.name <> 'Kevin Bacon';",
+  "result": {
+   "columns": [
+    "name"
+   ],
+   "rows": [
+    [
+     "Steve Guttenberg"
+    ],
+    [
+     "Mickey Rourke"
+    ],
+    [
+     "Daniel Stern"
+    ],
+    [
+     "Orson Bean"
+    ],
+    [
+     "Mark Keyloun"
+    ],
+    [
+     "Tommy Citera"
+    ],
+    [
+     "Maria Tucci"
+    ],
+    [
+     "David Strathairn"
+    ]
+   ],
+   "totalRows": 176
+  },
+  "followups": [
+   {
+    "question": "Why did you need a subquery?",
+    "keyPoints": "The condition depends on a value that must be calculated first, such as an average or an id; the inner query calculates it and the outer query uses it."
+   },
+   {
+    "question": "Why do you need DISTINCT here?",
+    "keyPoints": "Without it the same person or value appears once per matching row, so the list repeats and counts are inflated."
+   }
+  ]
+ },
+ {
+  "id": "Q115",
+  "subject": "SQL",
+  "dataset": "movies",
+  "skills": [
+   "group by",
+   "having"
+  ],
+  "prompt": "Which release years from 2000 onwards have more than 10,000 movies? Show the count.",
+  "minutes": 1.5,
+  "answer": "12 rows. First row: year = 2009, movies = 11,030.",
+  "method": null,
+  "sql": "SELECT year, COUNT(*) AS movies\nFROM movies\nWHERE year >= 2000\nGROUP BY year\nHAVING COUNT(*) > 10000\nORDER BY year;",
+  "result": {
+   "columns": [
+    "year",
+    "movies"
+   ],
+   "rows": [
+    [
+     2009,
+     11030
+    ],
+    [
+     2010,
+     11708
+    ],
+    [
+     2011,
+     12672
+    ],
+    [
+     2012,
+     13591
+    ],
+    [
+     2013,
+     14296
+    ],
+    [
+     2014,
+     15355
+    ],
+    [
+     2015,
+     15974
+    ],
+    [
+     2016,
+     17023
+    ]
+   ],
+   "totalRows": 12
+  },
+  "followups": [
+   {
+    "question": "Why did you use HAVING here and not WHERE?",
+    "keyPoints": "WHERE filters individual rows before grouping; HAVING filters groups after aggregation, so a condition on COUNT or SUM must go in HAVING."
+   },
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   }
+  ]
+ },
+ {
+  "id": "Q116",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "count"
+  ],
+  "prompt": "What is the total number of P-card transactions? Label the column TotalTrans.",
+  "minutes": 0.5,
+  "answer": "489,178",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS TotalTrans FROM pcards;",
+  "result": {
+   "columns": [
+    "TotalTrans"
+   ],
+   "rows": [
+    [
+     489178
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": []
+ },
+ {
+  "id": "Q117",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "where",
+   "count"
+  ],
+  "prompt": "How many transactions are $5,000 or more? Label the column TotalTransGT5k.",
+  "minutes": 1,
+  "answer": "1,187",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS TotalTransGT5k FROM pcards WHERE Amount >= 5000;",
+  "result": {
+   "columns": [
+    "TotalTransGT5k"
+   ],
+   "rows": [
+    [
+     1187
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "Why is 5,000 an interesting threshold for an auditor?",
+    "keyPoints": "It is OSU's single-transaction limit, so transactions at or above it may violate the control."
+   }
+  ]
+ },
+ {
+  "id": "Q118",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "where",
+   "sum"
+  ],
+  "prompt": "What is the total dollar amount of returns from January to March 2014? Label it TotalReturns2014Q1.",
+  "minutes": 1,
+  "answer": "-157,882.08",
+  "method": null,
+  "sql": "SELECT ROUND(SUM(Amount), 2) AS TotalReturns2014Q1\nFROM pcards\nWHERE Amount < 0 AND Year = 2014 AND Month BETWEEN 1 AND 3;",
+  "result": {
+   "columns": [
+    "TotalReturns2014Q1"
+   ],
+   "rows": [
+    [
+     -157882.08
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "How are returns recorded in this data, and how did that affect your query?",
+    "keyPoints": "As negative amounts. Filters such as 'returns over 1,000' must use Amount < -1000, and sums of returns are negative."
+   }
+  ]
+ },
+ {
+  "id": "Q119",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "group by"
+  ],
+  "prompt": "How many transactions are there per year, most recent year first?",
+  "minutes": 1,
+  "answer": "5 rows. First row: Year = 2014, TotalTrans = 116,031.",
+  "method": null,
+  "sql": "SELECT Year, COUNT(*) AS TotalTrans FROM pcards GROUP BY Year ORDER BY Year DESC;",
+  "result": {
+   "columns": [
+    "Year",
+    "TotalTrans"
+   ],
+   "rows": [
+    [
+     2014,
+     116031
+    ],
+    [
+     2013,
+     116595
+    ],
+    [
+     2012,
+     117711
+    ],
+    [
+     2011,
+     116188
+    ],
+    [
+     2010,
+     22653
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   }
+  ]
+ },
+ {
+  "id": "Q120",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "group by",
+   "having"
+  ],
+  "prompt": "List cardholders with more than 100 transactions in 2013, most transactions first. Label the count NumTrans.",
+  "minutes": 1.5,
+  "answer": "282 rows. First row: FullName = G Hines, NumTrans = 2,806.",
+  "method": null,
+  "sql": "SELECT FullName, COUNT(*) AS NumTrans\nFROM pcards\nWHERE Year = 2013\nGROUP BY FullName\nHAVING COUNT(*) > 100\nORDER BY NumTrans DESC;",
+  "result": {
+   "columns": [
+    "FullName",
+    "NumTrans"
+   ],
+   "rows": [
+    [
+     "G Hines",
+     2806
+    ],
+    [
+     "J Heusel",
+     2453
+    ],
+    [
+     "T Munday",
+     2382
+    ],
+    [
+     "M Tornakian",
+     1674
+    ],
+    [
+     "D Webb",
+     1237
+    ],
+    [
+     "R Bowers",
+     1133
+    ],
+    [
+     "D Turner",
+     950
+    ],
+    [
+     "B Bradley",
+     886
+    ]
+   ],
+   "totalRows": 282
+  },
+  "followups": [
+   {
+    "question": "Why did you use HAVING here and not WHERE?",
+    "keyPoints": "WHERE filters individual rows before grouping; HAVING filters groups after aggregation, so a condition on COUNT or SUM must go in HAVING."
+   },
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   }
+  ]
+ },
+ {
+  "id": "Q121",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "group by",
+   "having"
+  ],
+  "prompt": "List cardholders with more than 100 transactions in 2014, most transactions first. Label the count NumTrans.",
+  "minutes": 1.5,
+  "answer": "287 rows. First row: FullName = G Hines, NumTrans = 3,510.",
+  "method": null,
+  "sql": "SELECT FullName, COUNT(*) AS NumTrans\nFROM pcards\nWHERE Year = 2014\nGROUP BY FullName\nHAVING COUNT(*) > 100\nORDER BY NumTrans DESC;",
+  "result": {
+   "columns": [
+    "FullName",
+    "NumTrans"
+   ],
+   "rows": [
+    [
+     "G Hines",
+     3510
+    ],
+    [
+     "J Heusel",
+     2435
+    ],
+    [
+     "R Bowers",
+     2392
+    ],
+    [
+     "M Tornakian",
+     2008
+    ],
+    [
+     "T Munday",
+     1102
+    ],
+    [
+     "J Teel",
+     877
+    ],
+    [
+     "D Turner",
+     797
+    ],
+    [
+     "J Bailey",
+     725
+    ]
+   ],
+   "totalRows": 287
+  },
+  "followups": [
+   {
+    "question": "Why did you use HAVING here and not WHERE?",
+    "keyPoints": "WHERE filters individual rows before grouping; HAVING filters groups after aggregation, so a condition on COUNT or SUM must go in HAVING."
+   },
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   }
+  ]
+ },
+ {
+  "id": "Q122",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "group by",
+   "having"
+  ],
+  "prompt": "In 2014, who returned more than $1,000 of goods? Show ReturnedGoodsValue and ReturnedGoodsCount, largest returns first.",
+  "minutes": 2,
+  "answer": "149 rows. First row: FullName = J Heusel, ReturnedGoodsValue = -21,898.28, ReturnedGoodsCount = 126.",
+  "method": null,
+  "sql": "SELECT FullName, ROUND(SUM(Amount), 2) AS ReturnedGoodsValue, COUNT(*) AS ReturnedGoodsCount\nFROM pcards\nWHERE Year = 2014 AND Amount < 0\nGROUP BY FullName\nHAVING SUM(Amount) < -1000\nORDER BY ReturnedGoodsValue;",
+  "result": {
+   "columns": [
+    "FullName",
+    "ReturnedGoodsValue",
+    "ReturnedGoodsCount"
+   ],
+   "rows": [
+    [
+     "J Heusel",
+     -21898.28,
+     126
+    ],
+    [
+     "G Hines",
+     -18104.53,
+     84
+    ],
+    [
+     "M Tornakian",
+     -18072.26,
+     55
+    ],
+    [
+     "S Marshall",
+     -12118.57,
+     7
+    ],
+    [
+     "R Bowers",
+     -12115.02,
+     116
+    ],
+    [
+     "J Bailey",
+     -11127.1,
+     44
+    ],
+    [
+     "J Ward",
+     -7430.95,
+     7
+    ],
+    [
+     "J Biggs",
+     -6664.41,
+     12
+    ]
+   ],
+   "totalRows": 149
+  },
+  "followups": [
+   {
+    "question": "How are returns recorded in this data, and how did that affect your query?",
+    "keyPoints": "As negative amounts. Filters such as 'returns over 1,000' must use Amount < -1000, and sums of returns are negative."
+   },
+   {
+    "question": "Why did you use HAVING here and not WHERE?",
+    "keyPoints": "WHERE filters individual rows before grouping; HAVING filters groups after aggregation, so a condition on COUNT or SUM must go in HAVING."
+   }
+  ]
+ },
+ {
+  "id": "Q123",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "calculated column",
+   "group by"
+  ],
+  "prompt": "With a 4.5% state sales tax, how much tax did OSU avoid each year? Show Year, total spent and SalesTaxSaved, most recent first.",
+  "minutes": 1.5,
+  "answer": "5 rows. First row: Year = 2014, TotalSpent = 33,504,148.34, SalesTaxSaved = 1,507,686.68.",
+  "method": null,
+  "sql": "SELECT Year, ROUND(SUM(Amount), 2) AS TotalSpent, ROUND(SUM(Amount) * 0.045, 2) AS SalesTaxSaved\nFROM pcards\nGROUP BY Year\nORDER BY Year DESC;",
+  "result": {
+   "columns": [
+    "Year",
+    "TotalSpent",
+    "SalesTaxSaved"
+   ],
+   "rows": [
+    [
+     2014,
+     33504148.34,
+     1507686.68
+    ],
+    [
+     2013,
+     34331217.29,
+     1544904.78
+    ],
+    [
+     2012,
+     41568372.2,
+     1870576.75
+    ],
+    [
+     2011,
+     44939177.45,
+     2022262.99
+    ],
+    [
+     2010,
+     10069808.98,
+     453141.4
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "Why round in the query rather than when presenting the result?",
+    "keyPoints": "Rounding is a presentation choice; rounding too early can make totals not add up. ROUND(x, 2) in the final output keeps the calculation precise."
+   },
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   }
+  ]
+ },
+ {
+  "id": "Q124",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "case when"
+  ],
+  "prompt": "Rank 2014 returns by risk: high if the return is $1,000 or more, medium if $500–999.99, low otherwise. How many in each group?",
+  "minutes": 2,
+  "answer": "3 rows. First row: RiskRanking = High, returns = 114.",
+  "method": null,
+  "sql": "SELECT CASE WHEN Amount <= -1000 THEN 'High'\n            WHEN Amount <= -500 THEN 'Medium'\n            ELSE 'Low' END AS RiskRanking,\n       COUNT(*) AS returns\nFROM pcards\nWHERE Year = 2014 AND Amount < 0\nGROUP BY RiskRanking;",
+  "result": {
+   "columns": [
+    "RiskRanking",
+    "returns"
+   ],
+   "rows": [
+    [
+     "High",
+     114
+    ],
+    [
+     "Low",
+     3514
+    ],
+    [
+     "Medium",
+     163
+    ]
+   ],
+   "totalRows": 3
+  },
+  "followups": [
+   {
+    "question": "How does your CASE expression work?",
+    "keyPoints": "CASE checks the conditions from top to bottom and returns the value of the first true condition; ELSE catches everything else. The order of conditions matters."
+   },
+   {
+    "question": "How are returns recorded in this data, and how did that affect your query?",
+    "keyPoints": "As negative amounts. Filters such as 'returns over 1,000' must use Amount < -1000, and sums of returns are negative."
+   }
+  ]
+ },
+ {
+  "id": "Q125",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "case when",
+   "sum"
+  ],
+  "prompt": "OSU would earn 0.75% on Amazon.com purchases of $500 or more and 0.50% on smaller ones. How much would it have earned in 2014? Label it AmazonEarnings.",
+  "minutes": 2,
+  "answer": "2,583.19",
+  "method": null,
+  "sql": "SELECT ROUND(SUM(CASE WHEN Amount >= 500 THEN Amount * 0.0075 ELSE Amount * 0.005 END), 2) AS AmazonEarnings\nFROM pcards\nWHERE Year = 2014 AND Vendor = 'Amazon.com';",
+  "result": {
+   "columns": [
+    "AmazonEarnings"
+   ],
+   "rows": [
+    [
+     2583.19
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "How does your CASE expression work?",
+    "keyPoints": "CASE checks the conditions from top to bottom and returns the value of the first true condition; ELSE catches everything else. The order of conditions matters."
+   },
+   {
+    "question": "Should returns be included?",
+    "keyPoints": "Returns reduce the amount spent, so including them (negative amounts) reduces earnings; excluding them would overstate what Amazon pays. State the choice."
+   }
+  ]
+ },
+ {
+  "id": "Q126",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "subquery"
+  ],
+  "prompt": "How many 2014 transactions are larger than the average 2014 transaction?",
+  "minutes": 1.5,
+  "answer": "29,640",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS above_average\nFROM pcards\nWHERE Year = 2014\n  AND Amount > (SELECT AVG(Amount) FROM pcards WHERE Year = 2014);",
+  "result": {
+   "columns": [
+    "above_average"
+   ],
+   "rows": [
+    [
+     29640
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "Why did you need a subquery?",
+    "keyPoints": "The condition depends on a value that must be calculated first, such as an average or an id; the inner query calculates it and the outer query uses it."
+   },
+   {
+    "question": "Is the average a good summary here? What could distort it?",
+    "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
+   }
+  ]
+ },
+ {
+  "id": "Q127",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "subquery",
+   "join"
+  ],
+  "prompt": "For vendors used in both 2013 and 2014, how much more or less was spent in 2014? Show the five largest increases (DiffSpending).",
+  "minutes": 2,
+  "answer": "5 rows. First row: Vendor = TFS FISHERSCI ECOM HUS, DiffSpending = 215,036.37.",
+  "method": null,
+  "sql": "SELECT a.Vendor, ROUND(a.total - b.total, 2) AS DiffSpending\nFROM (SELECT Vendor, SUM(Amount) AS total FROM pcards WHERE Year = 2014 GROUP BY Vendor) a\nJOIN (SELECT Vendor, SUM(Amount) AS total FROM pcards WHERE Year = 2013 GROUP BY Vendor) b ON b.Vendor = a.Vendor\nORDER BY DiffSpending DESC\nLIMIT 5;",
+  "result": {
+   "columns": [
+    "Vendor",
+    "DiffSpending"
+   ],
+   "rows": [
+    [
+     "TFS FISHERSCI ECOM HUS",
+     215036.37
+    ],
+    [
+     "ALLEGRA PRINT AND IMAGING",
+     153868.26
+    ],
+    [
+     "Amazon.com",
+     141096.41
+    ],
+    [
+     "AMAZON MKTPLACE PMTS",
+     109633.99
+    ],
+    [
+     "VETERANS AFFRS DMC",
+     107116.62
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "Why did you need a subquery?",
+    "keyPoints": "The condition depends on a value that must be calculated first, such as an average or an id; the inner query calculates it and the outer query uses it."
+   },
+   {
+    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
+   }
+  ]
+ },
+ {
+  "id": "Q128",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "subquery",
+   "calculated column"
+  ],
+  "prompt": "Calculate the percentage change in the number of transactions for 2012, 2013 and 2014 relative to 2011, rounded to two decimals.",
+  "minutes": 2,
+  "answer": "3 rows. First row: Year = 2012, PercDiffFrom2011 = 1.31.",
+  "method": null,
+  "sql": "SELECT Year, ROUND((COUNT(*) - (SELECT COUNT(*) FROM pcards WHERE Year = 2011)) * 100.0 /\n       (SELECT COUNT(*) FROM pcards WHERE Year = 2011), 2) AS PercDiffFrom2011\nFROM pcards\nWHERE Year BETWEEN 2012 AND 2014\nGROUP BY Year;",
+  "result": {
+   "columns": [
+    "Year",
+    "PercDiffFrom2011"
+   ],
+   "rows": [
+    [
+     2012,
+     1.31
+    ],
+    [
+     2013,
+     0.35
+    ],
+    [
+     2014,
+     -0.14
+    ]
+   ],
+   "totalRows": 3
+  },
+  "followups": [
+   {
+    "question": "Why did you need a subquery?",
+    "keyPoints": "The condition depends on a value that must be calculated first, such as an average or an id; the inner query calculates it and the outer query uses it."
+   },
+   {
+    "question": "Why round in the query rather than when presenting the result?",
+    "keyPoints": "Rounding is a presentation choice; rounding too early can make totals not add up. ROUND(x, 2) in the final output keeps the calculation precise."
+   },
+   {
+    "question": "Why multiply by 100.0 and not 100?",
+    "keyPoints": "Integer division in SQLite drops decimals; 100.0 forces decimal arithmetic."
+   }
+  ]
+ },
+ {
+  "id": "Q129",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "internal control",
+   "group by",
+   "having"
+  ],
+  "prompt": "Control test: which cardholders spent more than $50,000 in 2014? Largest first.",
+  "minutes": 1.5,
+  "answer": "127 rows. First row: FullName = G Hines, TotalSpent = 1,595,302.32.",
+  "method": null,
+  "sql": "SELECT FullName, ROUND(SUM(Amount), 2) AS TotalSpent\nFROM pcards\nWHERE Year = 2014\nGROUP BY FullName\nHAVING SUM(Amount) > 50000\nORDER BY TotalSpent DESC;",
+  "result": {
+   "columns": [
+    "FullName",
+    "TotalSpent"
+   ],
+   "rows": [
+    [
+     "G Hines",
+     1595302.32
+    ],
+    [
+     "M Tornakian",
+     1182094.86
+    ],
+    [
+     "J Heusel",
+     627608.56
+    ],
+    [
+     "S Fitzpatrick",
+     437479.84
+    ],
+    [
+     "R Bowers",
+     392761.34
+    ],
+    [
+     "T Munday",
+     340329.11
+    ],
+    [
+     "V Yarbrough-Tessman",
+     320016.94
+    ],
+    [
+     "J Teel",
+     282056.99
+    ]
+   ],
+   "totalRows": 127
+  },
+  "followups": [
+   {
+    "question": "Why did you use HAVING here and not WHERE?",
+    "keyPoints": "WHERE filters individual rows before grouping; HAVING filters groups after aggregation, so a condition on COUNT or SUM must go in HAVING."
+   },
+   {
+    "question": "Does a row in this result prove a violation?",
+    "keyPoints": "No. It flags a potential violation; the cardholder may have an approved higher limit, so it needs follow-up."
+   }
+  ]
+ },
+ {
+  "id": "Q130",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "internal control",
+   "group by",
+   "having"
+  ],
+  "prompt": "Control test: list cardholder-months in 2014 where someone spent more than $10,000. How many are there?",
+  "minutes": 1.5,
+  "answer": "457 cardholder-months.",
+  "method": null,
+  "sql": "SELECT FullName, Month, ROUND(SUM(Amount), 2) AS TotalSpent\nFROM pcards\nWHERE Year = 2014\nGROUP BY FullName, Month\nHAVING SUM(Amount) > 10000\nORDER BY Month, TotalSpent DESC;",
+  "result": {
+   "columns": [
+    "FullName",
+    "Month",
+    "TotalSpent"
+   ],
+   "rows": [
+    [
+     "G Hines",
+     1,
+     149700.14
+    ],
+    [
+     "M Tornakian",
+     1,
+     112598.39
+    ],
+    [
+     "J Heusel",
+     1,
+     110190.56
+    ],
+    [
+     "S Fitzpatrick",
+     1,
+     72128.93
+    ],
+    [
+     "R Bowers",
+     1,
+     37935.56
+    ],
+    [
+     "D Whitmore",
+     1,
+     28064.54
+    ],
+    [
+     "C Boettcher",
+     1,
+     22640.32
+    ],
+    [
+     "D Turner",
+     1,
+     21874.01
+    ]
+   ],
+   "totalRows": 457
+  },
+  "followups": [
+   {
+    "question": "Why did you use HAVING here and not WHERE?",
+    "keyPoints": "WHERE filters individual rows before grouping; HAVING filters groups after aggregation, so a condition on COUNT or SUM must go in HAVING."
+   },
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   }
+  ]
+ },
+ {
+  "id": "Q131",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "internal control",
+   "where"
+  ],
+  "prompt": "Control test: how many 2014 transactions exceed the $5,000 single-transaction limit?",
+  "minutes": 1,
+  "answer": "33",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS over_limit FROM pcards WHERE Year = 2014 AND Amount > 5000;",
+  "result": {
+   "columns": [
+    "over_limit"
+   ],
+   "rows": [
+    [
+     33
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": []
+ },
+ {
+  "id": "Q132",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "internal control",
+   "group by",
+   "having"
+  ],
+  "prompt": "Split purchases: find 2014 cases where the same cardholder bought from the same vendor on the same day in more than one transaction totalling over $5,000. How many cases?",
+  "minutes": 2,
+  "answer": "66 cases.",
+  "method": null,
+  "sql": "SELECT FullName, Vendor, TransactionDate, COUNT(*) AS transactions, ROUND(SUM(Amount), 2) AS total\nFROM pcards\nWHERE Year = 2014\nGROUP BY FullName, Vendor, TransactionDate\nHAVING COUNT(*) > 1 AND SUM(Amount) > 5000\nORDER BY TransactionDate;",
+  "result": {
+   "columns": [
+    "FullName",
+    "Vendor",
+    "TransactionDate",
+    "transactions",
+    "total"
+   ],
+   "rows": [
+    [
+     "G Hines",
+     "OKLAHOMA CONTRACTORS SUP",
+     "1/16/2014 0:00:00",
+     3,
+     5130.0
+    ],
+    [
+     "J Heusel",
+     "ANIXTER-115687",
+     "1/23/2014 0:00:00",
+     2,
+     5775.1
+    ],
+    [
+     "M Tornakian",
+     "R.B. AKINS COMPANY",
+     "1/6/2014 0:00:00",
+     4,
+     5164.0
+    ],
+    [
+     "M Tornakian",
+     "AUTOMATED BUILDNG SYSTEMS",
+     "1/8/2014 0:00:00",
+     3,
+     6063.3
+    ],
+    [
+     "B Brinker",
+     "LOWES #00241",
+     "10/10/2014 0:00:00",
+     2,
+     6996.64
+    ],
+    [
+     "G Hines",
+     "REXEL2442",
+     "10/10/2014 0:00:00",
+     5,
+     5496.28
+    ],
+    [
+     "E Cooper",
+     "BIOMED DIAGNOSTICS INC",
+     "10/14/2014 0:00:00",
+     2,
+     9186.87
+    ],
+    [
+     "J Kindschi",
+     "VETERANS AFFRS DMC",
+     "10/15/2014 0:00:00",
+     6,
+     10937.06
+    ]
+   ],
+   "totalRows": 66
+  },
+  "followups": [
+   {
+    "question": "What is a split purchase, and why would someone do it?",
+    "keyPoints": "Dividing one purchase into several transactions to stay below the 5,000 single-transaction limit and avoid approval or bidding. Flagged rows are only potential violations needing follow-up."
+   },
+   {
+    "question": "Why did you use HAVING here and not WHERE?",
+    "keyPoints": "WHERE filters individual rows before grouping; HAVING filters groups after aggregation, so a condition on COUNT or SUM must go in HAVING."
+   }
+  ]
+ },
+ {
+  "id": "Q133",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "forensic",
+   "group by",
+   "having"
+  ],
+  "prompt": "Possible duplicate payments: same day, vendor, cardholder and amount in 2014, excluding returns. How many groups of duplicates?",
+  "minutes": 2,
+  "answer": "1732 groups.",
+  "method": null,
+  "sql": "SELECT TransactionDate, Vendor, FullName, Amount, COUNT(*) AS times\nFROM pcards\nWHERE Year = 2014 AND Amount > 0\nGROUP BY TransactionDate, Vendor, FullName, Amount\nHAVING COUNT(*) > 1\nORDER BY TransactionDate, Vendor;",
+  "result": {
+   "columns": [
+    "TransactionDate",
+    "Vendor",
+    "FullName",
+    "Amount",
+    "times"
+   ],
+   "rows": [
+    [
+     "1/1/2014 0:00:00",
+     "ADOBE SYSTEMS, INC.",
+     "T Burch",
+     19.99,
+     2
+    ],
+    [
+     "1/1/2014 0:00:00",
+     "AT&T DATA",
+     "M Bryans",
+     25.0,
+     5
+    ],
+    [
+     "1/10/2014 0:00:00",
+     "AIRGAS CENTRAL",
+     "D Sisney",
+     4.19,
+     3
+    ],
+    [
+     "1/10/2014 0:00:00",
+     "AIRGAS CENTRAL",
+     "D Sisney",
+     8.38,
+     12
+    ],
+    [
+     "1/10/2014 0:00:00",
+     "AIRGAS CENTRAL",
+     "D Sisney",
+     12.57,
+     8
+    ],
+    [
+     "1/10/2014 0:00:00",
+     "AIRGAS CENTRAL",
+     "D Sisney",
+     103.95,
+     3
+    ],
+    [
+     "1/10/2014 0:00:00",
+     "AT&T DATA",
+     "C Wood",
+     30.0,
+     3
+    ],
+    [
+     "1/10/2014 0:00:00",
+     "PAYPAL  AAAE",
+     "M Robedeaux",
+     300.0,
+     4
+    ]
+   ],
+   "totalRows": 1732
+  },
+  "followups": [
+   {
+    "question": "Why did you use HAVING here and not WHERE?",
+    "keyPoints": "WHERE filters individual rows before grouping; HAVING filters groups after aggregation, so a condition on COUNT or SUM must go in HAVING."
+   },
+   {
+    "question": "Why are these only possible duplicates?",
+    "keyPoints": "Two identical purchases on the same day can be legitimate, e.g. two identical items bought separately; they need to be checked against receipts."
+   }
+  ]
+ },
+ {
+  "id": "Q134",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "forensic",
+   "string functions",
+   "group by"
+  ],
+  "prompt": "Benford's law: show the percentage of 2014 transactions of $1 or more that start with each digit 1–9, rounded to three decimals.",
+  "minutes": 2,
+  "answer": "Digit 1: 29.528%, digit 9: 4.79% (Benford expects about 30.1% and 4.6%).",
+  "method": null,
+  "sql": "SELECT SUBSTR(CAST(Amount AS TEXT), 1, 1) AS digit,\n       ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM pcards WHERE Year = 2014 AND Amount >= 1), 3) AS pct\nFROM pcards\nWHERE Year = 2014 AND Amount >= 1\nGROUP BY digit\nORDER BY digit;",
+  "result": {
+   "columns": [
+    "digit",
+    "pct"
+   ],
+   "rows": [
+    [
+     "1",
+     29.53
+    ],
+    [
+     "2",
+     17.77
+    ],
+    [
+     "3",
+     12.87
+    ],
+    [
+     "4",
+     9.81
+    ],
+    [
+     "5",
+     8.22
+    ],
+    [
+     "6",
+     6.12
+    ],
+    [
+     "7",
+     5.51
+    ],
+    [
+     "8",
+     5.37
+    ]
+   ],
+   "totalRows": 9
+  },
+  "followups": [
+   {
+    "question": "What does Benford's law say, and how would you read your result?",
+    "keyPoints": "In many natural financial data sets about 30.1% of amounts start with 1, falling to 4.6% for 9. Large deviations suggest the amounts may be manipulated and deserve testing, not proof of fraud."
+   }
+  ]
+ },
+ {
+  "id": "Q135",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "forensic",
+   "where"
+  ],
+  "prompt": "Round-number test: how many 2014 transactions are four-digit whole amounts ending in 000 (e.g. 2000.00)?",
+  "minutes": 1.5,
+  "answer": "160",
+  "method": null,
+  "sql": "SELECT COUNT(*) AS round_amounts\nFROM pcards\nWHERE Year = 2014 AND Amount BETWEEN 1000 AND 9999 AND Amount % 1000 = 0;",
+  "result": {
+   "columns": [
+    "round_amounts"
+   ],
+   "rows": [
+    [
+     160
+    ]
+   ],
+   "totalRows": 1
+  },
+  "followups": [
+   {
+    "question": "Why might round-number transactions be a fraud indicator?",
+    "keyPoints": "Genuine purchases rarely total exactly 1,000 or 3,000; invented or estimated amounts often do. It is a risk indicator for follow-up, not evidence on its own."
+   }
+  ]
+ },
+ {
+  "id": "Q136",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "group by",
+   "order by"
+  ],
+  "prompt": "Which five vendors received the most money in 2012?",
+  "minutes": 1,
+  "answer": "5 rows. First row: Vendor = JOHNSON CONTROLS  SSNA, TotalSpent = 1,130,317.71.",
+  "method": null,
+  "sql": "SELECT Vendor, ROUND(SUM(Amount), 2) AS TotalSpent\nFROM pcards\nWHERE Year = 2012\nGROUP BY Vendor\nORDER BY TotalSpent DESC\nLIMIT 5;",
+  "result": {
+   "columns": [
+    "Vendor",
+    "TotalSpent"
+   ],
+   "rows": [
+    [
+     "JOHNSON CONTROLS  SSNA",
+     1130317.71
+    ],
+    [
+     "OEC OTIS ELEVATOR CO",
+     654551.4
+    ],
+    [
+     "VWR INTERNATIONAL INC",
+     478825.88
+    ],
+    [
+     "SIMPLEX GRINNELL WEB P",
+     456214.71
+    ],
+    [
+     "LOWES #00241",
+     425789.04
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   },
+   {
+    "question": "How did you get only the top rows, and what happens with ties?",
+    "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
+   }
+  ]
+ },
+ {
+  "id": "Q137",
+  "subject": "SQL",
+  "dataset": "pcards",
+  "skills": [
+   "group by",
+   "order by"
+  ],
+  "prompt": "Which five vendors received the most money in 2014?",
+  "minutes": 1,
+  "answer": "5 rows. First row: Vendor = Amazon.com, TotalSpent = 440,379.18.",
+  "method": null,
+  "sql": "SELECT Vendor, ROUND(SUM(Amount), 2) AS TotalSpent\nFROM pcards\nWHERE Year = 2014\nGROUP BY Vendor\nORDER BY TotalSpent DESC\nLIMIT 5;",
+  "result": {
+   "columns": [
+    "Vendor",
+    "TotalSpent"
+   ],
+   "rows": [
+    [
+     "Amazon.com",
+     440379.18
+    ],
+    [
+     "AMAZON MKTPLACE PMTS",
+     403152.27
+    ],
+    [
+     "LOWES #00241",
+     368887.18
+    ],
+    [
+     "VWR INTERNATIONAL INC",
+     366372.17
+    ],
+    [
+     "WW GRAINGER",
+     277091.82
+    ]
+   ],
+   "totalRows": 5
+  },
+  "followups": [
+   {
+    "question": "What does GROUP BY do to the rows?",
+    "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
+   },
+   {
+    "question": "How did you get only the top rows, and what happens with ties?",
+    "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
+   }
+  ]
+ }
+]

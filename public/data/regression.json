@@ -1,0 +1,3382 @@
+[
+ {
+  "id": "REG001",
+  "title": "Daily sales",
+  "variables": {
+   "y": {
+    "name": "Daily sales",
+    "unit": "daily sales (USD)"
+   },
+   "x": {
+    "name": "Temperature",
+    "unit": "maximum temperature (°F)",
+    "range": [
+     20,
+     95
+    ]
+   },
+   "d": {
+    "name": "Game day",
+    "ref": "a day without a home game",
+    "alt": "a home game day"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG001-P",
+    "type": "prediction",
+    "prompt": "Predict daily sales for a day without a home game with temperature = 35.",
+    "equation": "Predicted daily sales = b₀ + b₁[Temperature] + b₂[Game day]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      220,
+      0.021
+     ],
+     [
+      "b₁",
+      "Temperature",
+      21,
+      0.041
+     ],
+     [
+      "b₂",
+      "Game day",
+      -93,
+      0.001
+     ]
+    ],
+    "answer": "Insert Temperature = 35 and Game day = 0: 220 + (21 × 35) + (-93 × 0) = 955 USD.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (20–95); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG001-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on temperature. Is it statistically significant?",
+    "equation": "Predicted daily sales = a₀ + a₁[Temperature]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      150,
+      0.115
+     ],
+     [
+      "a₁",
+      "Temperature",
+      29,
+      0.082
+     ]
+    ],
+    "answer": "A one-unit increase in maximum temperature (°F) is associated with a predicted daily sales that is 29 USD higher on average. The p-value is 0.082, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG001-D",
+    "type": "dummy",
+    "prompt": "Interpret the coefficient on Game day. Is daily sales different for a home game day?",
+    "equation": "Predicted daily sales = e₀ + e₁[Temperature] + e₂[Game day]",
+    "terms": [
+     [
+      "e₀",
+      "Intercept",
+      120,
+      0.012
+     ],
+     [
+      "e₁",
+      "Temperature",
+      28,
+      0.021
+     ],
+     [
+      "e₂",
+      "Game day",
+      140,
+      0.012
+     ]
+    ],
+    "answer": "Holding temperature constant, predicted daily sales is 140 USD higher for a home game day than for a day without a home game (the reference group). With p = 0.012 the difference is statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "keyPoints": "A day without a home game (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
+     }
+    ]
+   },
+   {
+    "id": "REG001-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Temperature, Game day and Temperature × Game day.",
+    "equation": "Predicted daily sales = d₀ + d₁[Temperature] + d₂[Game day] + d₃([Temperature]×[Game day])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      160,
+      0.003
+     ],
+     [
+      "d₁",
+      "Temperature",
+      55,
+      0.041
+     ],
+     [
+      "d₂",
+      "Game day",
+      -150,
+      0.034
+     ],
+     [
+      "d₃",
+      "Temperature×Game day",
+      -12,
+      0.003
+     ]
+    ],
+    "answer": "Intercept (160): predicted daily sales (USD) for a day without a home game when temperature is 0.\nTemperature (55): for a day without a home game, one more unit of temperature changes predicted daily sales by 55.\nGame day (-150): at temperature = 0, a home game day differs from a day without a home game by -150; because of the interaction this gap is not constant.\nInteraction (-12): for a home game day the slope of temperature is 12 lower, i.e. 55 + (-12) = 43.\nGroup equations: Game day = 0: 160 + 55 × Temperature; Game day = 1: 10 + 43 × Temperature.\nZero is outside the observed range (20–95), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at temperature = 35?",
+      "keyPoints": "-150 + (-12 × 35) = -570."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG002",
+  "title": "Daily sales",
+  "variables": {
+   "y": {
+    "name": "Daily sales",
+    "unit": "daily sales (USD)"
+   },
+   "x": {
+    "name": "Sales one year ago",
+    "unit": "sales on the same day last year (USD)",
+    "range": [
+     800,
+     2500
+    ]
+   },
+   "d": {
+    "name": "Game day",
+    "ref": "a day without a game",
+    "alt": "a game day"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG002-P",
+    "type": "prediction",
+    "prompt": "Predict daily sales for a game day with sales one year ago = 910.",
+    "equation": "Predicted daily sales = b₀ + b₁[Sales one year ago] + b₂[Game day]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      8.1,
+      0.021
+     ],
+     [
+      "b₁",
+      "Sales one year ago",
+      0.36,
+      0.003
+     ],
+     [
+      "b₂",
+      "Game day",
+      2.4,
+      0.041
+     ]
+    ],
+    "answer": "Insert Sales one year ago = 910 and Game day = 1: 8.1 + (0.36 × 910) + (2.4 × 1) = 338.1 USD.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (800–2,500); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG002-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on sales one year ago. Is it statistically significant?",
+    "equation": "Predicted daily sales = a₀ + a₁[Sales one year ago]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      9.9,
+      0.115
+     ],
+     [
+      "a₁",
+      "Sales one year ago",
+      0.48,
+      0.19
+     ]
+    ],
+    "answer": "A one-unit increase in sales on the same day last year (USD) is associated with a predicted daily sales that is 0.48 USD higher on average. The p-value is 0.19, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG002-R",
+    "type": "rsquared",
+    "prompt": "The model has an R-squared of 0.77. What does that tell you, and is the model useful for prediction?",
+    "equation": "Predicted daily sales = b₀ + b₁[Sales one year ago] + b₂[Game day]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      8.1,
+      0.021
+     ],
+     [
+      "b₁",
+      "Sales one year ago",
+      0.36,
+      0.003
+     ],
+     [
+      "b₂",
+      "Game day",
+      2.4,
+      0.041
+     ]
+    ],
+    "answer": "77% of the variation in daily sales is explained by sales one year ago and game day. Most of the variation is explained, so predictions are reasonably precise; a low R-squared does not make significant coefficients wrong.",
+    "followups": [
+     {
+      "question": "Can R-squared go down when you add a variable?",
+      "keyPoints": "No, ordinary R-squared never decreases when a variable is added; adjusted R-squared penalises variables that add little."
+     }
+    ]
+   },
+   {
+    "id": "REG002-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Sales one year ago, Game day and Sales one year ago × Game day.",
+    "equation": "Predicted daily sales = d₀ + d₁[Sales one year ago] + d₂[Game day] + d₃([Sales one year ago]×[Game day])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      11,
+      0.041
+     ],
+     [
+      "d₁",
+      "Sales one year ago",
+      0.42,
+      0.003
+     ],
+     [
+      "d₂",
+      "Game day",
+      1,
+      0.44
+     ],
+     [
+      "d₃",
+      "Sales one year ago×Game day",
+      0.14,
+      0.003
+     ]
+    ],
+    "answer": "Intercept (11): predicted daily sales (USD) for a day without a game when sales one year ago is 0.\nSales one year ago (0.42): for a day without a game, one more unit of sales one year ago changes predicted daily sales by 0.42.\nGame day (1): at sales one year ago = 0, a game day differs from a day without a game by 1; because of the interaction this gap is not constant.\nInteraction (0.14): for a game day the slope of sales one year ago is 0.14 higher, i.e. 0.42 + (0.14) = 0.56.\nGroup equations: Game day = 0: 11 + 0.42 × Sales one year ago; Game day = 1: 12 + 0.56 × Sales one year ago.\nZero is outside the observed range (800–2,500), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at sales one year ago = 910?",
+      "keyPoints": "1 + (0.14 × 910) = 128.4."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG003",
+  "title": "Monthly utility cost",
+  "variables": {
+   "y": {
+    "name": "Monthly utility cost",
+    "unit": "monthly utility cost (USD)"
+   },
+   "x": {
+    "name": "Machine hours",
+    "unit": "machine hours per month",
+    "range": [
+     200,
+     900
+    ]
+   },
+   "d": {
+    "name": "New machine",
+    "ref": "a plant with old machines",
+    "alt": "a plant with new machines"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG003-P",
+    "type": "prediction",
+    "prompt": "Predict monthly utility cost for a plant with old machines with machine hours = 650.",
+    "equation": "Predicted monthly utility cost = b₀ + b₁[Machine hours] + b₂[New machine]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      11,
+      0.034
+     ],
+     [
+      "b₁",
+      "Machine hours",
+      2.4,
+      0.021
+     ],
+     [
+      "b₂",
+      "New machine",
+      -10,
+      0.26
+     ]
+    ],
+    "answer": "Insert Machine hours = 650 and New machine = 0: 11 + (2.4 × 650) + (-10 × 0) = 1,571 USD.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (200–900); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG003-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on machine hours. Is it statistically significant?",
+    "equation": "Predicted monthly utility cost = a₀ + a₁[Machine hours]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      20,
+      0.19
+     ],
+     [
+      "a₁",
+      "Machine hours",
+      2.9,
+      0.115
+     ]
+    ],
+    "answer": "A one-unit increase in machine hours per month is associated with a predicted monthly utility cost that is 2.9 USD higher on average. The p-value is 0.115, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG003-Q",
+    "type": "quadratic",
+    "prompt": "What do you learn from the p-value of the machine hours squared term?",
+    "equation": "Predicted monthly utility cost = c₀ + c₁[Machine hours] + c₂[Machine hours]²",
+    "terms": [
+     [
+      "c₀",
+      "Intercept",
+      9.2,
+      0.008
+     ],
+     [
+      "c₁",
+      "Machine hours",
+      3.1,
+      0.034
+     ],
+     [
+      "c₂",
+      "Machine hours²",
+      -0.104,
+      0.041
+     ]
+    ],
+    "answer": "The p-value of the squared term is 0.041, which is below 0.05. The squared term is statistically significant, so there is evidence that the relationship is nonlinear: the effect of machine hours decreases as machine hours grows.",
+    "followups": [
+     {
+      "question": "Why would you add a squared term to a regression?",
+      "keyPoints": "To allow the effect of the predictor to change with its level, i.e. a curved relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG003-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Machine hours, New machine and Machine hours × New machine.",
+    "equation": "Predicted monthly utility cost = d₀ + d₁[Machine hours] + d₂[New machine] + d₃([Machine hours]×[New machine])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      14,
+      0.041
+     ],
+     [
+      "d₁",
+      "Machine hours",
+      1.8,
+      0.008
+     ],
+     [
+      "d₂",
+      "New machine",
+      6.2,
+      0.041
+     ],
+     [
+      "d₃",
+      "Machine hours×New machine",
+      0.21,
+      0.021
+     ]
+    ],
+    "answer": "Intercept (14): predicted monthly utility cost (USD) for a plant with old machines when machine hours is 0.\nMachine hours (1.8): for a plant with old machines, one more unit of machine hours changes predicted monthly utility cost by 1.8.\nNew machine (6.2): at machine hours = 0, a plant with new machines differs from a plant with old machines by 6.2; because of the interaction this gap is not constant.\nInteraction (0.21): for a plant with new machines the slope of machine hours is 0.21 higher, i.e. 1.8 + (0.21) = 2.01.\nGroup equations: New machine = 0: 14 + 1.8 × Machine hours; New machine = 1: 20.2 + 2.01 × Machine hours.\nZero is outside the observed range (200–900), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at machine hours = 650?",
+      "keyPoints": "6.2 + (0.21 × 650) = 142.7."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG004",
+  "title": "Audit fee",
+  "variables": {
+   "y": {
+    "name": "Audit fee",
+    "unit": "audit fee (USD thousand)"
+   },
+   "x": {
+    "name": "Client revenue",
+    "unit": "client revenue (USD million)",
+    "range": [
+     10,
+     400
+    ]
+   },
+   "d": {
+    "name": "Big 4 auditor",
+    "ref": "a client audited by a non-Big 4 firm",
+    "alt": "a client audited by a Big 4 firm"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG004-P",
+    "type": "prediction",
+    "prompt": "Predict audit fee for a client audited by a Big 4 firm with client revenue = 145.",
+    "equation": "Predicted audit fee = b₀ + b₁[Client revenue] + b₂[Big 4 auditor]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      10,
+      0.012
+     ],
+     [
+      "b₁",
+      "Client revenue",
+      1.1,
+      0.19
+     ],
+     [
+      "b₂",
+      "Big 4 auditor",
+      2.6,
+      0.067
+     ]
+    ],
+    "answer": "Insert Client revenue = 145 and Big 4 auditor = 1: 10 + (1.1 × 145) + (2.6 × 1) = 172.1 USD thousand.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (10–400); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG004-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on client revenue. Is it statistically significant?",
+    "equation": "Predicted audit fee = a₀ + a₁[Client revenue]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      14,
+      0.082
+     ],
+     [
+      "a₁",
+      "Client revenue",
+      0.51,
+      0.26
+     ]
+    ],
+    "answer": "A one-unit increase in client revenue (USD million) is associated with a predicted audit fee that is 0.51 USD thousand higher on average. The p-value is 0.26, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG004-D",
+    "type": "dummy",
+    "prompt": "Interpret the coefficient on Big 4 auditor. Is audit fee different for a client audited by a Big 4 firm?",
+    "equation": "Predicted audit fee = e₀ + e₁[Client revenue] + e₂[Big 4 auditor]",
+    "terms": [
+     [
+      "e₀",
+      "Intercept",
+      16,
+      0.003
+     ],
+     [
+      "e₁",
+      "Client revenue",
+      1,
+      0.003
+     ],
+     [
+      "e₂",
+      "Big 4 auditor",
+      2.2,
+      0.034
+     ]
+    ],
+    "answer": "Holding client revenue constant, predicted audit fee is 2.2 USD thousand higher for a client audited by a Big 4 firm than for a client audited by a non-Big 4 firm (the reference group). With p = 0.034 the difference is statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "keyPoints": "A client audited by a non-Big 4 firm (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
+     }
+    ]
+   },
+   {
+    "id": "REG004-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Client revenue, Big 4 auditor and Client revenue × Big 4 auditor.",
+    "equation": "Predicted audit fee = d₀ + d₁[Client revenue] + d₂[Big 4 auditor] + d₃([Client revenue]×[Big 4 auditor])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      16,
+      0.012
+     ],
+     [
+      "d₁",
+      "Client revenue",
+      0.47,
+      0.021
+     ],
+     [
+      "d₂",
+      "Big 4 auditor",
+      -1.3,
+      0.003
+     ],
+     [
+      "d₃",
+      "Client revenue×Big 4 auditor",
+      0.14,
+      0.041
+     ]
+    ],
+    "answer": "Intercept (16): predicted audit fee (USD thousand) for a client audited by a non-Big 4 firm when client revenue is 0.\nClient revenue (0.47): for a client audited by a non-Big 4 firm, one more unit of client revenue changes predicted audit fee by 0.47.\nBig 4 auditor (-1.3): at client revenue = 0, a client audited by a Big 4 firm differs from a client audited by a non-Big 4 firm by -1.3; because of the interaction this gap is not constant.\nInteraction (0.14): for a client audited by a Big 4 firm the slope of client revenue is 0.14 higher, i.e. 0.47 + (0.14) = 0.61.\nGroup equations: Big 4 auditor = 0: 16 + 0.47 × Client revenue; Big 4 auditor = 1: 14.7 + 0.61 × Client revenue.\nZero is outside the observed range (10–400), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at client revenue = 145?",
+      "keyPoints": "-1.3 + (0.14 × 145) = 19."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG005",
+  "title": "Invoice processing time",
+  "variables": {
+   "y": {
+    "name": "Invoice processing time",
+    "unit": "processing time per invoice (minutes)"
+   },
+   "x": {
+    "name": "Invoice lines",
+    "unit": "number of lines on the invoice",
+    "range": [
+     1,
+     40
+    ]
+   },
+   "d": {
+    "name": "Automated workflow",
+    "ref": "an invoice processed manually",
+    "alt": "an invoice processed in the automated workflow"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG005-P",
+    "type": "prediction",
+    "prompt": "Predict invoice processing time for an invoice processed manually with invoice lines = 5.",
+    "equation": "Predicted invoice processing time = b₀ + b₁[Invoice lines] + b₂[Automated workflow]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      5.4,
+      0.034
+     ],
+     [
+      "b₁",
+      "Invoice lines",
+      1.8,
+      0.082
+     ],
+     [
+      "b₂",
+      "Automated workflow",
+      3.7,
+      0.31
+     ]
+    ],
+    "answer": "Insert Invoice lines = 5 and Automated workflow = 0: 5.4 + (1.8 × 5) + (3.7 × 0) = 14.4 minutes.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (1–40); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG005-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on invoice lines. Is it statistically significant?",
+    "equation": "Predicted invoice processing time = a₀ + a₁[Invoice lines]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      5.9,
+      0.021
+     ],
+     [
+      "a₁",
+      "Invoice lines",
+      1.4,
+      0.003
+     ]
+    ],
+    "answer": "A one-unit increase in number of lines on the invoice is associated with a predicted invoice processing time that is 1.4 minutes higher on average. The p-value is 0.003, which is below 0.05, so the coefficient is statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG005-R",
+    "type": "rsquared",
+    "prompt": "The model has an R-squared of 0.44. What does that tell you, and is the model useful for prediction?",
+    "equation": "Predicted invoice processing time = b₀ + b₁[Invoice lines] + b₂[Automated workflow]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      5.4,
+      0.034
+     ],
+     [
+      "b₁",
+      "Invoice lines",
+      1.8,
+      0.082
+     ],
+     [
+      "b₂",
+      "Automated workflow",
+      3.7,
+      0.31
+     ]
+    ],
+    "answer": "44% of the variation in invoice processing time is explained by invoice lines and automated workflow. Much of the variation is unexplained, so individual predictions will be uncertain; a low R-squared does not make significant coefficients wrong.",
+    "followups": [
+     {
+      "question": "Can R-squared go down when you add a variable?",
+      "keyPoints": "No, ordinary R-squared never decreases when a variable is added; adjusted R-squared penalises variables that add little."
+     }
+    ]
+   },
+   {
+    "id": "REG005-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Invoice lines, Automated workflow and Invoice lines × Automated workflow.",
+    "equation": "Predicted invoice processing time = d₀ + d₁[Invoice lines] + d₂[Automated workflow] + d₃([Invoice lines]×[Automated workflow])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      5.8,
+      0.001
+     ],
+     [
+      "d₁",
+      "Invoice lines",
+      1.7,
+      0.041
+     ],
+     [
+      "d₂",
+      "Automated workflow",
+      -5,
+      0.19
+     ],
+     [
+      "d₃",
+      "Invoice lines×Automated workflow",
+      -0.43,
+      0.021
+     ]
+    ],
+    "answer": "Intercept (5.8): predicted processing time per invoice (minutes) for an invoice processed manually when invoice lines is 0.\nInvoice lines (1.7): for an invoice processed manually, one more unit of invoice lines changes predicted invoice processing time by 1.7.\nAutomated workflow (-5): at invoice lines = 0, an invoice processed in the automated workflow differs from an invoice processed manually by -5; because of the interaction this gap is not constant.\nInteraction (-0.43): for an invoice processed in the automated workflow the slope of invoice lines is 0.43 lower, i.e. 1.7 + (-0.43) = 1.27.\nGroup equations: Automated workflow = 0: 5.8 + 1.7 × Invoice lines; Automated workflow = 1: 0.8 + 1.27 × Invoice lines.\nZero is outside the observed range (1–40), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at invoice lines = 5?",
+      "keyPoints": "-5 + (-0.43 × 5) = -7.15."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG006",
+  "title": "Overtime hours",
+  "variables": {
+   "y": {
+    "name": "Overtime hours",
+    "unit": "overtime hours per week"
+   },
+   "x": {
+    "name": "Orders",
+    "unit": "orders received per week",
+    "range": [
+     100,
+     600
+    ]
+   },
+   "d": {
+    "name": "Peak season",
+    "ref": "an off-season week",
+    "alt": "a peak-season week"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG006-P",
+    "type": "prediction",
+    "prompt": "Predict overtime hours for an off-season week with orders = 200.",
+    "equation": "Predicted overtime hours = b₀ + b₁[Orders] + b₂[Peak season]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      1.3,
+      0.021
+     ],
+     [
+      "b₁",
+      "Orders",
+      0.05,
+      0.034
+     ],
+     [
+      "b₂",
+      "Peak season",
+      -0.1,
+      0.067
+     ]
+    ],
+    "answer": "Insert Orders = 200 and Peak season = 0: 1.3 + (0.05 × 200) + (-0.1 × 0) = 11.3.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (100–600); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG006-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on orders. Is it statistically significant?",
+    "equation": "Predicted overtime hours = a₀ + a₁[Orders]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      0.77,
+      0.31
+     ],
+     [
+      "a₁",
+      "Orders",
+      0.07,
+      0.44
+     ]
+    ],
+    "answer": "A one-unit increase in orders received per week is associated with a predicted overtime hours that is 0.07 higher on average. The p-value is 0.44, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG006-Q",
+    "type": "quadratic",
+    "prompt": "What do you learn from the p-value of the orders squared term?",
+    "equation": "Predicted overtime hours = c₀ + c₁[Orders] + c₂[Orders]²",
+    "terms": [
+     [
+      "c₀",
+      "Intercept",
+      0.85,
+      0.001
+     ],
+     [
+      "c₁",
+      "Orders",
+      0.03,
+      0.034
+     ],
+     [
+      "c₂",
+      "Orders²",
+      0.001,
+      0.003
+     ]
+    ],
+    "answer": "The p-value of the squared term is 0.003, which is below 0.05. The squared term is statistically significant, so there is evidence that the relationship is nonlinear: the effect of orders increases as orders grows.",
+    "followups": [
+     {
+      "question": "Why would you add a squared term to a regression?",
+      "keyPoints": "To allow the effect of the predictor to change with its level, i.e. a curved relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG006-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Orders, Peak season and Orders × Peak season.",
+    "equation": "Predicted overtime hours = d₀ + d₁[Orders] + d₂[Peak season] + d₃([Orders]×[Peak season])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      0.99,
+      0.021
+     ],
+     [
+      "d₁",
+      "Orders",
+      0.03,
+      0.003
+     ],
+     [
+      "d₂",
+      "Peak season",
+      0.19,
+      0.021
+     ],
+     [
+      "d₃",
+      "Orders×Peak season",
+      -0.0,
+      0.082
+     ]
+    ],
+    "answer": "Intercept (0.99): predicted overtime hours per week for an off-season week when orders is 0.\nOrders (0.03): for an off-season week, one more unit of orders changes predicted overtime hours by 0.03.\nPeak season (0.19): at orders = 0, a peak-season week differs from an off-season week by 0.19; because of the interaction this gap is not constant.\nInteraction (0): for a peak-season week the slope of orders is 0 lower, i.e. 0.03 + (0) = 0.03.\nGroup equations: Peak season = 0: 0.99 + 0.03 × Orders; Peak season = 1: 1.18 + 0.03 × Orders.\nZero is outside the observed range (100–600), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at orders = 200?",
+      "keyPoints": "0.19 + (0 × 200) = 0.19."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG007",
+  "title": "Monthly P-card spending",
+  "variables": {
+   "y": {
+    "name": "Monthly P-card spending",
+    "unit": "monthly P-card spending (USD)"
+   },
+   "x": {
+    "name": "Employees",
+    "unit": "number of employees in the department",
+    "range": [
+     5,
+     80
+    ]
+   },
+   "d": {
+    "name": "Research department",
+    "ref": "an administrative department",
+    "alt": "a research department"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG007-P",
+    "type": "prediction",
+    "prompt": "Predict monthly p-card spending for a research department with employees = 35.",
+    "equation": "Predicted monthly p-card spending = b₀ + b₁[Employees] + b₂[Research department]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      390,
+      0.012
+     ],
+     [
+      "b₁",
+      "Employees",
+      55,
+      0.19
+     ],
+     [
+      "b₂",
+      "Research department",
+      130,
+      0.19
+     ]
+    ],
+    "answer": "Insert Employees = 35 and Research department = 1: 390 + (55 × 35) + (130 × 1) = 2,445 USD.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (5–80); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG007-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on employees. Is it statistically significant?",
+    "equation": "Predicted monthly p-card spending = a₀ + a₁[Employees]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      320,
+      0.003
+     ],
+     [
+      "a₁",
+      "Employees",
+      84,
+      0.067
+     ]
+    ],
+    "answer": "A one-unit increase in number of employees in the department is associated with a predicted monthly p-card spending that is 84 USD higher on average. The p-value is 0.067, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG007-D",
+    "type": "dummy",
+    "prompt": "Interpret the coefficient on Research department. Is monthly p-card spending different for a research department?",
+    "equation": "Predicted monthly p-card spending = e₀ + e₁[Employees] + e₂[Research department]",
+    "terms": [
+     [
+      "e₀",
+      "Intercept",
+      240,
+      0.003
+     ],
+     [
+      "e₁",
+      "Employees",
+      34,
+      0.001
+     ],
+     [
+      "e₂",
+      "Research department",
+      94,
+      0.115
+     ]
+    ],
+    "answer": "Holding employees constant, predicted monthly p-card spending is 94 USD higher for a research department than for an administrative department (the reference group). With p = 0.115 the difference is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "keyPoints": "An administrative department (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
+     }
+    ]
+   },
+   {
+    "id": "REG007-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Employees, Research department and Employees × Research department.",
+    "equation": "Predicted monthly p-card spending = d₀ + d₁[Employees] + d₂[Research department] + d₃([Employees]×[Research department])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      200,
+      0.003
+     ],
+     [
+      "d₁",
+      "Employees",
+      68,
+      0.008
+     ],
+     [
+      "d₂",
+      "Research department",
+      130,
+      0.19
+     ],
+     [
+      "d₃",
+      "Employees×Research department",
+      -24,
+      0.067
+     ]
+    ],
+    "answer": "Intercept (200): predicted monthly P-card spending (USD) for an administrative department when employees is 0.\nEmployees (68): for an administrative department, one more unit of employees changes predicted monthly p-card spending by 68.\nResearch department (130): at employees = 0, a research department differs from an administrative department by 130; because of the interaction this gap is not constant.\nInteraction (-24): for a research department the slope of employees is 24 lower, i.e. 68 + (-24) = 44.\nGroup equations: Research department = 0: 200 + 68 × Employees; Research department = 1: 330 + 44 × Employees.\nZero is outside the observed range (5–80), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at employees = 35?",
+      "keyPoints": "130 + (-24 × 35) = -710."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG008",
+  "title": "Days sales outstanding",
+  "variables": {
+   "y": {
+    "name": "Days sales outstanding",
+    "unit": "days sales outstanding"
+   },
+   "x": {
+    "name": "Credit limit",
+    "unit": "customer credit limit (USD thousand)",
+    "range": [
+     5,
+     100
+    ]
+   },
+   "d": {
+    "name": "Reminder system",
+    "ref": "a customer without automatic reminders",
+    "alt": "a customer with automatic reminders"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG008-P",
+    "type": "prediction",
+    "prompt": "Predict days sales outstanding for a customer without automatic reminders with credit limit = 80.",
+    "equation": "Predicted days sales outstanding = b₀ + b₁[Credit limit] + b₂[Reminder system]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      4.6,
+      0.041
+     ],
+     [
+      "b₁",
+      "Credit limit",
+      0.19,
+      0.067
+     ],
+     [
+      "b₂",
+      "Reminder system",
+      1.3,
+      0.31
+     ]
+    ],
+    "answer": "Insert Credit limit = 80 and Reminder system = 0: 4.6 + (0.19 × 80) + (1.3 × 0) = 19.8.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (5–100); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG008-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on credit limit. Is it statistically significant?",
+    "equation": "Predicted days sales outstanding = a₀ + a₁[Credit limit]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      6.9,
+      0.041
+     ],
+     [
+      "a₁",
+      "Credit limit",
+      0.18,
+      0.19
+     ]
+    ],
+    "answer": "A one-unit increase in customer credit limit (USD thousand) is associated with a predicted days sales outstanding that is 0.18 higher on average. The p-value is 0.19, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG008-R",
+    "type": "rsquared",
+    "prompt": "The model has an R-squared of 0.38. What does that tell you, and is the model useful for prediction?",
+    "equation": "Predicted days sales outstanding = b₀ + b₁[Credit limit] + b₂[Reminder system]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      4.6,
+      0.041
+     ],
+     [
+      "b₁",
+      "Credit limit",
+      0.19,
+      0.067
+     ],
+     [
+      "b₂",
+      "Reminder system",
+      1.3,
+      0.31
+     ]
+    ],
+    "answer": "38% of the variation in days sales outstanding is explained by credit limit and reminder system. Much of the variation is unexplained, so individual predictions will be uncertain; a low R-squared does not make significant coefficients wrong.",
+    "followups": [
+     {
+      "question": "Can R-squared go down when you add a variable?",
+      "keyPoints": "No, ordinary R-squared never decreases when a variable is added; adjusted R-squared penalises variables that add little."
+     }
+    ]
+   },
+   {
+    "id": "REG008-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Credit limit, Reminder system and Credit limit × Reminder system.",
+    "equation": "Predicted days sales outstanding = d₀ + d₁[Credit limit] + d₂[Reminder system] + d₃([Credit limit]×[Reminder system])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      5.6,
+      0.034
+     ],
+     [
+      "d₁",
+      "Credit limit",
+      0.41,
+      0.008
+     ],
+     [
+      "d₂",
+      "Reminder system",
+      0.5,
+      0.31
+     ],
+     [
+      "d₃",
+      "Credit limit×Reminder system",
+      -0.12,
+      0.44
+     ]
+    ],
+    "answer": "Intercept (5.6): predicted days sales outstanding for a customer without automatic reminders when credit limit is 0.\nCredit limit (0.41): for a customer without automatic reminders, one more unit of credit limit changes predicted days sales outstanding by 0.41.\nReminder system (0.5): at credit limit = 0, a customer with automatic reminders differs from a customer without automatic reminders by 0.5; because of the interaction this gap is not constant.\nInteraction (-0.12): for a customer with automatic reminders the slope of credit limit is 0.12 lower, i.e. 0.41 + (-0.12) = 0.29.\nGroup equations: Reminder system = 0: 5.6 + 0.41 × Credit limit; Reminder system = 1: 6.1 + 0.29 × Credit limit.\nZero is outside the observed range (5–100), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at credit limit = 80?",
+      "keyPoints": "0.5 + (-0.12 × 80) = -9.1."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG009",
+  "title": "Bakery energy cost",
+  "variables": {
+   "y": {
+    "name": "Bakery energy cost",
+    "unit": "daily energy cost (EUR)"
+   },
+   "x": {
+    "name": "Oven hours",
+    "unit": "oven operating hours per day",
+    "range": [
+     2,
+     16
+    ]
+   },
+   "d": {
+    "name": "Efficient oven",
+    "ref": "a bakery with a conventional oven",
+    "alt": "a bakery with an efficient oven"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG009-P",
+    "type": "prediction",
+    "prompt": "Predict bakery energy cost for a bakery with an efficient oven with oven hours = 4.",
+    "equation": "Predicted bakery energy cost = b₀ + b₁[Oven hours] + b₂[Efficient oven]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      52,
+      0.012
+     ],
+     [
+      "b₁",
+      "Oven hours",
+      10,
+      0.012
+     ],
+     [
+      "b₂",
+      "Efficient oven",
+      -47,
+      0.44
+     ]
+    ],
+    "answer": "Insert Oven hours = 4 and Efficient oven = 1: 52 + (10 × 4) + (-47 × 1) = 45 EUR.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (2–16); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG009-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on oven hours. Is it statistically significant?",
+    "equation": "Predicted bakery energy cost = a₀ + a₁[Oven hours]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      120,
+      0.44
+     ],
+     [
+      "a₁",
+      "Oven hours",
+      14,
+      0.44
+     ]
+    ],
+    "answer": "A one-unit increase in oven operating hours per day is associated with a predicted bakery energy cost that is 14 EUR higher on average. The p-value is 0.44, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG009-Q",
+    "type": "quadratic",
+    "prompt": "What do you learn from the p-value of the oven hours squared term?",
+    "equation": "Predicted bakery energy cost = c₀ + c₁[Oven hours] + c₂[Oven hours]²",
+    "terms": [
+     [
+      "c₀",
+      "Intercept",
+      78,
+      0.001
+     ],
+     [
+      "c₁",
+      "Oven hours",
+      8.3,
+      0.001
+     ],
+     [
+      "c₂",
+      "Oven hours²",
+      0.414,
+      0.44
+     ]
+    ],
+    "answer": "The p-value of the squared term is 0.44, which is above 0.05. There is no significant evidence of a nonlinear relationship; a straight line may be adequate.",
+    "followups": [
+     {
+      "question": "Why would you add a squared term to a regression?",
+      "keyPoints": "To allow the effect of the predictor to change with its level, i.e. a curved relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG009-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Oven hours, Efficient oven and Oven hours × Efficient oven.",
+    "equation": "Predicted bakery energy cost = d₀ + d₁[Oven hours] + d₂[Efficient oven] + d₃([Oven hours]×[Efficient oven])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      100,
+      0.001
+     ],
+     [
+      "d₁",
+      "Oven hours",
+      20,
+      0.003
+     ],
+     [
+      "d₂",
+      "Efficient oven",
+      -30,
+      0.041
+     ],
+     [
+      "d₃",
+      "Oven hours×Efficient oven",
+      -3.3,
+      0.001
+     ]
+    ],
+    "answer": "Intercept (100): predicted daily energy cost (EUR) for a bakery with a conventional oven when oven hours is 0.\nOven hours (20): for a bakery with a conventional oven, one more unit of oven hours changes predicted bakery energy cost by 20.\nEfficient oven (-30): at oven hours = 0, a bakery with an efficient oven differs from a bakery with a conventional oven by -30; because of the interaction this gap is not constant.\nInteraction (-3.3): for a bakery with an efficient oven the slope of oven hours is 3.3 lower, i.e. 20 + (-3.3) = 16.7.\nGroup equations: Efficient oven = 0: 100 + 20 × Oven hours; Efficient oven = 1: 70 + 16.7 × Oven hours.\nZero is outside the observed range (2–16), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at oven hours = 4?",
+      "keyPoints": "-30 + (-3.3 × 4) = -43.2."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG010",
+  "title": "Delivery cost",
+  "variables": {
+   "y": {
+    "name": "Delivery cost",
+    "unit": "delivery cost per order (DKK)"
+   },
+   "x": {
+    "name": "Distance",
+    "unit": "delivery distance (km)",
+    "range": [
+     1,
+     30
+    ]
+   },
+   "d": {
+    "name": "Electric van",
+    "ref": "a delivery with a diesel van",
+    "alt": "a delivery with an electric van"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG010-P",
+    "type": "prediction",
+    "prompt": "Predict delivery cost for a delivery with an electric van with distance = 14.",
+    "equation": "Predicted delivery cost = b₀ + b₁[Distance] + b₂[Electric van]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      21,
+      0.003
+     ],
+     [
+      "b₁",
+      "Distance",
+      2.3,
+      0.012
+     ],
+     [
+      "b₂",
+      "Electric van",
+      -12,
+      0.021
+     ]
+    ],
+    "answer": "Insert Distance = 14 and Electric van = 1: 21 + (2.3 × 14) + (-12 × 1) = 41.2 DKK.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (1–30); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG010-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on distance. Is it statistically significant?",
+    "equation": "Predicted delivery cost = a₀ + a₁[Distance]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      14,
+      0.082
+     ],
+     [
+      "a₁",
+      "Distance",
+      1.7,
+      0.26
+     ]
+    ],
+    "answer": "A one-unit increase in delivery distance (km) is associated with a predicted delivery cost that is 1.7 DKK higher on average. The p-value is 0.26, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG010-D",
+    "type": "dummy",
+    "prompt": "Interpret the coefficient on Electric van. Is delivery cost different for a delivery with an electric van?",
+    "equation": "Predicted delivery cost = e₀ + e₁[Distance] + e₂[Electric van]",
+    "terms": [
+     [
+      "e₀",
+      "Intercept",
+      9.7,
+      0.021
+     ],
+     [
+      "e₁",
+      "Distance",
+      2.4,
+      0.003
+     ],
+     [
+      "e₂",
+      "Electric van",
+      -5,
+      0.44
+     ]
+    ],
+    "answer": "Holding distance constant, predicted delivery cost is 5 DKK lower for a delivery with an electric van than for a delivery with a diesel van (the reference group). With p = 0.44 the difference is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "keyPoints": "A delivery with a diesel van (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
+     }
+    ]
+   },
+   {
+    "id": "REG010-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Distance, Electric van and Distance × Electric van.",
+    "equation": "Predicted delivery cost = d₀ + d₁[Distance] + d₂[Electric van] + d₃([Distance]×[Electric van])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      9.7,
+      0.012
+     ],
+     [
+      "d₁",
+      "Distance",
+      3,
+      0.001
+     ],
+     [
+      "d₂",
+      "Electric van",
+      -12,
+      0.115
+     ],
+     [
+      "d₃",
+      "Distance×Electric van",
+      0.36,
+      0.012
+     ]
+    ],
+    "answer": "Intercept (9.7): predicted delivery cost per order (DKK) for a delivery with a diesel van when distance is 0.\nDistance (3): for a delivery with a diesel van, one more unit of distance changes predicted delivery cost by 3.\nElectric van (-12): at distance = 0, a delivery with an electric van differs from a delivery with a diesel van by -12; because of the interaction this gap is not constant.\nInteraction (0.36): for a delivery with an electric van the slope of distance is 0.36 higher, i.e. 3 + (0.36) = 3.36.\nGroup equations: Electric van = 0: 9.7 + 3 × Distance; Electric van = 1: -2.3 + 3.36 × Distance.\nZero is outside the observed range (1–30), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at distance = 14?",
+      "keyPoints": "-12 + (0.36 × 14) = -6.96."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG011",
+  "title": "Employee turnover",
+  "variables": {
+   "y": {
+    "name": "Employee turnover",
+    "unit": "annual turnover (%)"
+   },
+   "x": {
+    "name": "Average salary",
+    "unit": "average salary (DKK thousand per month)",
+    "range": [
+     25,
+     60
+    ]
+   },
+   "d": {
+    "name": "Remote work allowed",
+    "ref": "a company without remote work",
+    "alt": "a company with remote work"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG011-P",
+    "type": "prediction",
+    "prompt": "Predict employee turnover for a company with remote work with average salary = 50.",
+    "equation": "Predicted employee turnover = b₀ + b₁[Average salary] + b₂[Remote work allowed]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      8.5,
+      0.003
+     ],
+     [
+      "b₁",
+      "Average salary",
+      0.22,
+      0.19
+     ],
+     [
+      "b₂",
+      "Remote work allowed",
+      0.7,
+      0.26
+     ]
+    ],
+    "answer": "Insert Average salary = 50 and Remote work allowed = 1: 8.5 + (0.22 × 50) + (0.7 × 1) = 20.2%.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (25–60); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG011-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on average salary. Is it statistically significant?",
+    "equation": "Predicted employee turnover = a₀ + a₁[Average salary]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      8.5,
+      0.19
+     ],
+     [
+      "a₁",
+      "Average salary",
+      0.31,
+      0.008
+     ]
+    ],
+    "answer": "A one-unit increase in average salary (DKK thousand per month) is associated with a predicted employee turnover that is 0.31% higher on average. The p-value is 0.008, which is below 0.05, so the coefficient is statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG011-R",
+    "type": "rsquared",
+    "prompt": "The model has an R-squared of 0.59. What does that tell you, and is the model useful for prediction?",
+    "equation": "Predicted employee turnover = b₀ + b₁[Average salary] + b₂[Remote work allowed]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      8.5,
+      0.003
+     ],
+     [
+      "b₁",
+      "Average salary",
+      0.22,
+      0.19
+     ],
+     [
+      "b₂",
+      "Remote work allowed",
+      0.7,
+      0.26
+     ]
+    ],
+    "answer": "59% of the variation in employee turnover is explained by average salary and remote work allowed. Most of the variation is explained, so predictions are reasonably precise; a low R-squared does not make significant coefficients wrong.",
+    "followups": [
+     {
+      "question": "Can R-squared go down when you add a variable?",
+      "keyPoints": "No, ordinary R-squared never decreases when a variable is added; adjusted R-squared penalises variables that add little."
+     }
+    ]
+   },
+   {
+    "id": "REG011-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Average salary, Remote work allowed and Average salary × Remote work allowed.",
+    "equation": "Predicted employee turnover = d₀ + d₁[Average salary] + d₂[Remote work allowed] + d₃([Average salary]×[Remote work allowed])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      7.7,
+      0.001
+     ],
+     [
+      "d₁",
+      "Average salary",
+      0.57,
+      0.001
+     ],
+     [
+      "d₂",
+      "Remote work allowed",
+      -1.7,
+      0.082
+     ],
+     [
+      "d₃",
+      "Average salary×Remote work allowed",
+      0.16,
+      0.012
+     ]
+    ],
+    "answer": "Intercept (7.7): predicted annual turnover (%) for a company without remote work when average salary is 0.\nAverage salary (0.57): for a company without remote work, one more unit of average salary changes predicted employee turnover by 0.57.\nRemote work allowed (-1.7): at average salary = 0, a company with remote work differs from a company without remote work by -1.7; because of the interaction this gap is not constant.\nInteraction (0.16): for a company with remote work the slope of average salary is 0.16 higher, i.e. 0.57 + (0.16) = 0.73.\nGroup equations: Remote work allowed = 0: 7.7 + 0.57 × Average salary; Remote work allowed = 1: 6 + 0.73 × Average salary.\nZero is outside the observed range (25–60), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at average salary = 50?",
+      "keyPoints": "-1.7 + (0.16 × 50) = 6.3."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG012",
+  "title": "Hotel revenue",
+  "variables": {
+   "y": {
+    "name": "Hotel revenue",
+    "unit": "daily room revenue (EUR)"
+   },
+   "x": {
+    "name": "Occupied rooms",
+    "unit": "number of occupied rooms",
+    "range": [
+     20,
+     150
+    ]
+   },
+   "d": {
+    "name": "Conference day",
+    "ref": "a day without a conference",
+    "alt": "a conference day"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG012-P",
+    "type": "prediction",
+    "prompt": "Predict hotel revenue for a conference day with occupied rooms = 55.",
+    "equation": "Predicted hotel revenue = b₀ + b₁[Occupied rooms] + b₂[Conference day]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      450,
+      0.008
+     ],
+     [
+      "b₁",
+      "Occupied rooms",
+      57,
+      0.008
+     ],
+     [
+      "b₂",
+      "Conference day",
+      -230,
+      0.067
+     ]
+    ],
+    "answer": "Insert Occupied rooms = 55 and Conference day = 1: 450 + (57 × 55) + (-230 × 1) = 3,355 EUR.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (20–150); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG012-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on occupied rooms. Is it statistically significant?",
+    "equation": "Predicted hotel revenue = a₀ + a₁[Occupied rooms]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      680,
+      0.31
+     ],
+     [
+      "a₁",
+      "Occupied rooms",
+      110,
+      0.115
+     ]
+    ],
+    "answer": "A one-unit increase in number of occupied rooms is associated with a predicted hotel revenue that is 110 EUR higher on average. The p-value is 0.115, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG012-Q",
+    "type": "quadratic",
+    "prompt": "What do you learn from the p-value of the occupied rooms squared term?",
+    "equation": "Predicted hotel revenue = c₀ + c₁[Occupied rooms] + c₂[Occupied rooms]²",
+    "terms": [
+     [
+      "c₀",
+      "Intercept",
+      510,
+      0.034
+     ],
+     [
+      "c₁",
+      "Occupied rooms",
+      46,
+      0.001
+     ],
+     [
+      "c₂",
+      "Occupied rooms²",
+      1.459,
+      0.021
+     ]
+    ],
+    "answer": "The p-value of the squared term is 0.021, which is below 0.05. The squared term is statistically significant, so there is evidence that the relationship is nonlinear: the effect of occupied rooms increases as occupied rooms grows.",
+    "followups": [
+     {
+      "question": "Why would you add a squared term to a regression?",
+      "keyPoints": "To allow the effect of the predictor to change with its level, i.e. a curved relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG012-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Occupied rooms, Conference day and Occupied rooms × Conference day.",
+    "equation": "Predicted hotel revenue = d₀ + d₁[Occupied rooms] + d₂[Conference day] + d₃([Occupied rooms]×[Conference day])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      610,
+      0.021
+     ],
+     [
+      "d₁",
+      "Occupied rooms",
+      57,
+      0.003
+     ],
+     [
+      "d₂",
+      "Conference day",
+      -170,
+      0.26
+     ],
+     [
+      "d₃",
+      "Occupied rooms×Conference day",
+      -15,
+      0.034
+     ]
+    ],
+    "answer": "Intercept (610): predicted daily room revenue (EUR) for a day without a conference when occupied rooms is 0.\nOccupied rooms (57): for a day without a conference, one more unit of occupied rooms changes predicted hotel revenue by 57.\nConference day (-170): at occupied rooms = 0, a conference day differs from a day without a conference by -170; because of the interaction this gap is not constant.\nInteraction (-15): for a conference day the slope of occupied rooms is 15 lower, i.e. 57 + (-15) = 42.\nGroup equations: Conference day = 0: 610 + 57 × Occupied rooms; Conference day = 1: 440 + 42 × Occupied rooms.\nZero is outside the observed range (20–150), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at occupied rooms = 55?",
+      "keyPoints": "-170 + (-15 × 55) = -995."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG013",
+  "title": "Payroll cost",
+  "variables": {
+   "y": {
+    "name": "Payroll cost",
+    "unit": "monthly payroll cost (USD thousand)"
+   },
+   "x": {
+    "name": "Headcount",
+    "unit": "number of employees",
+    "range": [
+     10,
+     120
+    ]
+   },
+   "d": {
+    "name": "Union contract",
+    "ref": "a site without a union contract",
+    "alt": "a site with a union contract"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG013-P",
+    "type": "prediction",
+    "prompt": "Predict payroll cost for a site without a union contract with headcount = 15.",
+    "equation": "Predicted payroll cost = b₀ + b₁[Headcount] + b₂[Union contract]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      17,
+      0.034
+     ],
+     [
+      "b₁",
+      "Headcount",
+      5.1,
+      0.041
+     ],
+     [
+      "b₂",
+      "Union contract",
+      -10,
+      0.44
+     ]
+    ],
+    "answer": "Insert Headcount = 15 and Union contract = 0: 17 + (5.1 × 15) + (-10 × 0) = 93.5 USD thousand.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (10–120); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG013-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on headcount. Is it statistically significant?",
+    "equation": "Predicted payroll cost = a₀ + a₁[Headcount]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      22,
+      0.008
+     ],
+     [
+      "a₁",
+      "Headcount",
+      2.3,
+      0.31
+     ]
+    ],
+    "answer": "A one-unit increase in number of employees is associated with a predicted payroll cost that is 2.3 USD thousand higher on average. The p-value is 0.31, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG013-D",
+    "type": "dummy",
+    "prompt": "Interpret the coefficient on Union contract. Is payroll cost different for a site with a union contract?",
+    "equation": "Predicted payroll cost = e₀ + e₁[Headcount] + e₂[Union contract]",
+    "terms": [
+     [
+      "e₀",
+      "Intercept",
+      25,
+      0.021
+     ],
+     [
+      "e₁",
+      "Headcount",
+      3.4,
+      0.001
+     ],
+     [
+      "e₂",
+      "Union contract",
+      17,
+      0.041
+     ]
+    ],
+    "answer": "Holding headcount constant, predicted payroll cost is 17 USD thousand higher for a site with a union contract than for a site without a union contract (the reference group). With p = 0.041 the difference is statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "keyPoints": "A site without a union contract (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
+     }
+    ]
+   },
+   {
+    "id": "REG013-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Headcount, Union contract and Headcount × Union contract.",
+    "equation": "Predicted payroll cost = d₀ + d₁[Headcount] + d₂[Union contract] + d₃([Headcount]×[Union contract])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      16,
+      0.021
+     ],
+     [
+      "d₁",
+      "Headcount",
+      6.5,
+      0.003
+     ],
+     [
+      "d₂",
+      "Union contract",
+      -16,
+      0.041
+     ],
+     [
+      "d₃",
+      "Headcount×Union contract",
+      -0.72,
+      0.008
+     ]
+    ],
+    "answer": "Intercept (16): predicted monthly payroll cost (USD thousand) for a site without a union contract when headcount is 0.\nHeadcount (6.5): for a site without a union contract, one more unit of headcount changes predicted payroll cost by 6.5.\nUnion contract (-16): at headcount = 0, a site with a union contract differs from a site without a union contract by -16; because of the interaction this gap is not constant.\nInteraction (-0.72): for a site with a union contract the slope of headcount is 0.72 lower, i.e. 6.5 + (-0.72) = 5.78.\nGroup equations: Union contract = 0: 16 + 6.5 × Headcount; Union contract = 1: 0 + 5.78 × Headcount.\nZero is outside the observed range (10–120), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at headcount = 15?",
+      "keyPoints": "-16 + (-0.72 × 15) = -26.8."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG014",
+  "title": "Write-offs",
+  "variables": {
+   "y": {
+    "name": "Write-offs",
+    "unit": "bad debt write-offs (USD thousand)"
+   },
+   "x": {
+    "name": "Receivables",
+    "unit": "accounts receivable (USD million)",
+    "range": [
+     1,
+     25
+    ]
+   },
+   "d": {
+    "name": "Credit check",
+    "ref": "a branch without credit checks",
+    "alt": "a branch with credit checks"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG014-P",
+    "type": "prediction",
+    "prompt": "Predict write-offs for a branch with credit checks with receivables = 2.",
+    "equation": "Predicted write-offs = b₀ + b₁[Receivables] + b₂[Credit check]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      9.5,
+      0.003
+     ],
+     [
+      "b₁",
+      "Receivables",
+      2.6,
+      0.19
+     ],
+     [
+      "b₂",
+      "Credit check",
+      13,
+      0.012
+     ]
+    ],
+    "answer": "Insert Receivables = 2 and Credit check = 1: 9.5 + (2.6 × 2) + (13 × 1) = 27.7 USD thousand.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (1–25); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG014-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on receivables. Is it statistically significant?",
+    "equation": "Predicted write-offs = a₀ + a₁[Receivables]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      20,
+      0.44
+     ],
+     [
+      "a₁",
+      "Receivables",
+      2.6,
+      0.082
+     ]
+    ],
+    "answer": "A one-unit increase in accounts receivable (USD million) is associated with a predicted write-offs that is 2.6 USD thousand higher on average. The p-value is 0.082, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG014-R",
+    "type": "rsquared",
+    "prompt": "The model has an R-squared of 0.42. What does that tell you, and is the model useful for prediction?",
+    "equation": "Predicted write-offs = b₀ + b₁[Receivables] + b₂[Credit check]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      9.5,
+      0.003
+     ],
+     [
+      "b₁",
+      "Receivables",
+      2.6,
+      0.19
+     ],
+     [
+      "b₂",
+      "Credit check",
+      13,
+      0.012
+     ]
+    ],
+    "answer": "42% of the variation in write-offs is explained by receivables and credit check. Much of the variation is unexplained, so individual predictions will be uncertain; a low R-squared does not make significant coefficients wrong.",
+    "followups": [
+     {
+      "question": "Can R-squared go down when you add a variable?",
+      "keyPoints": "No, ordinary R-squared never decreases when a variable is added; adjusted R-squared penalises variables that add little."
+     }
+    ]
+   },
+   {
+    "id": "REG014-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Receivables, Credit check and Receivables × Credit check.",
+    "equation": "Predicted write-offs = d₀ + d₁[Receivables] + d₂[Credit check] + d₃([Receivables]×[Credit check])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      16,
+      0.012
+     ],
+     [
+      "d₁",
+      "Receivables",
+      2,
+      0.001
+     ],
+     [
+      "d₂",
+      "Credit check",
+      13,
+      0.008
+     ],
+     [
+      "d₃",
+      "Receivables×Credit check",
+      0.79,
+      0.26
+     ]
+    ],
+    "answer": "Intercept (16): predicted bad debt write-offs (USD thousand) for a branch without credit checks when receivables is 0.\nReceivables (2): for a branch without credit checks, one more unit of receivables changes predicted write-offs by 2.\nCredit check (13): at receivables = 0, a branch with credit checks differs from a branch without credit checks by 13; because of the interaction this gap is not constant.\nInteraction (0.79): for a branch with credit checks the slope of receivables is 0.79 higher, i.e. 2 + (0.79) = 2.79.\nGroup equations: Credit check = 0: 16 + 2 × Receivables; Credit check = 1: 29 + 2.79 × Receivables.\nZero is outside the observed range (1–25), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at receivables = 2?",
+      "keyPoints": "13 + (0.79 × 2) = 14.58."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG015",
+  "title": "Website orders",
+  "variables": {
+   "y": {
+    "name": "Website orders",
+    "unit": "daily online orders"
+   },
+   "x": {
+    "name": "Ad spend",
+    "unit": "daily advertising spend (USD hundred)",
+    "range": [
+     0,
+     50
+    ]
+   },
+   "d": {
+    "name": "Discount campaign",
+    "ref": "a day without a discount campaign",
+    "alt": "a discount campaign day"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG015-P",
+    "type": "prediction",
+    "prompt": "Predict website orders for a discount campaign day with ad spend = 15.",
+    "equation": "Predicted website orders = b₀ + b₁[Ad spend] + b₂[Discount campaign]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      40,
+      0.003
+     ],
+     [
+      "b₁",
+      "Ad spend",
+      7.7,
+      0.31
+     ],
+     [
+      "b₂",
+      "Discount campaign",
+      16,
+      0.26
+     ]
+    ],
+    "answer": "Insert Ad spend = 15 and Discount campaign = 1: 40 + (7.7 × 15) + (16 × 1) = 171.5.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (0–50); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG015-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on ad spend. Is it statistically significant?",
+    "equation": "Predicted website orders = a₀ + a₁[Ad spend]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      25,
+      0.067
+     ],
+     [
+      "a₁",
+      "Ad spend",
+      8.2,
+      0.44
+     ]
+    ],
+    "answer": "A one-unit increase in daily advertising spend (USD hundred) is associated with a predicted website orders that is 8.2 higher on average. The p-value is 0.44, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG015-Q",
+    "type": "quadratic",
+    "prompt": "What do you learn from the p-value of the ad spend squared term?",
+    "equation": "Predicted website orders = c₀ + c₁[Ad spend] + c₂[Ad spend]²",
+    "terms": [
+     [
+      "c₀",
+      "Intercept",
+      23,
+      0.041
+     ],
+     [
+      "c₁",
+      "Ad spend",
+      7.9,
+      0.041
+     ],
+     [
+      "c₂",
+      "Ad spend²",
+      -0.031,
+      0.021
+     ]
+    ],
+    "answer": "The p-value of the squared term is 0.021, which is below 0.05. The squared term is statistically significant, so there is evidence that the relationship is nonlinear: the effect of ad spend decreases as ad spend grows.",
+    "followups": [
+     {
+      "question": "Why would you add a squared term to a regression?",
+      "keyPoints": "To allow the effect of the predictor to change with its level, i.e. a curved relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG015-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Ad spend, Discount campaign and Ad spend × Discount campaign.",
+    "equation": "Predicted website orders = d₀ + d₁[Ad spend] + d₂[Discount campaign] + d₃([Ad spend]×[Discount campaign])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      39,
+      0.041
+     ],
+     [
+      "d₁",
+      "Ad spend",
+      4.3,
+      0.008
+     ],
+     [
+      "d₂",
+      "Discount campaign",
+      -21,
+      0.034
+     ],
+     [
+      "d₃",
+      "Ad spend×Discount campaign",
+      -0.79,
+      0.19
+     ]
+    ],
+    "answer": "Intercept (39): predicted daily online orders for a day without a discount campaign when ad spend is 0.\nAd spend (4.3): for a day without a discount campaign, one more unit of ad spend changes predicted website orders by 4.3.\nDiscount campaign (-21): at ad spend = 0, a discount campaign day differs from a day without a discount campaign by -21; because of the interaction this gap is not constant.\nInteraction (-0.79): for a discount campaign day the slope of ad spend is 0.79 lower, i.e. 4.3 + (-0.79) = 3.51.\nGroup equations: Discount campaign = 0: 39 + 4.3 × Ad spend; Discount campaign = 1: 18 + 3.51 × Ad spend.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at ad spend = 15?",
+      "keyPoints": "-21 + (-0.79 × 15) = -32.85."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG016",
+  "title": "Canteen sales",
+  "variables": {
+   "y": {
+    "name": "Canteen sales",
+    "unit": "daily canteen sales (DKK)"
+   },
+   "x": {
+    "name": "Staff on site",
+    "unit": "employees on site",
+    "range": [
+     50,
+     400
+    ]
+   },
+   "d": {
+    "name": "Friday",
+    "ref": "Monday to Thursday",
+    "alt": "a Friday"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG016-P",
+    "type": "prediction",
+    "prompt": "Predict canteen sales for Monday to Thursday with staff on site = 65.",
+    "equation": "Predicted canteen sales = b₀ + b₁[Staff on site] + b₂[Friday]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      91,
+      0.008
+     ],
+     [
+      "b₁",
+      "Staff on site",
+      21,
+      0.008
+     ],
+     [
+      "b₂",
+      "Friday",
+      -73,
+      0.115
+     ]
+    ],
+    "answer": "Insert Staff on site = 65 and Friday = 0: 91 + (21 × 65) + (-73 × 0) = 1,456 DKK.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (50–400); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG016-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on staff on site. Is it statistically significant?",
+    "equation": "Predicted canteen sales = a₀ + a₁[Staff on site]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      150,
+      0.115
+     ],
+     [
+      "a₁",
+      "Staff on site",
+      14,
+      0.003
+     ]
+    ],
+    "answer": "A one-unit increase in employees on site is associated with a predicted canteen sales that is 14 DKK higher on average. The p-value is 0.003, which is below 0.05, so the coefficient is statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG016-D",
+    "type": "dummy",
+    "prompt": "Interpret the coefficient on Friday. Is canteen sales different for a Friday?",
+    "equation": "Predicted canteen sales = e₀ + e₁[Staff on site] + e₂[Friday]",
+    "terms": [
+     [
+      "e₀",
+      "Intercept",
+      85,
+      0.001
+     ],
+     [
+      "e₁",
+      "Staff on site",
+      22,
+      0.012
+     ],
+     [
+      "e₂",
+      "Friday",
+      44,
+      0.082
+     ]
+    ],
+    "answer": "Holding staff on site constant, predicted canteen sales is 44 DKK higher for a Friday than for Monday to Thursday (the reference group). With p = 0.082 the difference is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "keyPoints": "Monday to Thursday (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
+     }
+    ]
+   },
+   {
+    "id": "REG016-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Staff on site, Friday and Staff on site × Friday.",
+    "equation": "Predicted canteen sales = d₀ + d₁[Staff on site] + d₂[Friday] + d₃([Staff on site]×[Friday])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      120,
+      0.034
+     ],
+     [
+      "d₁",
+      "Staff on site",
+      12,
+      0.034
+     ],
+     [
+      "d₂",
+      "Friday",
+      -29,
+      0.26
+     ],
+     [
+      "d₃",
+      "Staff on site×Friday",
+      3.1,
+      0.26
+     ]
+    ],
+    "answer": "Intercept (120): predicted daily canteen sales (DKK) for Monday to Thursday when staff on site is 0.\nStaff on site (12): for Monday to Thursday, one more unit of staff on site changes predicted canteen sales by 12.\nFriday (-29): at staff on site = 0, a Friday differs from Monday to Thursday by -29; because of the interaction this gap is not constant.\nInteraction (3.1): for a Friday the slope of staff on site is 3.1 higher, i.e. 12 + (3.1) = 15.1.\nGroup equations: Friday = 0: 120 + 12 × Staff on site; Friday = 1: 91 + 15.1 × Staff on site.\nZero is outside the observed range (50–400), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at staff on site = 65?",
+      "keyPoints": "-29 + (3.1 × 65) = 172.5."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG017",
+  "title": "Maintenance cost",
+  "variables": {
+   "y": {
+    "name": "Maintenance cost",
+    "unit": "monthly maintenance cost (USD)"
+   },
+   "x": {
+    "name": "Vehicle age",
+    "unit": "average vehicle age (years)",
+    "range": [
+     1,
+     12
+    ]
+   },
+   "d": {
+    "name": "Leased fleet",
+    "ref": "an owned fleet",
+    "alt": "a leased fleet"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG017-P",
+    "type": "prediction",
+    "prompt": "Predict maintenance cost for a leased fleet with vehicle age = 6.",
+    "equation": "Predicted maintenance cost = b₀ + b₁[Vehicle age] + b₂[Leased fleet]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      2300,
+      0.034
+     ],
+     [
+      "b₁",
+      "Vehicle age",
+      350,
+      0.44
+     ],
+     [
+      "b₂",
+      "Leased fleet",
+      680,
+      0.003
+     ]
+    ],
+    "answer": "Insert Vehicle age = 6 and Leased fleet = 1: 2,300 + (350 × 6) + (680 × 1) = 5,080 USD.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (1–12); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG017-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on vehicle age. Is it statistically significant?",
+    "equation": "Predicted maintenance cost = a₀ + a₁[Vehicle age]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      2800,
+      0.19
+     ],
+     [
+      "a₁",
+      "Vehicle age",
+      320,
+      0.021
+     ]
+    ],
+    "answer": "A one-unit increase in average vehicle age (years) is associated with a predicted maintenance cost that is 320 USD higher on average. The p-value is 0.021, which is below 0.05, so the coefficient is statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG017-R",
+    "type": "rsquared",
+    "prompt": "The model has an R-squared of 0.42. What does that tell you, and is the model useful for prediction?",
+    "equation": "Predicted maintenance cost = b₀ + b₁[Vehicle age] + b₂[Leased fleet]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      2300,
+      0.034
+     ],
+     [
+      "b₁",
+      "Vehicle age",
+      350,
+      0.44
+     ],
+     [
+      "b₂",
+      "Leased fleet",
+      680,
+      0.003
+     ]
+    ],
+    "answer": "42% of the variation in maintenance cost is explained by vehicle age and leased fleet. Much of the variation is unexplained, so individual predictions will be uncertain; a low R-squared does not make significant coefficients wrong.",
+    "followups": [
+     {
+      "question": "Can R-squared go down when you add a variable?",
+      "keyPoints": "No, ordinary R-squared never decreases when a variable is added; adjusted R-squared penalises variables that add little."
+     }
+    ]
+   },
+   {
+    "id": "REG017-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Vehicle age, Leased fleet and Vehicle age × Leased fleet.",
+    "equation": "Predicted maintenance cost = d₀ + d₁[Vehicle age] + d₂[Leased fleet] + d₃([Vehicle age]×[Leased fleet])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      1800,
+      0.003
+     ],
+     [
+      "d₁",
+      "Vehicle age",
+      320,
+      0.021
+     ],
+     [
+      "d₂",
+      "Leased fleet",
+      -750,
+      0.115
+     ],
+     [
+      "d₃",
+      "Vehicle age×Leased fleet",
+      120,
+      0.021
+     ]
+    ],
+    "answer": "Intercept (1,800): predicted monthly maintenance cost (USD) for an owned fleet when vehicle age is 0.\nVehicle age (320): for an owned fleet, one more unit of vehicle age changes predicted maintenance cost by 320.\nLeased fleet (-750): at vehicle age = 0, a leased fleet differs from an owned fleet by -750; because of the interaction this gap is not constant.\nInteraction (120): for a leased fleet the slope of vehicle age is 120 higher, i.e. 320 + (120) = 440.\nGroup equations: Leased fleet = 0: 1,800 + 320 × Vehicle age; Leased fleet = 1: 1,050 + 440 × Vehicle age.\nZero is outside the observed range (1–12), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at vehicle age = 6?",
+      "keyPoints": "-750 + (120 × 6) = -30."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG018",
+  "title": "Consulting hours",
+  "variables": {
+   "y": {
+    "name": "Consulting hours",
+    "unit": "billable hours per consultant per month"
+   },
+   "x": {
+    "name": "Clients",
+    "unit": "number of active clients",
+    "range": [
+     1,
+     15
+    ]
+   },
+   "d": {
+    "name": "Senior consultant",
+    "ref": "a junior consultant",
+    "alt": "a senior consultant"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG018-P",
+    "type": "prediction",
+    "prompt": "Predict consulting hours for a senior consultant with clients = 13.",
+    "equation": "Predicted consulting hours = b₀ + b₁[Clients] + b₂[Senior consultant]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      32,
+      0.012
+     ],
+     [
+      "b₁",
+      "Clients",
+      9.3,
+      0.067
+     ],
+     [
+      "b₂",
+      "Senior consultant",
+      -17,
+      0.067
+     ]
+    ],
+    "answer": "Insert Clients = 13 and Senior consultant = 1: 32 + (9.3 × 13) + (-17 × 1) = 135.9.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (1–15); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG018-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on clients. Is it statistically significant?",
+    "equation": "Predicted consulting hours = a₀ + a₁[Clients]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      48,
+      0.31
+     ],
+     [
+      "a₁",
+      "Clients",
+      7.1,
+      0.31
+     ]
+    ],
+    "answer": "A one-unit increase in number of active clients is associated with a predicted consulting hours that is 7.1 higher on average. The p-value is 0.31, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG018-Q",
+    "type": "quadratic",
+    "prompt": "What do you learn from the p-value of the clients squared term?",
+    "equation": "Predicted consulting hours = c₀ + c₁[Clients] + c₂[Clients]²",
+    "terms": [
+     [
+      "c₀",
+      "Intercept",
+      42,
+      0.034
+     ],
+     [
+      "c₁",
+      "Clients",
+      8.1,
+      0.021
+     ],
+     [
+      "c₂",
+      "Clients²",
+      -0.175,
+      0.19
+     ]
+    ],
+    "answer": "The p-value of the squared term is 0.19, which is above 0.05. There is no significant evidence of a nonlinear relationship; a straight line may be adequate.",
+    "followups": [
+     {
+      "question": "Why would you add a squared term to a regression?",
+      "keyPoints": "To allow the effect of the predictor to change with its level, i.e. a curved relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG018-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Clients, Senior consultant and Clients × Senior consultant.",
+    "equation": "Predicted consulting hours = d₀ + d₁[Clients] + d₂[Senior consultant] + d₃([Clients]×[Senior consultant])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      30,
+      0.001
+     ],
+     [
+      "d₁",
+      "Clients",
+      9.2,
+      0.001
+     ],
+     [
+      "d₂",
+      "Senior consultant",
+      26,
+      0.012
+     ],
+     [
+      "d₃",
+      "Clients×Senior consultant",
+      -1.5,
+      0.067
+     ]
+    ],
+    "answer": "Intercept (30): predicted billable hours per consultant per month for a junior consultant when clients is 0.\nClients (9.2): for a junior consultant, one more unit of clients changes predicted consulting hours by 9.2.\nSenior consultant (26): at clients = 0, a senior consultant differs from a junior consultant by 26; because of the interaction this gap is not constant.\nInteraction (-1.5): for a senior consultant the slope of clients is 1.5 lower, i.e. 9.2 + (-1.5) = 7.7.\nGroup equations: Senior consultant = 0: 30 + 9.2 × Clients; Senior consultant = 1: 56 + 7.7 × Clients.\nZero is outside the observed range (1–15), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at clients = 13?",
+      "keyPoints": "26 + (-1.5 × 13) = 6.5."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG019",
+  "title": "Ice cream sales",
+  "variables": {
+   "y": {
+    "name": "Ice cream sales",
+    "unit": "daily ice cream sales (USD)"
+   },
+   "x": {
+    "name": "Temperature",
+    "unit": "maximum temperature (°C)",
+    "range": [
+     10,
+     35
+    ]
+   },
+   "d": {
+    "name": "Weekend",
+    "ref": "a weekday",
+    "alt": "a weekend day"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG019-P",
+    "type": "prediction",
+    "prompt": "Predict ice cream sales for a weekday with temperature = 28.",
+    "equation": "Predicted ice cream sales = b₀ + b₁[Temperature] + b₂[Weekend]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      160,
+      0.034
+     ],
+     [
+      "b₁",
+      "Temperature",
+      38,
+      0.26
+     ],
+     [
+      "b₂",
+      "Weekend",
+      86,
+      0.041
+     ]
+    ],
+    "answer": "Insert Temperature = 28 and Weekend = 0: 160 + (38 × 28) + (86 × 0) = 1,224 USD.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (10–35); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG019-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on temperature. Is it statistically significant?",
+    "equation": "Predicted ice cream sales = a₀ + a₁[Temperature]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      180,
+      0.26
+     ],
+     [
+      "a₁",
+      "Temperature",
+      22,
+      0.19
+     ]
+    ],
+    "answer": "A one-unit increase in maximum temperature (°C) is associated with a predicted ice cream sales that is 22 USD higher on average. The p-value is 0.19, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG019-D",
+    "type": "dummy",
+    "prompt": "Interpret the coefficient on Weekend. Is ice cream sales different for a weekend day?",
+    "equation": "Predicted ice cream sales = e₀ + e₁[Temperature] + e₂[Weekend]",
+    "terms": [
+     [
+      "e₀",
+      "Intercept",
+      91,
+      0.003
+     ],
+     [
+      "e₁",
+      "Temperature",
+      38,
+      0.003
+     ],
+     [
+      "e₂",
+      "Weekend",
+      -110,
+      0.041
+     ]
+    ],
+    "answer": "Holding temperature constant, predicted ice cream sales is 110 USD lower for a weekend day than for a weekday (the reference group). With p = 0.041 the difference is statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "keyPoints": "A weekday (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
+     }
+    ]
+   },
+   {
+    "id": "REG019-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Temperature, Weekend and Temperature × Weekend.",
+    "equation": "Predicted ice cream sales = d₀ + d₁[Temperature] + d₂[Weekend] + d₃([Temperature]×[Weekend])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      190,
+      0.003
+     ],
+     [
+      "d₁",
+      "Temperature",
+      36,
+      0.041
+     ],
+     [
+      "d₂",
+      "Weekend",
+      87,
+      0.067
+     ],
+     [
+      "d₃",
+      "Temperature×Weekend",
+      -14,
+      0.19
+     ]
+    ],
+    "answer": "Intercept (190): predicted daily ice cream sales (USD) for a weekday when temperature is 0.\nTemperature (36): for a weekday, one more unit of temperature changes predicted ice cream sales by 36.\nWeekend (87): at temperature = 0, a weekend day differs from a weekday by 87; because of the interaction this gap is not constant.\nInteraction (-14): for a weekend day the slope of temperature is 14 lower, i.e. 36 + (-14) = 22.\nGroup equations: Weekend = 0: 190 + 36 × Temperature; Weekend = 1: 277 + 22 × Temperature.\nZero is outside the observed range (10–35), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at temperature = 28?",
+      "keyPoints": "87 + (-14 × 28) = -305."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "REG020",
+  "title": "Inventory shrinkage",
+  "variables": {
+   "y": {
+    "name": "Inventory shrinkage",
+    "unit": "monthly shrinkage (USD)"
+   },
+   "x": {
+    "name": "Store size",
+    "unit": "store size (hundred m²)",
+    "range": [
+     5,
+     40
+    ]
+   },
+   "d": {
+    "name": "Security tags",
+    "ref": "a store without security tags",
+    "alt": "a store with security tags"
+   }
+  },
+  "questions": [
+   {
+    "id": "REG020-P",
+    "type": "prediction",
+    "prompt": "Predict inventory shrinkage for a store with security tags with store size = 40.",
+    "equation": "Predicted inventory shrinkage = b₀ + b₁[Store size] + b₂[Security tags]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      260,
+      0.041
+     ],
+     [
+      "b₁",
+      "Store size",
+      53,
+      0.082
+     ],
+     [
+      "b₂",
+      "Security tags",
+      120,
+      0.067
+     ]
+    ],
+    "answer": "Insert Store size = 40 and Security tags = 1: 260 + (53 × 40) + (120 × 1) = 2,500 USD.",
+    "followups": [
+     {
+      "question": "Is it safe to use this model for any value of the predictor?",
+      "keyPoints": "Only within the observed range (5–40); outside it the prediction is an extrapolation the data cannot support."
+     },
+     {
+      "question": "How confident are you in this prediction?",
+      "keyPoints": "A point prediction has uncertainty: look at R-squared, the standard error and prediction intervals, and whether important variables are missing."
+     }
+    ]
+   },
+   {
+    "id": "REG020-S",
+    "type": "slope",
+    "prompt": "Interpret the coefficient on store size. Is it statistically significant?",
+    "equation": "Predicted inventory shrinkage = a₀ + a₁[Store size]",
+    "terms": [
+     [
+      "a₀",
+      "Intercept",
+      400,
+      0.067
+     ],
+     [
+      "a₁",
+      "Store size",
+      62,
+      0.067
+     ]
+    ],
+    "answer": "A one-unit increase in store size (hundred m²) is associated with a predicted inventory shrinkage that is 62 USD higher on average. The p-value is 0.067, which is above 0.05, so the coefficient is not statistically significant at the 5% level.",
+    "followups": [
+     {
+      "question": "Does this coefficient show that the predictor causes the outcome?",
+      "keyPoints": "No. It is an association; omitted variables or reverse causality could explain it."
+     },
+     {
+      "question": "What does the p-value tell you, in plain words?",
+      "keyPoints": "How likely an estimate this far from zero is if the true coefficient were zero; a small p-value is evidence of a relationship."
+     }
+    ]
+   },
+   {
+    "id": "REG020-R",
+    "type": "rsquared",
+    "prompt": "The model has an R-squared of 0.31. What does that tell you, and is the model useful for prediction?",
+    "equation": "Predicted inventory shrinkage = b₀ + b₁[Store size] + b₂[Security tags]",
+    "terms": [
+     [
+      "b₀",
+      "Intercept",
+      260,
+      0.041
+     ],
+     [
+      "b₁",
+      "Store size",
+      53,
+      0.082
+     ],
+     [
+      "b₂",
+      "Security tags",
+      120,
+      0.067
+     ]
+    ],
+    "answer": "31% of the variation in inventory shrinkage is explained by store size and security tags. Much of the variation is unexplained, so individual predictions will be uncertain; a low R-squared does not make significant coefficients wrong.",
+    "followups": [
+     {
+      "question": "Can R-squared go down when you add a variable?",
+      "keyPoints": "No, ordinary R-squared never decreases when a variable is added; adjusted R-squared penalises variables that add little."
+     }
+    ]
+   },
+   {
+    "id": "REG020-I",
+    "type": "interaction",
+    "prompt": "Interpret all coefficients: the intercept, Store size, Security tags and Store size × Security tags.",
+    "equation": "Predicted inventory shrinkage = d₀ + d₁[Store size] + d₂[Security tags] + d₃([Store size]×[Security tags])",
+    "terms": [
+     [
+      "d₀",
+      "Intercept",
+      200,
+      0.001
+     ],
+     [
+      "d₁",
+      "Store size",
+      57,
+      0.034
+     ],
+     [
+      "d₂",
+      "Security tags",
+      190,
+      0.021
+     ],
+     [
+      "d₃",
+      "Store size×Security tags",
+      -16,
+      0.012
+     ]
+    ],
+    "answer": "Intercept (200): predicted monthly shrinkage (USD) for a store without security tags when store size is 0.\nStore size (57): for a store without security tags, one more unit of store size changes predicted inventory shrinkage by 57.\nSecurity tags (190): at store size = 0, a store with security tags differs from a store without security tags by 190; because of the interaction this gap is not constant.\nInteraction (-16): for a store with security tags the slope of store size is 16 lower, i.e. 57 + (-16) = 41.\nGroup equations: Security tags = 0: 200 + 57 × Store size; Security tags = 1: 390 + 41 × Store size.\nZero is outside the observed range (5–40), so the intercept and the gap at zero have little practical meaning.",
+    "followups": [
+     {
+      "question": "How big is the difference between the two groups at store size = 40?",
+      "keyPoints": "190 + (-16 × 40) = -450."
+     },
+     {
+      "question": "Why include an interaction term at all?",
+      "keyPoints": "Because the effect of one variable may depend on the other, e.g. sales may react differently to last year's sales on game days."
+     }
+    ]
+   }
+  ]
+ }
+]

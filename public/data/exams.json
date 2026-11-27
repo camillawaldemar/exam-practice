@@ -1,0 +1,1794 @@
+[
+ {
+  "id": "E001",
+  "datasets": [
+   "nyc",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q011",
+   "Q005",
+   "Q013",
+   "Q098",
+   "Q088",
+   "Q089"
+  ]
+ },
+ {
+  "id": "E002",
+  "datasets": [
+   "nyc",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q018",
+   "Q004",
+   "Q012",
+   "Q110",
+   "Q101",
+   "Q109"
+  ]
+ },
+ {
+  "id": "E003",
+  "datasets": [
+   "nyc",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q007",
+   "Q002",
+   "Q003",
+   "Q079",
+   "Q068",
+   "Q073"
+  ]
+ },
+ {
+  "id": "E004",
+  "datasets": [
+   "nyc",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q003",
+   "Q018",
+   "Q014",
+   "Q117",
+   "Q134",
+   "Q119"
+  ]
+ },
+ {
+  "id": "E005",
+  "datasets": [
+   "balance",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q025",
+   "Q024",
+   "Q026",
+   "Q097",
+   "Q094",
+   "Q088"
+  ]
+ },
+ {
+  "id": "E006",
+  "datasets": [
+   "balance",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q025",
+   "Q024",
+   "Q026",
+   "Q114",
+   "Q103",
+   "Q105"
+  ]
+ },
+ {
+  "id": "E007",
+  "datasets": [
+   "balance",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q027",
+   "Q025",
+   "Q026",
+   "Q069",
+   "Q084",
+   "Q075"
+  ]
+ },
+ {
+  "id": "E008",
+  "datasets": [
+   "balance",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q028",
+   "Q025",
+   "Q024",
+   "Q134",
+   "Q136",
+   "Q122"
+  ]
+ },
+ {
+  "id": "E009",
+  "datasets": [
+   "plant",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q031",
+   "Q029",
+   "Q033",
+   "Q097",
+   "Q088",
+   "Q100"
+  ]
+ },
+ {
+  "id": "E010",
+  "datasets": [
+   "plant",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q030",
+   "Q032",
+   "Q033",
+   "Q113",
+   "Q106",
+   "Q108"
+  ]
+ },
+ {
+  "id": "E011",
+  "datasets": [
+   "plant",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q033",
+   "Q032",
+   "Q031",
+   "Q075",
+   "Q073",
+   "Q071"
+  ]
+ },
+ {
+  "id": "E012",
+  "datasets": [
+   "plant",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q034",
+   "Q030",
+   "Q029",
+   "Q134",
+   "Q125",
+   "Q132"
+  ]
+ },
+ {
+  "id": "E013",
+  "datasets": [
+   "plant_messy",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q038",
+   "Q036",
+   "Q037",
+   "Q092",
+   "Q097",
+   "Q089"
+  ]
+ },
+ {
+  "id": "E014",
+  "datasets": [
+   "plant_messy",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q035",
+   "Q037",
+   "Q036",
+   "Q103",
+   "Q113",
+   "Q106"
+  ]
+ },
+ {
+  "id": "E015",
+  "datasets": [
+   "plant_messy",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q036",
+   "Q038",
+   "Q037",
+   "Q067",
+   "Q087",
+   "Q068"
+  ]
+ },
+ {
+  "id": "E016",
+  "datasets": [
+   "plant_messy",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q037",
+   "Q036",
+   "Q038",
+   "Q135",
+   "Q131",
+   "Q134"
+  ]
+ },
+ {
+  "id": "E017",
+  "datasets": [
+   "journal",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q046",
+   "Q039",
+   "Q045",
+   "Q092",
+   "Q095",
+   "Q098"
+  ]
+ },
+ {
+  "id": "E018",
+  "datasets": [
+   "journal",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q040",
+   "Q039",
+   "Q044",
+   "Q112",
+   "Q105",
+   "Q111"
+  ]
+ },
+ {
+  "id": "E019",
+  "datasets": [
+   "journal",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q046",
+   "Q041",
+   "Q044",
+   "Q078",
+   "Q087",
+   "Q077"
+  ]
+ },
+ {
+  "id": "E020",
+  "datasets": [
+   "journal",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q039",
+   "Q042",
+   "Q041",
+   "Q121",
+   "Q135",
+   "Q119"
+  ]
+ },
+ {
+  "id": "E021",
+  "datasets": [
+   "pay15",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q054",
+   "Q047",
+   "Q050",
+   "Q100",
+   "Q092",
+   "Q090"
+  ]
+ },
+ {
+  "id": "E022",
+  "datasets": [
+   "pay15",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q050",
+   "Q053",
+   "Q056",
+   "Q115",
+   "Q114",
+   "Q108"
+  ]
+ },
+ {
+  "id": "E023",
+  "datasets": [
+   "pay15",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q048",
+   "Q049",
+   "Q054",
+   "Q078",
+   "Q083",
+   "Q074"
+  ]
+ },
+ {
+  "id": "E024",
+  "datasets": [
+   "pay15",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q049",
+   "Q053",
+   "Q055",
+   "Q124",
+   "Q129",
+   "Q127"
+  ]
+ },
+ {
+  "id": "E025",
+  "datasets": [
+   "pay16",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q064",
+   "Q059",
+   "Q065",
+   "Q089",
+   "Q090",
+   "Q099"
+  ]
+ },
+ {
+  "id": "E026",
+  "datasets": [
+   "pay16",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q061",
+   "Q063",
+   "Q059",
+   "Q101",
+   "Q108",
+   "Q110"
+  ]
+ },
+ {
+  "id": "E027",
+  "datasets": [
+   "pay16",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q060",
+   "Q065",
+   "Q064",
+   "Q066",
+   "Q070",
+   "Q079"
+  ]
+ },
+ {
+  "id": "E028",
+  "datasets": [
+   "pay16",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q063",
+   "Q062",
+   "Q064",
+   "Q126",
+   "Q120",
+   "Q132"
+  ]
+ },
+ {
+  "id": "E029",
+  "datasets": [
+   "nyc",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q020",
+   "Q021",
+   "Q022",
+   "Q099",
+   "Q088",
+   "Q095"
+  ]
+ },
+ {
+  "id": "E030",
+  "datasets": [
+   "nyc",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q022",
+   "Q018",
+   "Q013",
+   "Q107",
+   "Q115",
+   "Q114"
+  ]
+ },
+ {
+  "id": "E031",
+  "datasets": [
+   "nyc",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q004",
+   "Q016",
+   "Q021",
+   "Q078",
+   "Q067",
+   "Q072"
+  ]
+ },
+ {
+  "id": "E032",
+  "datasets": [
+   "nyc",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q003",
+   "Q007",
+   "Q015",
+   "Q121",
+   "Q119",
+   "Q126"
+  ]
+ },
+ {
+  "id": "E033",
+  "datasets": [
+   "balance",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q028",
+   "Q024",
+   "Q027",
+   "Q088",
+   "Q097",
+   "Q090"
+  ]
+ },
+ {
+  "id": "E034",
+  "datasets": [
+   "balance",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q028",
+   "Q024",
+   "Q025",
+   "Q110",
+   "Q101",
+   "Q102"
+  ]
+ },
+ {
+  "id": "E035",
+  "datasets": [
+   "balance",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q025",
+   "Q027",
+   "Q024",
+   "Q086",
+   "Q074",
+   "Q077"
+  ]
+ },
+ {
+  "id": "E036",
+  "datasets": [
+   "balance",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q028",
+   "Q026",
+   "Q025",
+   "Q119",
+   "Q131",
+   "Q130"
+  ]
+ },
+ {
+  "id": "E037",
+  "datasets": [
+   "plant",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q032",
+   "Q034",
+   "Q031",
+   "Q089",
+   "Q090",
+   "Q100"
+  ]
+ },
+ {
+  "id": "E038",
+  "datasets": [
+   "plant",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q034",
+   "Q031",
+   "Q033",
+   "Q108",
+   "Q114",
+   "Q112"
+  ]
+ },
+ {
+  "id": "E039",
+  "datasets": [
+   "plant",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q030",
+   "Q033",
+   "Q029",
+   "Q072",
+   "Q082",
+   "Q077"
+  ]
+ },
+ {
+  "id": "E040",
+  "datasets": [
+   "plant",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q030",
+   "Q033",
+   "Q029",
+   "Q132",
+   "Q125",
+   "Q136"
+  ]
+ },
+ {
+  "id": "E041",
+  "datasets": [
+   "plant_messy",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q035",
+   "Q037",
+   "Q036",
+   "Q096",
+   "Q093",
+   "Q090"
+  ]
+ },
+ {
+  "id": "E042",
+  "datasets": [
+   "plant_messy",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q037",
+   "Q035",
+   "Q036",
+   "Q111",
+   "Q104",
+   "Q110"
+  ]
+ },
+ {
+  "id": "E043",
+  "datasets": [
+   "plant_messy",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q036",
+   "Q035",
+   "Q038",
+   "Q073",
+   "Q072",
+   "Q082"
+  ]
+ },
+ {
+  "id": "E044",
+  "datasets": [
+   "plant_messy",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q038",
+   "Q036",
+   "Q035",
+   "Q116",
+   "Q124",
+   "Q131"
+  ]
+ },
+ {
+  "id": "E045",
+  "datasets": [
+   "journal",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q043",
+   "Q040",
+   "Q044",
+   "Q097",
+   "Q093",
+   "Q095"
+  ]
+ },
+ {
+  "id": "E046",
+  "datasets": [
+   "journal",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q044",
+   "Q041",
+   "Q039",
+   "Q104",
+   "Q102",
+   "Q115"
+  ]
+ },
+ {
+  "id": "E047",
+  "datasets": [
+   "journal",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q046",
+   "Q040",
+   "Q041",
+   "Q072",
+   "Q081",
+   "Q085"
+  ]
+ },
+ {
+  "id": "E048",
+  "datasets": [
+   "journal",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q039",
+   "Q042",
+   "Q044",
+   "Q127",
+   "Q136",
+   "Q118"
+  ]
+ },
+ {
+  "id": "E049",
+  "datasets": [
+   "pay15",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q057",
+   "Q048",
+   "Q053",
+   "Q100",
+   "Q099",
+   "Q091"
+  ]
+ },
+ {
+  "id": "E050",
+  "datasets": [
+   "pay15",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q054",
+   "Q049",
+   "Q053",
+   "Q113",
+   "Q111",
+   "Q106"
+  ]
+ },
+ {
+  "id": "E051",
+  "datasets": [
+   "pay15",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q048",
+   "Q053",
+   "Q054",
+   "Q078",
+   "Q068",
+   "Q071"
+  ]
+ },
+ {
+  "id": "E052",
+  "datasets": [
+   "pay15",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q049",
+   "Q057",
+   "Q047",
+   "Q120",
+   "Q134",
+   "Q130"
+  ]
+ },
+ {
+  "id": "E053",
+  "datasets": [
+   "pay16",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q060",
+   "Q062",
+   "Q064",
+   "Q095",
+   "Q098",
+   "Q093"
+  ]
+ },
+ {
+  "id": "E054",
+  "datasets": [
+   "pay16",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q060",
+   "Q062",
+   "Q064",
+   "Q103",
+   "Q101",
+   "Q114"
+  ]
+ },
+ {
+  "id": "E055",
+  "datasets": [
+   "pay16",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q059",
+   "Q062",
+   "Q063",
+   "Q070",
+   "Q079",
+   "Q072"
+  ]
+ },
+ {
+  "id": "E056",
+  "datasets": [
+   "pay16",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q061",
+   "Q058",
+   "Q060",
+   "Q122",
+   "Q125",
+   "Q132"
+  ]
+ },
+ {
+  "id": "E057",
+  "datasets": [
+   "nyc",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q008",
+   "Q019",
+   "Q011",
+   "Q092",
+   "Q096",
+   "Q094"
+  ]
+ },
+ {
+  "id": "E058",
+  "datasets": [
+   "nyc",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q005",
+   "Q002",
+   "Q012",
+   "Q115",
+   "Q108",
+   "Q111"
+  ]
+ },
+ {
+  "id": "E059",
+  "datasets": [
+   "nyc",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q019",
+   "Q017",
+   "Q014",
+   "Q082",
+   "Q070",
+   "Q083"
+  ]
+ },
+ {
+  "id": "E060",
+  "datasets": [
+   "nyc",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q005",
+   "Q017",
+   "Q001",
+   "Q130",
+   "Q121",
+   "Q135"
+  ]
+ },
+ {
+  "id": "E061",
+  "datasets": [
+   "balance",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q024",
+   "Q025",
+   "Q028",
+   "Q090",
+   "Q095",
+   "Q097"
+  ]
+ },
+ {
+  "id": "E062",
+  "datasets": [
+   "balance",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q024",
+   "Q028",
+   "Q025",
+   "Q111",
+   "Q109",
+   "Q114"
+  ]
+ },
+ {
+  "id": "E063",
+  "datasets": [
+   "balance",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q028",
+   "Q027",
+   "Q024",
+   "Q083",
+   "Q067",
+   "Q073"
+  ]
+ },
+ {
+  "id": "E064",
+  "datasets": [
+   "balance",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q025",
+   "Q026",
+   "Q024",
+   "Q119",
+   "Q132",
+   "Q130"
+  ]
+ },
+ {
+  "id": "E065",
+  "datasets": [
+   "plant",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q033",
+   "Q029",
+   "Q034",
+   "Q095",
+   "Q093",
+   "Q097"
+  ]
+ },
+ {
+  "id": "E066",
+  "datasets": [
+   "plant",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q033",
+   "Q034",
+   "Q030",
+   "Q112",
+   "Q105",
+   "Q108"
+  ]
+ },
+ {
+  "id": "E067",
+  "datasets": [
+   "plant",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q033",
+   "Q034",
+   "Q032",
+   "Q082",
+   "Q073",
+   "Q074"
+  ]
+ },
+ {
+  "id": "E068",
+  "datasets": [
+   "plant",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q033",
+   "Q030",
+   "Q032",
+   "Q120",
+   "Q129",
+   "Q119"
+  ]
+ },
+ {
+  "id": "E069",
+  "datasets": [
+   "plant_messy",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q038",
+   "Q036",
+   "Q037",
+   "Q089",
+   "Q098",
+   "Q091"
+  ]
+ },
+ {
+  "id": "E070",
+  "datasets": [
+   "plant_messy",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q038",
+   "Q035",
+   "Q037",
+   "Q111",
+   "Q105",
+   "Q113"
+  ]
+ },
+ {
+  "id": "E071",
+  "datasets": [
+   "plant_messy",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q035",
+   "Q038",
+   "Q036",
+   "Q070",
+   "Q074",
+   "Q080"
+  ]
+ },
+ {
+  "id": "E072",
+  "datasets": [
+   "plant_messy",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q036",
+   "Q037",
+   "Q035",
+   "Q128",
+   "Q131",
+   "Q121"
+  ]
+ },
+ {
+  "id": "E073",
+  "datasets": [
+   "journal",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q042",
+   "Q040",
+   "Q044",
+   "Q094",
+   "Q096",
+   "Q100"
+  ]
+ },
+ {
+  "id": "E074",
+  "datasets": [
+   "journal",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q044",
+   "Q042",
+   "Q040",
+   "Q106",
+   "Q115",
+   "Q102"
+  ]
+ },
+ {
+  "id": "E075",
+  "datasets": [
+   "journal",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q044",
+   "Q039",
+   "Q041",
+   "Q083",
+   "Q080",
+   "Q066"
+  ]
+ },
+ {
+  "id": "E076",
+  "datasets": [
+   "journal",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q045",
+   "Q041",
+   "Q043",
+   "Q135",
+   "Q125",
+   "Q132"
+  ]
+ },
+ {
+  "id": "E077",
+  "datasets": [
+   "pay15",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q048",
+   "Q057",
+   "Q050",
+   "Q089",
+   "Q100",
+   "Q092"
+  ]
+ },
+ {
+  "id": "E078",
+  "datasets": [
+   "pay15",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q051",
+   "Q047",
+   "Q049",
+   "Q105",
+   "Q113",
+   "Q103"
+  ]
+ },
+ {
+  "id": "E079",
+  "datasets": [
+   "pay15",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q053",
+   "Q051",
+   "Q057",
+   "Q070",
+   "Q083",
+   "Q082"
+  ]
+ },
+ {
+  "id": "E080",
+  "datasets": [
+   "pay15",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q056",
+   "Q054",
+   "Q052",
+   "Q118",
+   "Q124",
+   "Q117"
+  ]
+ },
+ {
+  "id": "E081",
+  "datasets": [
+   "pay16",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q060",
+   "Q061",
+   "Q058",
+   "Q092",
+   "Q088",
+   "Q098"
+  ]
+ },
+ {
+  "id": "E082",
+  "datasets": [
+   "pay16",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q059",
+   "Q064",
+   "Q060",
+   "Q102",
+   "Q110",
+   "Q104"
+  ]
+ },
+ {
+  "id": "E083",
+  "datasets": [
+   "pay16",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q059",
+   "Q060",
+   "Q058",
+   "Q080",
+   "Q066",
+   "Q076"
+  ]
+ },
+ {
+  "id": "E084",
+  "datasets": [
+   "pay16",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q064",
+   "Q060",
+   "Q062",
+   "Q120",
+   "Q117",
+   "Q132"
+  ]
+ },
+ {
+  "id": "E085",
+  "datasets": [
+   "nyc",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q023",
+   "Q008",
+   "Q004",
+   "Q090",
+   "Q092",
+   "Q088"
+  ]
+ },
+ {
+  "id": "E086",
+  "datasets": [
+   "nyc",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q006",
+   "Q007",
+   "Q010",
+   "Q111",
+   "Q105",
+   "Q109"
+  ]
+ },
+ {
+  "id": "E087",
+  "datasets": [
+   "nyc",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q007",
+   "Q010",
+   "Q015",
+   "Q082",
+   "Q087",
+   "Q071"
+  ]
+ },
+ {
+  "id": "E088",
+  "datasets": [
+   "nyc",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q009",
+   "Q012",
+   "Q001",
+   "Q124",
+   "Q117",
+   "Q116"
+  ]
+ },
+ {
+  "id": "E089",
+  "datasets": [
+   "balance",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q024",
+   "Q025",
+   "Q026",
+   "Q095",
+   "Q091",
+   "Q100"
+  ]
+ },
+ {
+  "id": "E090",
+  "datasets": [
+   "balance",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q024",
+   "Q027",
+   "Q026",
+   "Q108",
+   "Q109",
+   "Q107"
+  ]
+ },
+ {
+  "id": "E091",
+  "datasets": [
+   "balance",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q028",
+   "Q026",
+   "Q027",
+   "Q072",
+   "Q073",
+   "Q076"
+  ]
+ },
+ {
+  "id": "E092",
+  "datasets": [
+   "balance",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q025",
+   "Q028",
+   "Q027",
+   "Q127",
+   "Q117",
+   "Q120"
+  ]
+ },
+ {
+  "id": "E093",
+  "datasets": [
+   "plant",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q029",
+   "Q034",
+   "Q031",
+   "Q094",
+   "Q090",
+   "Q088"
+  ]
+ },
+ {
+  "id": "E094",
+  "datasets": [
+   "plant",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q029",
+   "Q032",
+   "Q031",
+   "Q110",
+   "Q104",
+   "Q112"
+  ]
+ },
+ {
+  "id": "E095",
+  "datasets": [
+   "plant",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q031",
+   "Q029",
+   "Q032",
+   "Q071",
+   "Q074",
+   "Q080"
+  ]
+ },
+ {
+  "id": "E096",
+  "datasets": [
+   "plant",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q029",
+   "Q031",
+   "Q033",
+   "Q126",
+   "Q133",
+   "Q123"
+  ]
+ },
+ {
+  "id": "E097",
+  "datasets": [
+   "plant_messy",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q035",
+   "Q036",
+   "Q038",
+   "Q093",
+   "Q090",
+   "Q088"
+  ]
+ },
+ {
+  "id": "E098",
+  "datasets": [
+   "plant_messy",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q037",
+   "Q036",
+   "Q035",
+   "Q108",
+   "Q105",
+   "Q109"
+  ]
+ },
+ {
+  "id": "E099",
+  "datasets": [
+   "plant_messy",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q036",
+   "Q035",
+   "Q037",
+   "Q068",
+   "Q074",
+   "Q070"
+  ]
+ },
+ {
+  "id": "E100",
+  "datasets": [
+   "plant_messy",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q038",
+   "Q037",
+   "Q035",
+   "Q128",
+   "Q116",
+   "Q125"
+  ]
+ },
+ {
+  "id": "E101",
+  "datasets": [
+   "journal",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q043",
+   "Q044",
+   "Q040",
+   "Q089",
+   "Q097",
+   "Q096"
+  ]
+ },
+ {
+  "id": "E102",
+  "datasets": [
+   "journal",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q041",
+   "Q044",
+   "Q045",
+   "Q113",
+   "Q110",
+   "Q107"
+  ]
+ },
+ {
+  "id": "E103",
+  "datasets": [
+   "journal",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q044",
+   "Q046",
+   "Q042",
+   "Q070",
+   "Q075",
+   "Q085"
+  ]
+ },
+ {
+  "id": "E104",
+  "datasets": [
+   "journal",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q041",
+   "Q039",
+   "Q044",
+   "Q132",
+   "Q136",
+   "Q129"
+  ]
+ },
+ {
+  "id": "E105",
+  "datasets": [
+   "pay15",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q055",
+   "Q049",
+   "Q057",
+   "Q100",
+   "Q096",
+   "Q097"
+  ]
+ },
+ {
+  "id": "E106",
+  "datasets": [
+   "pay15",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q047",
+   "Q056",
+   "Q050",
+   "Q102",
+   "Q101",
+   "Q114"
+  ]
+ },
+ {
+  "id": "E107",
+  "datasets": [
+   "pay15",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q049",
+   "Q052",
+   "Q048",
+   "Q078",
+   "Q080",
+   "Q083"
+  ]
+ },
+ {
+  "id": "E108",
+  "datasets": [
+   "pay15",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q047",
+   "Q057",
+   "Q055",
+   "Q137",
+   "Q123",
+   "Q131"
+  ]
+ },
+ {
+  "id": "E109",
+  "datasets": [
+   "pay16",
+   "songs"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q062",
+   "Q058",
+   "Q061",
+   "Q100",
+   "Q089",
+   "Q096"
+  ]
+ },
+ {
+  "id": "E110",
+  "datasets": [
+   "pay16",
+   "movies"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q059",
+   "Q063",
+   "Q062",
+   "Q102",
+   "Q112",
+   "Q114"
+  ]
+ },
+ {
+  "id": "E111",
+  "datasets": [
+   "pay16",
+   "chinook"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q065",
+   "Q060",
+   "Q058",
+   "Q074",
+   "Q073",
+   "Q072"
+  ]
+ },
+ {
+  "id": "E112",
+  "datasets": [
+   "pay16",
+   "pcards"
+  ],
+  "minutes": 8,
+  "questions": [
+   "Q061",
+   "Q063",
+   "Q064",
+   "Q130",
+   "Q131",
+   "Q128"
+  ]
+ }
+]
