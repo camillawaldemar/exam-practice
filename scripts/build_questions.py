@@ -107,9 +107,7 @@ DATASETS = {
 #  - external: too large even zipped; uploaded by hand to a GitHub Release and linked from here.
 ZIPPED = {"pcards"}
 EXTERNAL = {
-    # Fill in when the GitHub repository exists, e.g.
-    # "movies": "https://github.com/<user>/<repo>/releases/download/data-v1/movies.db",
-    "movies": None,
+    "movies": "https://github.com/camillawaldemar/exam-practice/releases/download/data-v1/movies.db",
 }
 FILES_OUT = ROOT / "public" / "files"
 

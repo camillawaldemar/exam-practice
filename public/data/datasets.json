@@ -149,7 +149,7 @@
   "files": [
    {
     "name": "movies.db",
-    "url": null,
+    "url": "https://github.com/camillawaldemar/exam-practice/releases/download/data-v1/movies.db",
     "bytes": 68939776,
     "external": true
    }
