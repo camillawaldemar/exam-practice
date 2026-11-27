@@ -15,6 +15,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; line-height: 1.55; }
 main { flex: 1; outline: none; }
 .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
@@ -166,3 +167,29 @@ tr:last-child td { border-bottom: 0; }
   h1 { font-size: 1.6rem; }
   .hero { padding-top: 28px; }
 }
+
+/* Oral examiner */
+.question-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.examiner { margin-top: 18px; border: 1px solid #cfe0d8; background: #f7fbf9; border-radius: var(--radius); padding: 18px; }
+.ex-head { display: flex; justify-content: space-between; gap: 12px; }
+.ex-head h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.ex-head p { margin: 0; }
+.ex-close { background: none; border: 0; font-size: 1.1rem; cursor: pointer; color: var(--muted); align-self: start; padding: 4px 8px; border-radius: 6px; }
+.ex-close:hover { background: var(--accent-soft); }
+.ex-voice { display: flex; gap: 6px; align-items: center; margin: 10px 0 4px; color: var(--muted); }
+.ex-log { list-style: none; padding: 0; margin: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+.ex-log li { position: relative; border-radius: 10px; padding: 10px 14px; max-width: 88%; }
+.ex-log p { margin: 2px 0 0; }
+.ex-who { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.ex-examiner { background: var(--surface); border: 1px solid var(--line); align-self: flex-start; padding-right: 40px !important; }
+.ex-student { background: var(--accent); color: #fff; align-self: flex-end; }
+.ex-student .ex-who { color: #cfe6dc; }
+.ex-feedback { background: var(--surface); border: 2px solid var(--accent); max-width: 100% !important; }
+.ex-feedback p { margin: 6px 0 0; }
+.ex-replay { position: absolute; top: 8px; right: 8px; background: none; border: 0; cursor: pointer; font-size: .95rem; }
+.ex-status { min-height: 1.2em; margin: 0 0 8px; color: var(--muted); }
+.ex-status.error { color: var(--warn); }
+.ex-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.btn.recording { background: #b3261e; border-color: #b3261e; }
+.ex-type { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.ex-type textarea { width: 100%; font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 8px; resize: vertical; }

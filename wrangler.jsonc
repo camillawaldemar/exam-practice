@@ -3,8 +3,24 @@
 {
   "name": "exam-practice",
   "compatibility_date": "2026-11-01",
+  // The oral examiner API (only /api/* requests run this code; everything else is a static file).
+  "main": "src/worker.js",
   "assets": {
     // Everything in public/ is served as the website (HTML, CSS, JS, data and download files).
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Counts examiner requests per day, so the prepaid OpenAI credits cannot be used up in one day.
+  "durable_objects": {
+    "bindings": [{ "name": "BUDGET", "class_name": "Budget" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Budget"] }],
+  "vars": {
+    // At most this many examiner requests per day across all users (one session uses about 6).
+    "DAILY_REQUEST_LIMIT": "300",
+    "TRANSCRIBE_MODEL": "gpt-transcribe",
+    "CHAT_MODEL": "gpt-5.6-luna"
   }
+  // The OpenAI key is NOT here: it is added as the secret OPENAI_API_KEY in the Cloudflare dashboard.
 }

@@ -100,7 +100,9 @@
         <p class="prompt">${esc(q.prompt)}</p>
         <div class="question-actions">
           <button class="btn secondary" data-action="toggle-answer">Show answer</button>
+          <button class="btn" data-action="examiner" data-kind="manipulation">🎙 Explain it to the examiner</button>
         </div>
+        <div class="examiner" hidden></div>
         ${answerBlock(q)}
       </article>`;
   }
@@ -109,6 +111,11 @@
   app.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-action]");
     if (!btn) return;
+    if (btn.dataset.action === "examiner") {
+      const card = btn.closest(".question");
+      window.OralExaminer.open(card.querySelector(".examiner"), card.dataset.qid, btn.dataset.kind);
+      return;
+    }
     if (btn.dataset.action === "toggle-answer") {
       const ans = btn.closest(".question").querySelector(".answer");
       ans.hidden = !ans.hidden;
@@ -299,6 +306,7 @@
         let cur = 0;
         const tabs = app.querySelectorAll("[data-tab]");
         const show = (i) => {
+          if (window.OralExaminer) window.OralExaminer.stopAll();
           cur = Math.max(0, Math.min(qs.length - 1, i));
           tabs.forEach((t, j) => t.setAttribute("aria-selected", j === cur));
           document.getElementById("qpanel").innerHTML = questionView(qs[cur], { number: cur + 1 });
@@ -428,7 +436,11 @@
         <div class="table-wrap"><table class="reg-table">
           <thead><tr><th>Parameter</th><th>Term</th><th>Estimate</th><th>p-value</th></tr></thead>
           <tbody>${rows}</tbody></table></div>
-        <div class="question-actions"><button class="btn secondary" data-action="toggle-answer">Show answer</button></div>
+        <div class="question-actions">
+          <button class="btn secondary" data-action="toggle-answer">Show answer</button>
+          <button class="btn" data-action="examiner" data-kind="regression">🎙 Explain it to the examiner</button>
+        </div>
+        <div class="examiner" hidden></div>
         <div class="answer" hidden>
           <h4>Answer</h4>
           ${answerText(q.answer)}
@@ -476,6 +488,7 @@
         let cur = 0;
         const tabs = app.querySelectorAll("[data-tab]");
         const show = (i) => {
+          if (window.OralExaminer) window.OralExaminer.stopAll();
           cur = Math.max(0, Math.min(exam.questions.length - 1, i));
           tabs.forEach((t, j) => t.setAttribute("aria-selected", j === cur));
           document.getElementById("qpanel").innerHTML = regQuestionView(exam.questions[cur], cur + 1);
@@ -510,6 +523,7 @@
   ];
 
   function render() {
+    if (window.OralExaminer) window.OralExaminer.stopAll();
     cleanups.forEach((fn) => fn());
     cleanups = [];
     const path = decodeURIComponent(location.hash.replace(/^#/, "")) || "/";
