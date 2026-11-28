@@ -118,7 +118,7 @@
     "answer": "Holding temperature constant, predicted daily sales is 140 USD higher for a home game day than for a day without a home game (the reference group). With p = 0.012 the difference is statistically significant at the 5% level.",
     "followups": [
      {
-      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "question": "Why does the model only have one dummy for two groups?",
       "keyPoints": "A day without a home game (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
      }
     ]
@@ -625,7 +625,7 @@
     "answer": "Holding client revenue constant, predicted audit fee is 2.2 USD thousand higher for a client audited by a Big 4 firm than for a client audited by a non-Big 4 firm (the reference group). With p = 0.034 the difference is statistically significant at the 5% level.",
     "followups": [
      {
-      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "question": "Why does the model only have one dummy for two groups?",
       "keyPoints": "A client audited by a non-Big 4 firm (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
      }
     ]
@@ -1132,7 +1132,7 @@
     "answer": "Holding employees constant, predicted monthly p-card spending is 94 USD higher for a research department than for an administrative department (the reference group). With p = 0.115 the difference is not statistically significant at the 5% level.",
     "followups": [
      {
-      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "question": "Why does the model only have one dummy for two groups?",
       "keyPoints": "An administrative department (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
      }
     ]
@@ -1639,7 +1639,7 @@
     "answer": "Holding distance constant, predicted delivery cost is 5 DKK lower for a delivery with an electric van than for a delivery with a diesel van (the reference group). With p = 0.44 the difference is not statistically significant at the 5% level.",
     "followups": [
      {
-      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "question": "Why does the model only have one dummy for two groups?",
       "keyPoints": "A delivery with a diesel van (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
      }
     ]
@@ -2146,7 +2146,7 @@
     "answer": "Holding headcount constant, predicted payroll cost is 17 USD thousand higher for a site with a union contract than for a site without a union contract (the reference group). With p = 0.041 the difference is statistically significant at the 5% level.",
     "followups": [
      {
-      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "question": "Why does the model only have one dummy for two groups?",
       "keyPoints": "A site without a union contract (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
      }
     ]
@@ -2653,7 +2653,7 @@
     "answer": "Holding staff on site constant, predicted canteen sales is 44 DKK higher for a Friday than for Monday to Thursday (the reference group). With p = 0.082 the difference is not statistically significant at the 5% level.",
     "followups": [
      {
-      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "question": "Why does the model only have one dummy for two groups?",
       "keyPoints": "Monday to Thursday (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
      }
     ]
@@ -3160,7 +3160,7 @@
     "answer": "Holding temperature constant, predicted ice cream sales is 110 USD lower for a weekend day than for a weekday (the reference group). With p = 0.041 the difference is statistically significant at the 5% level.",
     "followups": [
      {
-      "question": "What is the reference group, and why does the model only have one dummy for two groups?",
+      "question": "Why does the model only have one dummy for two groups?",
       "keyPoints": "A weekday (dummy = 0). Its level is in the intercept; a second dummy would duplicate information (the dummy variable trap)."
      }
     ]

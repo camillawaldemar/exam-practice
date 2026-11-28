@@ -18,7 +18,7 @@
     "keyPoints": "Choose the correct delimiter, keep text qualifiers (\") so delimiters inside a field stay in the field, and set column types before loading (e.g. codes as text)."
    },
    {
-    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "question": "How does Excel store a date and time?",
     "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
    }
   ]
@@ -39,7 +39,7 @@
   "result": null,
   "followups": [
    {
-    "question": "What is the unique identifier in this data, and how did you check it?",
+    "question": "What is the unique identifier in this data?",
     "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
    },
    {
@@ -84,7 +84,7 @@
   "result": null,
   "followups": [
    {
-    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "question": "How does Excel store a date and time?",
     "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
    }
   ]
@@ -129,7 +129,7 @@
   },
   "followups": [
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -154,7 +154,7 @@
     "keyPoints": "Each criteria range is paired with a condition; a row is included only if every condition is met. SUMIFS adds the sum range for those rows."
    },
    {
-    "question": "How did you detect more than one board in a single cell?",
+    "question": "How did you detect more than one board in a cell?",
     "keyPoints": "Several boards are listed in one cell separated by commas, so a comma in the cell means more than one."
    }
   ]
@@ -235,7 +235,7 @@
   },
   "followups": [
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -256,11 +256,11 @@
   "result": null,
   "followups": [
    {
-    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "question": "How does Excel store a date and time?",
     "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
    },
    {
-    "question": "Is the average a good summary here? What could distort it?",
+    "question": "What could distort the average here?",
     "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
    }
   ]
@@ -285,7 +285,7 @@
     "keyPoints": "TEXT(date,\"dddd\") or WEEKDAY(date) and a lookup; the date itself stays a number."
    },
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -366,7 +366,7 @@
   },
   "followups": [
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -387,11 +387,11 @@
   "result": null,
   "followups": [
    {
-    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "question": "How does Excel store a date and time?",
     "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
    },
    {
-    "question": "Is the average a good summary here? What could distort it?",
+    "question": "What could distort the average here?",
     "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
    }
   ]
@@ -416,7 +416,7 @@
     "keyPoints": "TEXT(date,\"dddd\") or WEEKDAY(date) and a lookup; the date itself stays a number."
    },
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -437,7 +437,7 @@
   "result": null,
   "followups": [
    {
-    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "question": "How does Excel store a date and time?",
     "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
    },
    {
@@ -462,11 +462,11 @@
   "result": null,
   "followups": [
    {
-    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "question": "How does Excel store a date and time?",
     "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
    },
    {
-    "question": "Is the average a good summary here? What could distort it?",
+    "question": "What could distort the average here?",
     "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
    }
   ]
@@ -515,7 +515,7 @@
   },
   "followups": [
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -536,7 +536,7 @@
   "result": null,
   "followups": [
    {
-    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "question": "How does Excel store a date and time?",
     "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
    },
    {
@@ -561,11 +561,11 @@
   "result": null,
   "followups": [
    {
-    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "question": "How does Excel store a date and time?",
     "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
    },
    {
-    "question": "Is the average a good summary here? What could distort it?",
+    "question": "What could distort the average here?",
     "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
    }
   ]
@@ -614,7 +614,7 @@
   },
   "followups": [
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -635,7 +635,7 @@
   "result": null,
   "followups": [
    {
-    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "question": "How does Excel store a date and time?",
     "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
    },
    {
@@ -660,11 +660,11 @@
   "result": null,
   "followups": [
    {
-    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "question": "How does Excel store a date and time?",
     "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
    },
    {
-    "question": "Is the average a good summary here? What could distort it?",
+    "question": "What could distort the average here?",
     "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
    }
   ]
@@ -713,7 +713,7 @@
   },
   "followups": [
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -734,7 +734,7 @@
   "result": null,
   "followups": [
    {
-    "question": "Which data quality problems did you find, and how did you fix them?",
+    "question": "Which data quality problems did you find?",
     "keyPoints": "Typical issues: inconsistent units or codes, numbers stored as text, missing values, duplicates, delimiters inside fields. Fix with clear, documented transformations in new columns."
    },
    {
@@ -758,11 +758,11 @@
   "result": null,
   "followups": [
    {
-    "question": "How did you find duplicates, and should you always delete them?",
+    "question": "Should you always delete duplicate rows?",
     "keyPoints": "Compare full rows or the unique identifier (e.g. COUNTIFS > 1 or Remove Duplicates on a copy). Not always: identical rows can be legitimate, so investigate before removing."
    },
    {
-    "question": "What is the unique identifier in this data, and how did you check it?",
+    "question": "What is the unique identifier in this data?",
     "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
    }
   ]
@@ -782,11 +782,11 @@
   "result": null,
   "followups": [
    {
-    "question": "Which data quality problems did you find, and how did you fix them?",
+    "question": "Which data quality problems did you find?",
     "keyPoints": "Typical issues: inconsistent units or codes, numbers stored as text, missing values, duplicates, delimiters inside fields. Fix with clear, documented transformations in new columns."
    },
    {
-    "question": "Should this code be stored as a number or as text? Why?",
+    "question": "Why should this code be stored as text?",
     "keyPoints": "As text: stored as a number, 002 becomes 2 and no longer matches the job code table, and leading zeros are lost."
    }
   ]
@@ -827,7 +827,7 @@
   "result": null,
   "followups": [
    {
-    "question": "Which data quality problems did you find, and how did you fix them?",
+    "question": "Which data quality problems did you find?",
     "keyPoints": "Typical issues: inconsistent units or codes, numbers stored as text, missing values, duplicates, delimiters inside fields. Fix with clear, documented transformations in new columns."
    }
   ]
@@ -851,7 +851,7 @@
     "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
    },
    {
-    "question": "What is the unique identifier in this data, and how did you check it?",
+    "question": "What is the unique identifier in this data?",
     "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
    }
   ]
@@ -916,7 +916,7 @@
     "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
    },
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -961,7 +961,7 @@
   "result": null,
   "followups": [
    {
-    "question": "What is the unique identifier in this data, and how did you check it?",
+    "question": "What is the unique identifier in this data?",
     "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
    },
    {
@@ -994,7 +994,7 @@
     "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
    },
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -1019,7 +1019,7 @@
     "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
    },
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -1044,7 +1044,7 @@
     "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
    },
    {
-    "question": "Which data quality problems did you find, and how did you fix them?",
+    "question": "Which data quality problems did you find?",
     "keyPoints": "Typical issues: inconsistent units or codes, numbers stored as text, missing values, duplicates, delimiters inside fields. Fix with clear, documented transformations in new columns."
    }
   ]
@@ -1064,7 +1064,7 @@
   "result": null,
   "followups": [
    {
-    "question": "Which data quality problems did you find, and how did you fix them?",
+    "question": "Which data quality problems did you find?",
     "keyPoints": "Typical issues: inconsistent units or codes, numbers stored as text, missing values, duplicates, delimiters inside fields. Fix with clear, documented transformations in new columns."
    },
    {
@@ -1092,7 +1092,7 @@
     "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
    },
    {
-    "question": "Should this code be stored as a number or as text? Why?",
+    "question": "Why should this code be stored as text?",
     "keyPoints": "As text: stored as a number, 002 becomes 2 and no longer matches the job code table, and leading zeros are lost."
    }
   ]
@@ -1117,7 +1117,7 @@
     "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
    },
    {
-    "question": "What is the unique identifier in this data, and how did you check it?",
+    "question": "What is the unique identifier in this data?",
     "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
    }
   ]
@@ -1157,7 +1157,7 @@
   "result": null,
   "followups": [
    {
-    "question": "Why should debits and credits balance, and what would it mean if they did not?",
+    "question": "Why should debits and credits balance?",
     "keyPoints": "Double-entry bookkeeping records every entry with equal debits and credits. An imbalance points to an incomplete extract or an error in the journal."
    }
   ]
@@ -1206,11 +1206,11 @@
     "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
    },
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    },
    {
-    "question": "Why should debits and credits balance, and what would it mean if they did not?",
+    "question": "Why should debits and credits balance?",
     "keyPoints": "Double-entry bookkeeping records every entry with equal debits and credits. An imbalance points to an incomplete extract or an error in the journal."
    }
   ]
@@ -1275,7 +1275,7 @@
     "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
    },
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -1404,7 +1404,7 @@
     "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
    },
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -1425,11 +1425,11 @@
   "result": null,
   "followups": [
    {
-    "question": "Why should debits and credits balance, and what would it mean if they did not?",
+    "question": "Why should debits and credits balance?",
     "keyPoints": "Double-entry bookkeeping records every entry with equal debits and credits. An imbalance points to an incomplete extract or an error in the journal."
    },
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -1495,7 +1495,7 @@
     "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
    },
    {
-    "question": "Why should debits and credits balance, and what would it mean if they did not?",
+    "question": "Why should debits and credits balance?",
     "keyPoints": "Double-entry bookkeeping records every entry with equal debits and credits. An imbalance points to an incomplete extract or an error in the journal."
    },
    {
@@ -1523,7 +1523,7 @@
     "keyPoints": "Pipes rarely occur in business text, so fields containing commas (names, amounts like 42,000) are not split by mistake. The AICPA Audit Data Standards recommend the pipe."
    },
    {
-    "question": "What is the unique identifier in this data, and how did you check it?",
+    "question": "What is the unique identifier in this data?",
     "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
    }
   ]
@@ -1576,11 +1576,11 @@
   },
   "followups": [
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    },
    {
-    "question": "How does Excel store dates and times, and how did you calculate the difference?",
+    "question": "How does Excel store a date and time?",
     "keyPoints": "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start gives days; multiply by 24 for hours."
    }
   ]
@@ -1645,11 +1645,11 @@
     "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
    },
    {
-    "question": "Should this code be stored as a number or as text? Why?",
+    "question": "Why should this code be stored as text?",
     "keyPoints": "As text: stored as a number, 002 becomes 2 and no longer matches the job code table, and leading zeros are lost."
    },
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -1728,7 +1728,7 @@
   },
   "followups": [
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -1772,7 +1772,7 @@
   },
   "followups": [
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -1793,7 +1793,7 @@
   "result": null,
   "followups": [
    {
-    "question": "Should this code be stored as a number or as text? Why?",
+    "question": "Why should this code be stored as text?",
     "keyPoints": "As text: stored as a number, 002 becomes 2 and no longer matches the job code table, and leading zeros are lost."
    },
    {
@@ -1876,7 +1876,7 @@
   },
   "followups": [
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    },
    {
@@ -1963,7 +1963,7 @@
     "keyPoints": "An INNER JOIN drops rows without a match, so items with zero activity disappear; a LEFT JOIN keeps them."
    },
    {
-    "question": "Should this code be stored as a number or as text? Why?",
+    "question": "Why should this code be stored as text?",
     "keyPoints": "As text: stored as a number, 002 becomes 2 and no longer matches the job code table, and leading zeros are lost."
    },
    {
@@ -2014,7 +2014,7 @@
     "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
    },
    {
-    "question": "What is the unique identifier in this data, and how did you check it?",
+    "question": "What is the unique identifier in this data?",
     "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
    },
    {
@@ -2038,7 +2038,7 @@
   "result": null,
   "followups": [
    {
-    "question": "What is the unique identifier in this data, and how did you check it?",
+    "question": "What is the unique identifier in this data?",
     "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
    },
    {
@@ -2102,11 +2102,11 @@
   },
   "followups": [
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    },
    {
-    "question": "Is the average a good summary here? What could distort it?",
+    "question": "What could distort the average here?",
     "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
    }
   ]
@@ -2151,7 +2151,7 @@
   "result": null,
   "followups": [
    {
-    "question": "What is the unique identifier in this data, and how did you check it?",
+    "question": "What is the unique identifier in this data?",
     "keyPoints": "A field (or combination of fields) that identifies exactly one row. Check by counting distinct values against the number of rows, or with COUNTIFS on the combination."
    }
   ]
@@ -2234,7 +2234,7 @@
     "keyPoints": "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, MID takes characters from a given position, RIGHT takes characters from the end. Positions from FIND make the formula work when parts have different lengths."
    },
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -2283,7 +2283,7 @@
   },
   "followups": [
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -2350,7 +2350,7 @@
     "keyPoints": "VLOOKUP only looks to the right of the key column and breaks if columns move; INDEX/MATCH and XLOOKUP look in any direction and can match on several criteria."
    },
    {
-    "question": "Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "question": "How would you get the same result without a PivotTable?",
     "keyPoints": "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."
    }
   ]
@@ -2399,11 +2399,11 @@
   },
   "followups": [
    {
-    "question": "Are the 2015 and 2016 files aggregated at the same level? What does that mean for the comparison?",
+    "question": "Are the 2015 and 2016 files aggregated at the same level?",
     "keyPoints": "No. 2015 has one row per employee, pay date and job; 2016 has no dates and one row per employee and project. Both must be summed to a common level, e.g. job code or employee, before comparing."
    },
    {
-    "question": "Should this code be stored as a number or as text? Why?",
+    "question": "Why should this code be stored as text?",
     "keyPoints": "As text: stored as a number, 002 becomes 2 and no longer matches the job code table, and leading zeros are lost."
    }
   ]
@@ -2491,7 +2491,7 @@
   },
   "followups": [
    {
-    "question": "Are the 2015 and 2016 files aggregated at the same level? What does that mean for the comparison?",
+    "question": "Are the 2015 and 2016 files aggregated at the same level?",
     "keyPoints": "No. 2015 has one row per employee, pay date and job; 2016 has no dates and one row per employee and project. Both must be summed to a common level, e.g. job code or employee, before comparing."
    },
    {
@@ -2555,7 +2555,7 @@
   },
   "followups": [
    {
-    "question": "How did you get only the top rows, and what happens with ties?",
+    "question": "What happens with ties when you use LIMIT?",
     "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
    },
    {
@@ -2589,7 +2589,7 @@
   },
   "followups": [
    {
-    "question": "How did you get only the top rows, and what happens with ties?",
+    "question": "What happens with ties when you use LIMIT?",
     "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
    }
   ]
@@ -2681,7 +2681,7 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    },
    {
@@ -2716,7 +2716,7 @@
   },
   "followups": [
    {
-    "question": "How does your text condition work, and is it case-sensitive?",
+    "question": "Is your LIKE condition case-sensitive?",
     "keyPoints": "LIKE with % matches any characters before or after the text; in SQLite LIKE ignores case for ASCII letters, whereas = does not."
    }
   ]
@@ -2897,7 +2897,7 @@
     "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
    },
    {
-    "question": "How did you get only the top rows, and what happens with ties?",
+    "question": "What happens with ties when you use LIMIT?",
     "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
    }
   ]
@@ -3041,11 +3041,11 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    },
    {
-    "question": "How did you get only the top rows, and what happens with ties?",
+    "question": "What happens with ties when you use LIMIT?",
     "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
    }
   ]
@@ -3106,7 +3106,7 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    },
    {
@@ -3274,7 +3274,7 @@
     "keyPoints": "An INNER JOIN drops rows without a match, so items with zero activity disappear; a LEFT JOIN keeps them."
    },
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    }
   ]
@@ -3324,11 +3324,11 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    },
    {
-    "question": "How did you get only the top rows, and what happens with ties?",
+    "question": "What happens with ties when you use LIMIT?",
     "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
    }
   ]
@@ -3434,7 +3434,7 @@
   },
   "followups": [
    {
-    "question": "How did you get only the top rows, and what happens with ties?",
+    "question": "What happens with ties when you use LIMIT?",
     "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
    }
   ]
@@ -3471,7 +3471,7 @@
   },
   "followups": [
    {
-    "question": "How did you get only the top rows, and what happens with ties?",
+    "question": "What happens with ties when you use LIMIT?",
     "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
    }
   ]
@@ -3590,7 +3590,7 @@
     "keyPoints": "The condition depends on a value that must be calculated first, such as an average or an id; the inner query calculates it and the outer query uses it."
    },
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    }
   ]
@@ -3621,7 +3621,7 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    }
   ]
@@ -3652,7 +3652,7 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    }
   ]
@@ -3683,7 +3683,7 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    }
   ]
@@ -3734,7 +3734,7 @@
   },
   "followups": [
    {
-    "question": "How does your text condition work, and is it case-sensitive?",
+    "question": "Is your LIKE condition case-sensitive?",
     "keyPoints": "LIKE with % matches any characters before or after the text; in SQLite LIKE ignores case for ASCII letters, whereas = does not."
    }
   ]
@@ -3886,7 +3886,7 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    }
   ]
@@ -4009,7 +4009,7 @@
   },
   "followups": [
    {
-    "question": "How did you get only the top rows, and what happens with ties?",
+    "question": "What happens with ties when you use LIMIT?",
     "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
    }
   ]
@@ -4084,7 +4084,7 @@
   },
   "followups": [
    {
-    "question": "How does your text condition work, and is it case-sensitive?",
+    "question": "Is your LIKE condition case-sensitive?",
     "keyPoints": "LIKE with % matches any characters before or after the text; in SQLite LIKE ignores case for ASCII letters, whereas = does not."
    }
   ]
@@ -4115,7 +4115,7 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    },
    {
@@ -4150,7 +4150,7 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    },
    {
@@ -4185,7 +4185,7 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    },
    {
@@ -4250,7 +4250,7 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    },
    {
@@ -4293,7 +4293,7 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    },
    {
@@ -4353,7 +4353,7 @@
     "keyPoints": "Without it the same person or value appears once per matching row, so the list repeats and counts are inflated."
    },
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    }
   ]
@@ -4397,11 +4397,11 @@
   },
   "followups": [
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    },
    {
-    "question": "How did you get only the top rows, and what happens with ties?",
+    "question": "What happens with ties when you use LIMIT?",
     "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
    }
   ]
@@ -4659,7 +4659,7 @@
   },
   "followups": [
    {
-    "question": "How are returns recorded in this data, and how did that affect your query?",
+    "question": "How are returns recorded in this data?",
     "keyPoints": "As negative amounts. Filters such as 'returns over 1,000' must use Amount < -1000, and sums of returns are negative."
    }
   ]
@@ -4907,7 +4907,7 @@
   },
   "followups": [
    {
-    "question": "How are returns recorded in this data, and how did that affect your query?",
+    "question": "How are returns recorded in this data?",
     "keyPoints": "As negative amounts. Filters such as 'returns over 1,000' must use Amount < -1000, and sums of returns are negative."
    },
    {
@@ -5014,7 +5014,7 @@
     "keyPoints": "CASE checks the conditions from top to bottom and returns the value of the first true condition; ELSE catches everything else. The order of conditions matters."
    },
    {
-    "question": "How are returns recorded in this data, and how did that affect your query?",
+    "question": "How are returns recorded in this data?",
     "keyPoints": "As negative amounts. Filters such as 'returns over 1,000' must use Amount < -1000, and sums of returns are negative."
    }
   ]
@@ -5083,7 +5083,7 @@
     "keyPoints": "The condition depends on a value that must be calculated first, such as an average or an id; the inner query calculates it and the outer query uses it."
    },
    {
-    "question": "Is the average a good summary here? What could distort it?",
+    "question": "What could distort the average here?",
     "keyPoints": "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether a few records drive the result."
    }
   ]
@@ -5136,7 +5136,7 @@
     "keyPoints": "The condition depends on a value that must be calculated first, such as an average or an id; the inner query calculates it and the outer query uses it."
    },
    {
-    "question": "Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "question": "What happens to rows without a match in your join?",
     "keyPoints": "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row of the left table and fills missing matches with NULL."
    }
   ]
@@ -5441,7 +5441,7 @@
   },
   "followups": [
    {
-    "question": "What is a split purchase, and why would someone do it?",
+    "question": "Why would someone split a purchase?",
     "keyPoints": "Dividing one purchase into several transactions to stay below the 5,000 single-transaction limit and avoid approval or bidding. Flagged rows are only potential violations needing follow-up."
    },
    {
@@ -5600,7 +5600,7 @@
   },
   "followups": [
    {
-    "question": "What does Benford's law say, and how would you read your result?",
+    "question": "What does Benford's law say?",
     "keyPoints": "In many natural financial data sets about 30.1% of amounts start with 1, falling to 4.6% for 9. Large deviations suggest the amounts may be manipulated and deserve testing, not proof of fraud."
    }
   ]
@@ -5684,7 +5684,7 @@
     "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
    },
    {
-    "question": "How did you get only the top rows, and what happens with ties?",
+    "question": "What happens with ties when you use LIMIT?",
     "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
    }
   ]
@@ -5737,7 +5737,7 @@
     "keyPoints": "It collapses rows with the same value(s) into one row per group, so aggregate functions such as COUNT and SUM are calculated per group. Every selected column must be grouped or aggregated."
    },
    {
-    "question": "How did you get only the top rows, and what happens with ties?",
+    "question": "What happens with ties when you use LIMIT?",
     "keyPoints": "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the query handles ties."
    }
   ]

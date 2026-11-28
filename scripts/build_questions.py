@@ -121,13 +121,13 @@ FU = {
     "pipe": ("Why might a company export data with a pipe (|) delimiter instead of commas?",
              "Pipes rarely occur in business text, so fields containing commas (names, amounts like 42,000) are not "
              "split by mistake. The AICPA Audit Data Standards recommend the pipe."),
-    "pivot": ("Why did you use a PivotTable, and how would you do it with formulas instead?",
+    "pivot": ("How would you get the same result without a PivotTable?",
               "A PivotTable groups and aggregates by category in one step and refreshes when data changes; the same "
               "numbers can be produced with COUNTIFS/SUMIFS/AVERAGEIFS per category."),
     "countifs": ("Explain how your COUNTIFS/SUMIFS works.",
                  "Each criteria range is paired with a condition; a row is included only if every condition is met. "
                  "SUMIFS adds the sum range for those rows."),
-    "dates": ("How does Excel store dates and times, and how did you calculate the difference?",
+    "dates": ("How does Excel store a date and time?",
               "As serial numbers: whole days since 1 January 1900 with the time as a fraction of a day. End minus start "
               "gives days; multiply by 24 for hours."),
     "weekday": ("How did you turn a date into a weekday name?",
@@ -136,7 +136,7 @@ FU = {
                    "FIND returns the position of a character such as the hyphen; LEFT takes characters from the start, "
                    "MID takes characters from a given position, RIGHT takes characters from the end. Positions from "
                    "FIND make the formula work when parts have different lengths."),
-    "text_numbers": ("Should this code be stored as a number or as text? Why?",
+    "text_numbers": ("Why should this code be stored as text?",
                      "As text: stored as a number, 002 becomes 2 and no longer matches the job code table, and leading "
                      "zeros are lost."),
     "lookup": ("Why use INDEX/MATCH or XLOOKUP rather than VLOOKUP here?",
@@ -145,22 +145,22 @@ FU = {
     "composite_key": ("Why is PreparerID alone not enough to find the preparer?",
                       "Numbering restarts in each business unit, so PreparerID 101 exists in several units. The "
                       "combination PreparerID + BusinessUnitID is unique, so the lookup must match on both."),
-    "unique_id": ("What is the unique identifier in this data, and how did you check it?",
+    "unique_id": ("What is the unique identifier in this data?",
                   "A field (or combination of fields) that identifies exactly one row. Check by counting distinct "
                   "values against the number of rows, or with COUNTIFS on the combination."),
-    "aggregation": ("Are the 2015 and 2016 files aggregated at the same level? What does that mean for the comparison?",
+    "aggregation": ("Are the 2015 and 2016 files aggregated at the same level?",
                     "No. 2015 has one row per employee, pay date and job; 2016 has no dates and one row per employee and "
                     "project. Both must be summed to a common level, e.g. job code or employee, before comparing."),
-    "messy": ("Which data quality problems did you find, and how did you fix them?",
+    "messy": ("Which data quality problems did you find?",
               "Typical issues: inconsistent units or codes, numbers stored as text, missing values, duplicates, "
               "delimiters inside fields. Fix with clear, documented transformations in new columns."),
-    "duplicates": ("How did you find duplicates, and should you always delete them?",
+    "duplicates": ("Should you always delete duplicate rows?",
                    "Compare full rows or the unique identifier (e.g. COUNTIFS > 1 or Remove Duplicates on a copy). Not "
                    "always: identical rows can be legitimate, so investigate before removing."),
-    "debit_credit": ("Why should debits and credits balance, and what would it mean if they did not?",
+    "debit_credit": ("Why should debits and credits balance?",
                      "Double-entry bookkeeping records every entry with equal debits and credits. An imbalance points to "
                      "an incomplete extract or an error in the journal."),
-    "outlier_avg": ("Is the average a good summary here? What could distort it?",
+    "outlier_avg": ("What could distort the average here?",
                     "Extreme values or data errors pull the mean; a median or a check of the distribution shows whether "
                     "a few records drive the result."),
     "group_by": ("What does GROUP BY do to the rows?",
@@ -169,12 +169,12 @@ FU = {
     "where_having": ("Why did you use HAVING here and not WHERE?",
                      "WHERE filters individual rows before grouping; HAVING filters groups after aggregation, so a "
                      "condition on COUNT or SUM must go in HAVING."),
-    "join": ("Which join did you use, which columns link the tables, and what happens to rows without a match?",
+    "join": ("What happens to rows without a match in your join?",
              "An INNER JOIN on the foreign key keeps only rows with a match in both tables; a LEFT JOIN keeps every row "
              "of the left table and fills missing matches with NULL."),
     "left_join": ("Why does an INNER JOIN give a different answer here?",
                   "An INNER JOIN drops rows without a match, so items with zero activity disappear; a LEFT JOIN keeps them."),
-    "like": ("How does your text condition work, and is it case-sensitive?",
+    "like": ("Is your LIKE condition case-sensitive?",
              "LIKE with % matches any characters before or after the text; in SQLite LIKE ignores case for ASCII letters, "
              "whereas = does not."),
     "distinct": ("Why do you need DISTINCT here?",
@@ -183,7 +183,7 @@ FU = {
     "null": ("How does your query treat missing values?",
              "NULL is not equal to anything, so use IS NULL / IS NOT NULL. COUNT(column) skips NULLs while COUNT(*) "
              "counts every row; AVG ignores NULLs."),
-    "order_limit": ("How did you get only the top rows, and what happens with ties?",
+    "order_limit": ("What happens with ties when you use LIMIT?",
                     "ORDER BY ... DESC followed by LIMIT n; rows tied at the cut-off are dropped arbitrarily unless the "
                     "query handles ties."),
     "subquery": ("Why did you need a subquery?",
@@ -192,19 +192,19 @@ FU = {
     "case_when": ("How does your CASE expression work?",
                   "CASE checks the conditions from top to bottom and returns the value of the first true condition; ELSE "
                   "catches everything else. The order of conditions matters."),
-    "returns": ("How are returns recorded in this data, and how did that affect your query?",
+    "returns": ("How are returns recorded in this data?",
                 "As negative amounts. Filters such as 'returns over 1,000' must use Amount < -1000, and sums of returns "
                 "are negative."),
-    "control_split": ("What is a split purchase, and why would someone do it?",
+    "control_split": ("Why would someone split a purchase?",
                       "Dividing one purchase into several transactions to stay below the 5,000 single-transaction limit "
                       "and avoid approval or bidding. Flagged rows are only potential violations needing follow-up."),
-    "benford": ("What does Benford's law say, and how would you read your result?",
+    "benford": ("What does Benford's law say?",
                 "In many natural financial data sets about 30.1% of amounts start with 1, falling to 4.6% for 9. Large "
                 "deviations suggest the amounts may be manipulated and deserve testing, not proof of fraud."),
     "round_numbers": ("Why might round-number transactions be a fraud indicator?",
                       "Genuine purchases rarely total exactly 1,000 or 3,000; invented or estimated amounts often do. It is "
                       "a risk indicator for follow-up, not evidence on its own."),
-    "date_text": ("How are dates stored in this table, and how does that affect your query?",
+    "date_text": ("How are dates stored in this table?",
                   "TransactionDate is text, so the query relies on the Year and Month columns, or must convert the text "
                   "before comparing dates."),
     "rounding": ("Why round in the query rather than when presenting the result?",
@@ -312,7 +312,7 @@ def excel_nyc():
         f"{multi:.2%} of shooting permits.",
         method="Helper column =ISNUMBER(SEARCH(\",\",I2)) on CommunityBoard(s), then COUNTIFS for TRUE and shooting "
                "permits divided by all shooting permits.", fu=["countifs"],
-        custom_fu=[("How did you detect more than one board in a single cell?",
+        custom_fu=[("How did you detect more than one board in a cell?",
                     "Several boards are listed in one cell separated by commas, so a comma in the cell means more than one.")])
 
     for b in ["Brooklyn", "Manhattan"]:
@@ -1091,7 +1091,7 @@ def regression_exams():
                 "answer": f"Holding {xname.lower()} constant, predicted {yname.lower()} is {num(abs(e2))}{unit} "
                           f"{'higher' if e2 > 0 else 'lower'} for {d1} than for {d0} (the reference group). With p = {p2} the difference is "
                           f"{'' if sig else 'not '}statistically significant at the 5% level.",
-                "followups": [{"question": "What is the reference group, and why does the model only have one dummy for two groups?",
+                "followups": [{"question": "Why does the model only have one dummy for two groups?",
                                "keyPoints": f"{d0[0].upper() + d0[1:]} (dummy = 0). Its level is in the intercept; a second dummy would "
                                             "duplicate information (the dummy variable trap)."}],
             })
