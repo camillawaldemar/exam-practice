@@ -10,7 +10,8 @@
 
 const MAX_AUDIO_BYTES = 3 * 1024 * 1024; // about 2-3 minutes of compressed speech
 const MAX_TEXT_CHARS = 2500; // per student answer
-const STUDENT_TURNS = 3; // the student answers three times, then gets feedback
+const TOPICS = 3; // the opening question plus two follow-up topics
+const MAX_STUDENT_TURNS = 6; // answers per session, including answers after hints (keeps the cost per session fixed)
 
 // Words the transcription model should expect, so course terms are not misheard.
 const KEYWORDS = [
@@ -188,27 +189,58 @@ function questionContext(bank, id) {
 }
 
 const EXAMINER_RULES = `You are the examiner at an oral exam in the university course Data Analytics in Accounting.
-The student has just worked on the task below and is now explaining their solution out loud. Their answers are
-speech transcripts, so ignore filler words and small transcription errors.
+The student has worked on the task below and is now explaining their solution out loud. Their answers are speech
+transcripts, so ignore filler words and small transcription errors.
 
-How to examine:
-- Ask exactly ONE short question at a time (at most two sentences), the way a friendly but demanding examiner would.
-- Probe understanding, not memory: why this method, what a result means, what would change if..., what could go wrong.
-- Build on what the student just said. If they were vague or wrong, ask them to be precise; do not give the answer.
-- Use the reference answer and follow-up topics only to judge and to choose questions. Never reveal them.
-- Reply in the language the student uses (English or Danish). Plain text only, no lists or markdown, because your
-  question is read aloud.`;
+The exam covers ${TOPICS} topics: the opening question, then follow-up questions. Decide your next move:
+- "question": the student's answer to the current topic was acceptable (it does not need to be perfect), so ask
+  about a NEW topic. Probe understanding: why this method, what a result means, what could go wrong, what else
+  could be done.
+- "hint": the student is stuck, says they do not know, or is wrong on the current topic. Do not give the answer.
+  First hint: point to the concept or the part of the data to think about. Second hint: more concrete, e.g. a
+  yes/no question that leads to the point.
+- "explain": the student is still stuck after two hints. In one or two short sentences, state the key point the way
+  an examiner would, then (if topics remain) ask the next topic's question in the same reply.
+- "finish": the current topic is the last one and the student's answer was acceptable.
+
+Style, because your words are read aloud:
+- Speak like a real examiner: short, plain spoken sentences. A question is ONE sentence of at most 20 words.
+- Ask about one thing at a time. No lists, no markdown, no long setups or repeating the task.
+- Use the reference answer and follow-up topics only to judge and to choose questions. Never read them out.
+- Reply in the language the student uses (English or Danish).
+
+Return only JSON: {"type": "question" | "hint" | "explain" | "finish", "text": "<what you say; empty for finish>"}`;
 
 const FEEDBACK_RULES = `You are the examiner at an oral exam in the university course Data Analytics in Accounting.
 The oral examination of this task is now finished. Give the student short, concrete feedback on how well they
 EXPLAINED their solution, judged against the reference answer and the follow-up topics. Be honest: point out
-wrong or missing points clearly, and do not praise what was not said.
+wrong or missing points clearly, and do not praise what was not said. Messages marked [hint] or [explain] are
+places where you had to help the student; mention where they needed help.
 
-Write in the language the student used (English or Danish), in exactly this format, at most 120 words in total:
+Write in the language the student used (English or Danish), in exactly this format, at most 110 words in total:
 Overall: <one sentence>
 Strong: <one or two points they explained well>
 Improve: <one or two points that were missing, vague or wrong, each with what a precise answer would say>
 Use these terms: <three to five course terms they should use when explaining this task>`;
+
+async function chat(env, messages, { jsonMode = false } = {}) {
+  const res = await fetch(`${apiBase(env)}/chat/completions`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${env.OPENAI_API_KEY}`, "content-type": "application/json" },
+    body: JSON.stringify({
+      model: env.CHAT_MODEL || "gpt-5.6-luna",
+      messages,
+      reasoning_effort: "low",
+      max_completion_tokens: 1500,
+      ...(jsonMode ? { response_format: { type: "json_object" } } : {}),
+    }),
+  });
+  if (!res.ok) return { error: await openaiError(res) };
+  const data = await res.json();
+  return { text: (data.choices?.[0]?.message?.content || "").trim() };
+}
+
+const KINDS = ["question", "hint", "explain"];
 
 async function examiner(request, env) {
   const body = await request.json().catch(() => null);
@@ -219,34 +251,68 @@ async function examiner(request, env) {
   const context = questionContext(bank, body.questionId);
   if (!context) return json({ error: "Unknown question." }, 404);
 
-  // Keep only well-formed turns and cap their length; the conversation alternates examiner/student.
+  // Keep only well-formed turns and cap their length. Examiner turns carry their kind (question, hint, explain).
   const history = body.history
     .filter((t) => t && (t.role === "examiner" || t.role === "student") && typeof t.text === "string")
-    .map((t) => ({ role: t.role, text: t.text.slice(0, MAX_TEXT_CHARS) }))
-    .slice(0, STUDENT_TURNS * 2 + 1);
+    .map((t) => ({
+      role: t.role,
+      kind: t.role === "examiner" && KINDS.includes(t.kind) ? t.kind : undefined,
+      text: t.text.slice(0, MAX_TEXT_CHARS),
+    }))
+    .slice(0, MAX_STUDENT_TURNS * 2 + 1);
   const studentTurns = history.filter((t) => t.role === "student").length;
-  if (studentTurns === 0) return json({ error: "Answer the first question before asking for the next." }, 400);
-  const final = studentTurns >= STUDENT_TURNS;
+  if (studentTurns === 0 || history[history.length - 1].role !== "student") {
+    return json({ error: "Answer the examiner's question first." }, 400);
+  }
 
-  const messages = [
-    { role: "system", content: `${final ? FEEDBACK_RULES : EXAMINER_RULES}\n\nTASK AND REFERENCE MATERIAL:\n${context}` },
-    ...history.map((t) => ({ role: t.role === "examiner" ? "assistant" : "user", content: t.text })),
-  ];
-  if (final) messages.push({ role: "user", content: "(The examination is over. Give the feedback now.)" });
+  // Where are we? Topics started so far (opening question counts) and hints given on the current topic.
+  const examinerTurns = history.filter((t) => t.role === "examiner");
+  const topic = Math.max(1, examinerTurns.filter((t) => (t.kind || "question") !== "hint").length);
+  let hints = 0;
+  for (let i = examinerTurns.length - 1; i >= 0 && examinerTurns[i].kind === "hint"; i--) hints++;
 
-  const res = await fetch(`${apiBase(env)}/chat/completions`, {
-    method: "POST",
-    headers: { authorization: `Bearer ${env.OPENAI_API_KEY}`, "content-type": "application/json" },
-    body: JSON.stringify({
-      model: env.CHAT_MODEL || "gpt-5.6-luna",
-      messages,
-      reasoning_effort: "low",
-      max_completion_tokens: 1500,
-    }),
-  });
-  if (!res.ok) return openaiError(res);
-  const data = await res.json();
-  const text = (data.choices?.[0]?.message?.content || "").trim();
-  if (!text) return json({ error: "The examiner did not answer. Please try again." }, 502);
-  return json({ text, final, turnsLeft: Math.max(0, STUDENT_TURNS - studentTurns) });
+  const transcript = history.map((t) => ({
+    role: t.role === "examiner" ? "assistant" : "user",
+    content: t.role === "examiner" && t.kind && t.kind !== "question" ? `[${t.kind}] ${t.text}` : t.text,
+  }));
+  const reference = `\n\nTASK AND REFERENCE MATERIAL:\n${context}`;
+
+  // 1) The examiner's next move (unless the session has used all its answers).
+  let move = { type: "finish", text: "" };
+  if (studentTurns < MAX_STUDENT_TURNS) {
+    const state = `(Current topic: ${topic} of ${TOPICS}. Hints given on this topic: ${hints} of 2.` +
+      `${topic >= TOPICS ? " This is the last topic: if the answer is acceptable, finish." : ""})`;
+    const r = await chat(env, [
+      { role: "system", content: EXAMINER_RULES + reference },
+      ...transcript,
+      { role: "user", content: state },
+    ], { jsonMode: true });
+    if (r.error) return r.error;
+    try {
+      const parsed = JSON.parse(r.text);
+      move = { type: String(parsed.type || ""), text: String(parsed.text || "").trim() };
+    } catch {
+      move = { type: "question", text: r.text };
+    }
+    // Keep the session within its limits whatever the model decided.
+    if (move.type === "hint" && hints >= 2) move.type = "explain";
+    if (move.type === "question" && topic >= TOPICS) move = { type: "finish", text: "" };
+    if (!["question", "hint", "explain", "finish"].includes(move.type)) move.type = "question";
+    if (move.type !== "finish" && !move.text) return json({ error: "The examiner did not answer. Please try again." }, 502);
+  }
+
+  const reply = move.type === "finish" ? [] : [{ role: "examiner", kind: move.type, text: move.text }];
+  const ends = move.type === "finish" || (move.type === "explain" && topic >= TOPICS);
+  if (!ends) return json({ turns: reply, final: false, topic: move.type === "hint" ? topic : topic + 1, topics: TOPICS });
+
+  // 2) Final feedback.
+  const fb = await chat(env, [
+    { role: "system", content: FEEDBACK_RULES + reference },
+    ...transcript,
+    ...reply.map((t) => ({ role: "assistant", content: `[${t.kind}] ${t.text}` })),
+    { role: "user", content: "(The examination is over. Give the feedback now.)" },
+  ]);
+  if (fb.error) return fb.error;
+  if (!fb.text) return json({ error: "The examiner did not answer. Please try again." }, 502);
+  return json({ turns: reply, final: true, feedback: fb.text, topic: TOPICS, topics: TOPICS });
 }

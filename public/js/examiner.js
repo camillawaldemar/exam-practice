@@ -5,7 +5,7 @@
   "use strict";
 
   const MAX_SECONDS = 120;
-  const STUDENT_TURNS = 3;
+  const TOPICS = 3;
   const OPENING = {
     manipulation: "Walk me through how you solved this task, step by step, and tell me what your result shows.",
     regression: "Talk me through your answer to this question and how you read the regression output.",
@@ -74,7 +74,8 @@
     stopAll();
     const s = {
       container, questionId, kind,
-      history: [{ role: "examiner", text: OPENING[kind] }],
+      history: [{ role: "examiner", kind: "question", text: OPENING[kind] }],
+      topic: 1,
       recorder: null, timer: null, seconds: 0, busy: false, finished: false,
       voice: !!synth,
     };
@@ -85,8 +86,8 @@
         <div>
           <h3>Oral examiner</h3>
           <p class="muted small">Solve the question first. Then explain your solution out loud: the examiner asks you to
-            walk through it and follows up twice, and you get feedback at the end. Your recording is sent to OpenAI to be
-            turned into text and is not stored.</p>
+            walk through it and follows up twice. If you get stuck, say so: the examiner gives you a hint. You get feedback
+            at the end. Your recording is sent to OpenAI to be turned into text and is not stored.</p>
         </div>
         <button class="ex-close" aria-label="Close the oral examiner">✕</button>
       </div>
@@ -125,15 +126,13 @@
   }
 
   function render(s) {
-    const studentTurns = s.history.filter((t) => t.role === "student").length;
     s.el.log.innerHTML = s.history.map((t, i) => {
       if (t.role === "feedback") return `<li class="ex-feedback">${formatFeedback(t.text)}</li>`;
-      const who = t.role === "examiner" ? "Examiner" : "You";
+      const who = t.role === "student" ? "You" : t.kind === "hint" ? "Examiner · hint" : "Examiner";
       const replay = t.role === "examiner" && synth ? `<button class="ex-replay" data-i="${i}" aria-label="Read aloud again">🔊</button>` : "";
-      return `<li class="ex-${t.role}"><span class="ex-who">${who}</span><p>${esc(t.text)}</p>${replay}</li>`;
+      return `<li class="ex-${t.role}${t.kind === "hint" ? " ex-hint" : ""}"><span class="ex-who">${who}</span><p>${esc(t.text)}</p>${replay}</li>`;
     }).join("");
     s.el.log.querySelectorAll(".ex-replay").forEach((b) => (b.onclick = () => speak(s.history[+b.dataset.i].text, true)));
-    const left = STUDENT_TURNS - studentTurns;
     const canAnswer = !s.finished && !s.busy;
     s.el.rec.disabled = !canAnswer && !s.recorder;
     s.el.toggle.disabled = !canAnswer;
@@ -146,7 +145,7 @@
       s.el.typeBox.hidden = true;
       s.el.time.textContent = "";
     } else if (!s.recorder) {
-      s.el.time.textContent = `${left} answer${left === 1 ? "" : "s"} left`;
+      s.el.time.textContent = `Topic ${Math.min(s.topic, TOPICS)} of ${TOPICS}`;
     }
   }
 
@@ -228,16 +227,16 @@
       if (active !== s) return;
       s.busy = false;
       setStatus(s, "");
+      for (const t of res.turns || []) s.history.push({ role: "examiner", kind: t.kind, text: t.text });
+      s.topic = res.topic || s.topic;
+      const said = (res.turns || []).map((t) => t.text);
       if (res.final) {
         s.finished = true;
-        s.history.push({ role: "feedback", text: res.text });
-        render(s);
-        speak(res.text.split("\n")[0].replace(/^[^:]{3,25}:\s*/, ""), s.voice);
-      } else {
-        s.history.push({ role: "examiner", text: res.text });
-        render(s);
-        speak(res.text, s.voice);
+        s.history.push({ role: "feedback", text: res.feedback });
+        said.push(res.feedback.split("\n")[0].replace(/^[^:]{3,25}:\s*/, ""));
       }
+      render(s);
+      speak(said.join(" "), s.voice);
     } catch (e) {
       s.history.pop(); // let the student try the same answer again
       s.busy = false;
